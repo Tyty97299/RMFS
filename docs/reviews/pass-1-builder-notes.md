@@ -154,6 +154,22 @@ Contract: `docs/REALISM-BAR.md`, plan: `docs/passes/pass-1.md`.
 - All light tuning was checked on the SwiftShader capture renders and at 1x
   DPR debug renders only. Not verified on an iPhone 15 Pro or Simulator.
 
+### Evidence (item 1)
+
+- Commit: `ad92b36` (`feat(pass-1): item 1 — real sun, shadows, ACES tone
+  mapping, haze, night look`).
+- Actions run: https://github.com/Tyty97299/RMFS/actions/runs/53053322560
+  (dispatched on the item 2 commit `51116fd`; no separate item-1-only run was
+  dispatched). Evidence screenshots from that run: commit `c4d11ee`.
+- What the run shows: `s5-night-approach.png` is now a dark night frame
+  (black sky, dim moonlit airframe, runway/PAPI lights glowing); `s1` and
+  `s7` show the ACES tone mapping without clipped white paint; the capture
+  hook reports Cesium sun azimuth/elevation 275.0 / 28.1 deg for s1 and
+  328.1 / -12.9 deg for s5.
+- In the full-resolution night frame the runway/PAPI lights still read as
+  soft coloured blobs at 2 nm (bloom plus halo on the point primitives);
+  point sizes were reduced again in the item 2 tuning commit.
+
 ---
 
 ## Item 2 — Volumetric clouds (raymarched, no sprites)
@@ -185,6 +201,18 @@ Contract: `docs/REALISM-BAR.md`, plan: `docs/passes/pass-1.md`.
 - `scripts/capture-screens.mjs`: bounded tile waits after the first Actions
   evidence run showed the software renderer can spend the whole timeout on
   every scene (45 s warm-up, 60 s settle).
+- Evidence: commit `51116fd`; Actions run
+  https://github.com/Tyty97299/RMFS/actions/runs/53053322560 (capture step
+  18.8 minutes, 7 PNGs committed as `c4d11ee`). In `s6-overcast-4000ft.png`
+  the camera sits above a pale cloud sea with mountain ridges breaking
+  through; there are no billboards in any frame.
+- Follow-up tuning (same item 2): the first full-resolution s6 frame showed a
+  flat pure-white deck because the extinction coefficient saturated on the
+  first ray sample, and night light points were reduced again (PAPI 3.2,
+  threshold 3, edge 2, approach 1.8 CSS px; halo 1.8-2.0x). Extinction was
+  lowered to 0.0019 (stratus) / 0.0045 (cumulus) and the ambient/sun terms
+  rebalanced so the deck shows grey-blue shaded areas and brighter tops.
+  Re-checked locally at 1x DPR only.
 
 ### What is still rough (item 2)
 

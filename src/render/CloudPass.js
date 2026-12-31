@@ -132,7 +132,7 @@ void main() {
     float span = min(t1 - t0, 7000.0);
     float stepLen = span / uSteps;
     float t = t0 + stepLen * 0.05;
-    float ext = (mode < 0.5 ? 0.0075 : 0.009) / (0.5 + 0.5 * uSteps / 18.0) * (18.0 / uSteps);
+    float ext = (mode < 0.5 ? 0.0045 : 0.0019) / (0.5 + 0.5 * uSteps / 18.0) * (18.0 / uSteps);
     for (int i = 0; i < 28; i++) {
       if (float(i) >= uSteps || trans < 0.025) break;
       vec3 p = ro + rd * t;
@@ -144,7 +144,7 @@ void main() {
         float phase = pow(max(dot(rd, uSunDir), 0.0), 6.0);
         vec3 amb = vec3(0.46, 0.53, 0.65);
         float sunK = max(uSunColor.r, max(uSunColor.g, uSunColor.b));
-        vec3 lightCol = amb * (sunK * 0.72 + 0.10 + 0.18 * (1.0 - d)) + uSunColor * (0.34 + 0.72 * sunT) + uSunColor * phase * 0.55;
+        vec3 lightCol = amb * (sunK * 0.52 + 0.10 + 0.14 * (1.0 - d)) + uSunColor * (0.26 + 0.80 * sunT) + uSunColor * phase * 0.55;
         float fade = 1.0 - smoothstep(16000.0, 55000.0, tStart);
         lightCol = mix(vec3(0.80, 0.83, 0.88) * max(sunK, 0.08), lightCol, fade);
         float a = 1.0 - exp(-d * stepLen * ext);

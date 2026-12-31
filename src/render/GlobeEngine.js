@@ -427,7 +427,7 @@ export class GlobeEngine {
         coll.add({
           position: pos,
           color: new Cesium.Color(l.color[0], l.color[1], l.color[2], Math.min(1, l.color[3] * 0.24)),
-          pixelSize: size * (l.kind === "papi" ? 2.2 : 2.4),
+          pixelSize: size * (l.kind === "papi" ? 1.8 : 2.0),
           show: litNow,
         });
         coll.add({
