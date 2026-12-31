@@ -43,6 +43,53 @@ jobs:
         working-directory: ios
         run: xcodegen generate
 
+      - name: Smoke-test the local HTTP server (macOS)
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          swiftc -O ios/RMFS/LocalHTTPServer.swift ios/Tests/main.swift \
+            -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker "$PWD/ios/Tests/smoke-Info.plist" \
+            -o build/rmfs-http-smoke
+          build/rmfs-http-smoke "$PWD/ios/RMFS/Resources/Web"
+
+      - name: Boot smoke test in the iOS Simulator
+        run: |
+          set -euo pipefail
+          mkdir -p ios/build
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -E "^[[:space:]]+iPhone " | sed -E 's/.*\(([0-9A-Fa-f-]{36})\).*/\1/')
+          if [ -z "${DEVICE:-}" ]; then echo "No iPhone simulator is available"; xcrun simctl list devices available; exit 1; fi
+          echo "Simulator device: $DEVICE"
+          xcrun simctl boot "$DEVICE" 2>/dev/null || true
+          xcrun simctl bootstatus "$DEVICE" -b
+          set -o pipefail
+          xcodebuild build \
+            -project ios/RMFS.xcodeproj \
+            -scheme RMFS \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination "platform=iOS Simulator,id=$DEVICE" \
+            -derivedDataPath ios/build/sim \
+            CODE_SIGNING_ALLOWED=YES \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="-" \
+            DEVELOPMENT_TEAM="" \
+            | tail -20
+          APP="$PWD/ios/build/sim/Build/Products/Debug-iphonesimulator/RMFS.app"
+          if [ ! -d "$APP" ]; then echo "Simulator app was not built"; find ios/build/sim -maxdepth 5 -name '*.app'; exit 1; fi
+          xcrun simctl install "$DEVICE" "$APP"
+          rm -f ios/build/sim-console.log
+          xcrun simctl launch --console-pty "$DEVICE" dev.rmfs.app > ios/build/sim-console.log 2>&1 &
+          LAUNCH_PID=$!
+          OK=0
+          for i in $(seq 1 45); do
+            if grep -q "RMFS_BOOT_OK" ios/build/sim-console.log 2>/dev/null; then OK=1; break; fi
+            sleep 2
+          done
+          kill "$LAUNCH_PID" 2>/dev/null || true
+          xcrun simctl terminate "$DEVICE" dev.rmfs.app 2>/dev/null || true
+          if [ "$OK" != "1" ]; then echo "The simulator boot marker was not found"; tail -40 ios/build/sim-console.log || true; exit 1; fi
+          echo "Simulator boot smoke passed: $(grep -m1 RMFS_BOOT_OK ios/build/sim-console.log)"
+
       - name: Archive unsigned app
         working-directory: ios
         run: |
