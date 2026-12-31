@@ -93,15 +93,15 @@ jobs:
           LAUNCH_PID=$!
           OK=0
           for i in $(seq 1 40); do
-            if grep -q "RMFS_BOOT_OK" ios/build/sim-console.log 2>/dev/null; then OK=1; break; fi
+            if grep -q 'RMFS_BOOT_OK http://127.0.0.1:' ios/build/sim-console.log 2>/dev/null; then OK=1; break; fi
             sleep 2
           done
           kill "$LAUNCH_PID" 2>/dev/null || true
           xcrun simctl terminate "$DEVICE" dev.rmfs.app 2>/dev/null || true
           echo "[smoke] console log (first 60 lines):"
           head -60 ios/build/sim-console.log || true
-          if [ "$OK" != "1" ]; then echo "[smoke] boot marker not found"; exit 1; fi
-          echo "[smoke] passed: $(grep -m1 RMFS_BOOT_OK ios/build/sim-console.log)"
+          if [ "$OK" != "1" ]; then echo "[smoke] boot marker from the local server was not found"; exit 1; fi
+          echo "[smoke] passed: $(grep -m1 'RMFS_BOOT_OK http://127.0.0.1:' ios/build/sim-console.log)"
 
       - name: Archive unsigned app
         working-directory: ios
