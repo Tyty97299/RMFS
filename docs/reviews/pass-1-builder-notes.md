@@ -6,9 +6,38 @@ Contract: `docs/REALISM-BAR.md`, plan: `docs/passes/pass-1.md`.
 
 > **Device status.** No capture or number in this file was measured on a real
 > iPhone 15 Pro or in the iOS Simulator. Every FPS / frame-time number below is
-> from headless Chromium on a Linux CI/desktop-class CPU with SwiftShader
-> (software WebGL 2), labelled **"not device"**. Real iPhone 15 Pro numbers are
-> still required (bar rule P1 and the pass-2 gate).
+> from headless Chromium with SwiftShader (software WebGL 2) on the macOS
+> Actions runner (pixel checks and script design were also run locally on a
+> Linux container, 2 vCPU), labelled **"not device"**. Real iPhone 15 Pro
+> numbers are still required (bar rule P1 and the pass-2 gate).
+
+## Pass status (2026-12-31)
+
+This pass is **not complete**. Only items 0-2 have code; items 3-8 were not
+started. Final Actions run for the code on `main`: run
+https://github.com/Tyty97299/RMFS/actions/runs/53056393757 on `5ba6bd5`
+(completed success: tests 18/18, web build, 7 evidence PNGs committed as
+`e0e41f19`, Simulator boot, unsigned IPA and rolling release).
+
+| Item | State | Done-when met? |
+|---|---|---|
+| 0 Evidence loop, perf overlay, notes | done | yes: run 53047960146 produced and committed the 7 PNGs (commit `b17c18d`) |
+| 1 Real light (sun, shadows, ACES, haze, night) | partial | no: aircraft is CAST_ONLY (not ENABLED), no terrain shadows, night sky is black not dark blue, lights soft |
+| 2 Raymarched clouds (no sprites) | partial | no: only the overcast "above deck" frame exists, no cumulus / level / below frames, 8 ms GPU budget unmeasured |
+| 3 High-detail aircraft | not started | no |
+| 4 3D cockpit | not started | no |
+| 5 Runway / apron wear, water, terrain height | not started | no |
+| 6 Quiet HUD | not started | no (the perf panel overlaps the camera bar in s7) |
+| 7 Flight feel and touch | not started | no |
+| 8 30 FPS on iPhone 15 Pro | not started | no device numbers exist |
+
+Known defects left for the next pass: perf overlay overlaps the camera bar in
+s7 (item 6); night light points still read as soft blobs (item 5 lighting);
+`CloudPass` light-march samples use a single-octave noise at a different
+scale than the extinction field; dead scaffolding left behind (`sync.yml`
+transport workflow, cloud sprite canvas, unused `cloudMax` preset fields,
+`inspect()`/debug flags in the capture hook); `sunLocalAngles(date, ...)`
+ignores its `date` argument and reads the live uniform state.
 
 ---
 
@@ -42,9 +71,10 @@ Contract: `docs/REALISM-BAR.md`, plan: `docs/passes/pass-1.md`.
   default **off**; stored as `perfOverlay` in `src/store.js`). In flight it
   shows FPS, 1% low, GPU ms, CPU ms, JS ms, memory, cached tiles, tile queue
   and render scale/quality. `#ft-fps` is hidden unless the overlay is on.
-  - FPS: frames / elapsed over the last 0.25 s display window (sampled from
-    rAF frame times, last 2400 frames kept).
-  - 1% low: mean of the worst 1% frame times in that window, expressed as FPS.
+  - FPS: frames / elapsed over the last 2400 rAF frame times kept (a ring
+    buffer), refreshed on screen every 0.25 s.
+  - 1% low: mean of the worst 1% frame times in that same 2400-frame buffer,
+    expressed as FPS.
   - JS ms: exponential average of time spent inside the flight `tick()`
     (physics, instruments, engine sync).
   - CPU ms: JS ms + Cesium render submit time (`scene.preRender` ->
@@ -116,22 +146,26 @@ Contract: `docs/REALISM-BAR.md`, plan: `docs/passes/pass-1.md`.
     day-bright at night.
   - **Shadows:** `viewer.shadowMap` on, soft PCF, 2048 (high/ultra) or 1024
     (low/medium), range 1400 m, darkness 0.42, normal offset. The aircraft
-    model casts (`ShadowMode.CAST_ONLY`), airport buildings and terrain
-    receive. Cast-only is a pass-1 workaround: the old ~3,300-triangle GLB has
+    model casts (`ShadowMode.CAST_ONLY`); the globe (terrain) receives shadows.
+    Airport buildings are disabled in the captures, so their shadow receiving
+    is not shown in any evidence frame. Cast-only is a pass-1 workaround: the
+    old ~3,300-triangle GLB has
     inconsistent vertex normals, so receiving its own shadow map darkened the
     whole airframe; item 3's rebuilt model restores receive.
   - **Tone mapping + bloom:** two Cesium `PostProcessStage`s after the scene:
     `rmfs_aces` (ACES filmic curve, exposure 0.92, saturation 1.04) and
-    `rmfs_bloom` (threshold 0.84, strength 0.5, 9-tap). Enabled on `fx`
+    `rmfs_bloom` (threshold 0.84, strength 0.5, 16 taps over two rings).
+    Enabled on `fx`
     presets (Medium and above), off on Low.
   - **Haze:** `scene.fog` density from visibility/rain, minimum brightness
     0.035 (night) / 0.06 (day), screen-space error factor 2.5; sky atmosphere
     hue/saturation/brightness shifts for night and heavy overcast.
   - **Night:** airport runway edge/threshold/approach/PAPI lights are rendered
     as a soft halo point plus a core point (halo 2.2-2.4x core), shown at
-    night, in low visibility or when forced. Point sizes were reduced (PAPI 5,
-    threshold 4, edge 3, approach 2.5 CSS px for the core) after the first
-    capture showed 20 px blobs at 2 nm.
+    night, in low visibility or when forced. Point sizes were reduced after
+    the first capture showed 20 px blobs at 2 nm; the item 2 tuning commit
+    reduced them again (cores PAPI 3.2, threshold 3, edge 2, approach 1.8 CSS
+    px; halo 1.8-2.0x).
 - `scripts/capture-screens.mjs`: `s5` is taken at 23:00 local (sun -12.9 deg,
   astronomical night) instead of 21:30 (sun -2.9 deg, civil twilight), so the
   "night approach" frame is actually night.
@@ -201,18 +235,29 @@ Contract: `docs/REALISM-BAR.md`, plan: `docs/passes/pass-1.md`.
 - `scripts/capture-screens.mjs`: bounded tile waits after the first Actions
   evidence run showed the software renderer can spend the whole timeout on
   every scene (45 s warm-up, 60 s settle).
-- Evidence: commit `51116fd`; Actions run
-  https://github.com/Tyty97299/RMFS/actions/runs/53053322560 (capture step
-  18.8 minutes, 7 PNGs committed as `c4d11ee`). In `s6-overcast-4000ft.png`
-  the camera sits above a pale cloud sea with mountain ridges breaking
-  through; there are no billboards in any frame.
-- Follow-up tuning (same item 2): the first full-resolution s6 frame showed a
-  flat pure-white deck because the extinction coefficient saturated on the
-  first ray sample, and night light points were reduced again (PAPI 3.2,
-  threshold 3, edge 2, approach 1.8 CSS px; halo 1.8-2.0x). Extinction was
-  lowered to 0.0019 (stratus) / 0.0045 (cumulus) and the ambient/sun terms
-  rebalanced so the deck shows grey-blue shaded areas and brighter tops.
-  Re-checked locally at 1x DPR only.
+- Commits: `51116fd` (cloud pass, notes), `5ba6bd5` (tuning: cloud deck
+  optics, smaller night light points, notes).
+- Actions runs:
+  - https://github.com/Tyty97299/RMFS/actions/runs/53053322560 on `51116fd`
+    (capture step 18.8 min, 7 PNGs committed as `c4d11ee`);
+  - https://github.com/Tyty97299/RMFS/actions/runs/53056393757 on `5ba6bd5`
+    (final state of this pass; capture step 15.1 min, 7 PNGs committed as
+    `e0e41f19`).
+- What the final `s6-overcast-4000ft.png` (from `e0e41f19`) shows: the camera
+  sits above a pale cloud sea; mountain ridges break through it; the deck has
+  soft grey-blue shaded areas toward the camera and white tops toward the
+  horizon; no billboard is visible in any of the seven frames.
+- Follow-up tuning in `5ba6bd5`: the first full-resolution s6 frame (`c4d11ee`)
+  showed a flat pure-white deck because the extinction coefficient saturated
+  on the first ray sample. Extinction was lowered to 0.0019 (stratus) /
+  0.0045 (cumulus), the ambient/sun terms rebalanced, and night light cores
+  reduced again (PAPI 3.2, threshold 3, edge 2, approach 1.8 CSS px; halo
+  1.8-2.0x).
+- Final `s7-perf-overlay.png` (run 53056393757, SwiftShader on the macOS
+  runner, **not device**): FPS 12, 1% low 10.0, GPU n/a, CPU 2.7 ms, JS
+  0.8 ms, memory 326 MB, tiles 320, cache 0, quality 100% HIGH. The FPS chip
+  in the same frame reads 13 FPS (a different averaging window from the
+  overlay's 2400-frame buffer).
 
 ### What is still rough (item 2)
 
