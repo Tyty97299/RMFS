@@ -25,6 +25,7 @@ export const DEFAULT_SETTINGS = {
   volume: 0.65,
   speech: true,
   haptics: true,
+  perfOverlay: false,               // FPS / frame-time overlay, off by default
   hudLayout: "full",                // full | compact
   allowTiltWhileChase: false,
   selection: { aircraftId: "a330-300", liveryId: "airfrance", origin: "LFPG", dest: "KJFK", paxPct: 80, cargoPct: 55, fuelPct: 45 },

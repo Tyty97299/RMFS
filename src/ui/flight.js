@@ -58,6 +58,8 @@ export class FlightController {
     this.calloutTimer = null;
     this.hintTimer = null;
     this.rafHandle = 0;
+    this.frozen = false; // scripted capture hold: physics paused, rendering and perf sampling continue
+    this.perf = { frames: [], lastSample: 0, jsEma: 0, lastStats: null };
     this._bind();
   }
 
@@ -73,6 +75,8 @@ export class FlightController {
       wxChip: $("#ft-wx-chip"), trafficChip: $("#ft-traffic-chip"), fps: $("#ft-fps"),
       gear: $("#btn-gear"), flapsVal: $("#flaps-val"), spoilerArm: $("#btn-spoiler-arm"), spoilerDeploy: $("#btn-spoiler-deploy"),
       autoBrake: $("#btn-autobrake"), parkBrake: $("#btn-parkbrake"), pushback: $("#btn-pushback"), ecamBtn: $("#btn-ecam"),
+      perfOverlay: $("#perf-overlay"), perfFps: $("#perf-fps"), perfLow: $("#perf-low"), perfGpu: $("#perf-gpu"), perfCpu: $("#perf-cpu"),
+      perfJs: $("#perf-js"), perfMem: $("#perf-mem"), perfTiles: $("#perf-tiles"), perfCache: $("#perf-cache"), perfRender: $("#perf-render"),
     };
     // Pause / MCP / camera
     $("#btn-pause").addEventListener("click", () => { this.audio.oneShot("click"); this.openPause(); });
@@ -293,7 +297,7 @@ export class FlightController {
     engine.setMenuMode(false);
     engine.setCloudDisplay(settings.showClouds);
     engine.setWeatherClouds(weather, airport.lat, airport.lon, airport.elevM || (airport.elevFt || 0) * 0.3048);
-    engine.setTimeOfDay({ preset: settings.timePreset, weather, lon: airport.lon });
+    engine.setTimeOfDay({ preset: settings.timePreset, weather, lon: airport.lon, date: this.ctx.timeDate || null });
     engine.setOsmEnrichment(settings.osmBuildings);
     await engine.loadAirport(airport, { enrich: settings.osmBuildings });
     if (token !== this.token) return;
@@ -305,7 +309,9 @@ export class FlightController {
     const cam = this.ctx.initialCamera || this.camera || "chase";
     this.camera = CAMERAS.includes(cam) ? cam : "chase";
     engine.setCameraMode(this.camera);
+    this.frozen = false;
     this._updateCameraButtons();
+    this.applyPerfSetting();
     this._updateAtmosphereOverlay();
     this._updateHeader();
     // First frame immediately so there is no empty frame after load.
@@ -570,11 +576,104 @@ export class FlightController {
     this.el.rain.classList.toggle("snow", !!wx && wx.precipType === "snow");
   }
 
+  /* ============================== performance overlay ============================== */
+  applyPerfSetting() {
+    const on = !!(state.settings && state.settings.perfOverlay);
+    this.root.classList.toggle("perf-on", on);
+    if (this.el.perfOverlay) this.el.perfOverlay.classList.toggle("hidden", !on);
+    if (this.el.fps) this.el.fps.textContent = on ? (this.el.fps.textContent || "— FPS") : "";
+    if (on) {
+      this.perf.frames.length = 0;
+      this.perf.lastSample = 0;
+      this.engine.enablePerfProbe?.();
+    } else {
+      this.engine.disablePerfProbe?.();
+    }
+  }
+
+  _perfFrame(dtRaw) {
+    const p = this.perf;
+    const ms = dtRaw * 1000;
+    if (ms > 0 && ms < 10000) {
+      p.frames.push(ms);
+      if (p.frames.length > 2400) p.frames.splice(0, p.frames.length - 2400);
+    }
+    if (!(state.settings && state.settings.perfOverlay)) return;
+    this.fpsAccum += dtRaw; this.fpsFrames++;
+    if (this.fpsAccum >= 0.5) {
+      const fps = Math.round(this.fpsFrames / this.fpsAccum);
+      this.fpsAccum = 0; this.fpsFrames = 0;
+      if (this.el.fps) this.el.fps.textContent = `${fps} FPS`;
+    }
+  }
+
+  _perfUpdate(dtRaw) {
+    if (!(state.settings && state.settings.perfOverlay) || !this.el.perfOverlay) return;
+    const p = this.perf;
+    p.lastSample += dtRaw;
+    if (p.lastSample < 0.25) return;
+    p.lastSample = 0;
+    const frames = p.frames;
+    if (!frames.length) return;
+    const sum = frames.reduce((a, b) => a + b, 0);
+    const fps = frames.length / (sum / 1000);
+    const sorted = frames.slice().sort((a, b) => b - a);
+    const nLow = Math.max(1, Math.floor(sorted.length * 0.01));
+    const lowFps = 1000 / (sorted.slice(0, nLow).reduce((a, b) => a + b, 0) / nLow);
+    const probe = this.engine.getPerfStats?.() || {};
+    const jsMs = p.jsEma || 0;
+    const cpuMs = jsMs + (probe.renderMs || 0);
+    const gpuMs = probe.gpuMs != null ? probe.gpuMs : null;
+    let memMb = null;
+    try { if (performance.memory && performance.memory.usedJSHeapSize) memMb = performance.memory.usedJSHeapSize / 1048576; } catch { /* unavailable */ }
+    const q = this.engine.quality || {};
+    const set = (el, txt) => { if (el) el.textContent = txt; };
+    set(this.el.perfFps, String(Math.round(fps)));
+    set(this.el.perfLow, lowFps.toFixed(1));
+    set(this.el.perfGpu, gpuMs != null ? `${gpuMs.toFixed(1)} ms` : "n/a");
+    set(this.el.perfCpu, `${cpuMs.toFixed(1)} ms`);
+    set(this.el.perfJs, `${jsMs.toFixed(1)} ms`);
+    set(this.el.perfMem, memMb != null ? `${memMb.toFixed(0)} MB` : "n/a");
+    set(this.el.perfTiles, String(probe.tiles ?? 0));
+    set(this.el.perfCache, String(probe.tilesQueued ?? 0));
+    set(this.el.perfRender, `${Math.round((q.resScale || 1) * 100)}% ${String(this.engine.qualityName || "").toUpperCase()}`);
+    p.lastStats = {
+      fps: Math.round(fps), lowFps: Number(lowFps.toFixed(1)), frames: frames.length,
+      gpuMs: gpuMs != null ? Number(gpuMs.toFixed(2)) : null, gpuSupported: !!probe.gpuSupported,
+      cpuMs: Number(cpuMs.toFixed(2)), jsMs: Number(jsMs.toFixed(2)), renderMs: Number((probe.renderMs || 0).toFixed(2)),
+      memMb: memMb != null ? Math.round(memMb) : null, tiles: probe.tiles ?? 0, tilesCached: probe.tilesQueued ?? 0,
+      quality: this.engine.qualityName || "", renderScale: q.resScale || 1, updatedAt: Date.now(),
+    };
+  }
+
   /* ============================== main loop ============================== */
   tick(dtRaw) {
     if (!this.active || !this.phase) return;
+    const t0 = performance.now();
+    this._perfFrame(dtRaw);
+    if (this.frozen) this._tickFrozen(dtRaw); else this._tickLive(dtRaw);
+    const jsMs = performance.now() - t0;
+    this.perf.jsEma = this.perf.jsEma ? this.perf.jsEma * 0.88 + jsMs * 0.12 : jsMs;
+    this._perfUpdate(dtRaw);
+  }
+
+  /** Static hold for scripted captures: no physics or input, camera and render stay live. */
+  _tickFrozen(dtRaw) {
+    const dt = Math.min(0.25, Math.max(0.001, dtRaw));
+    const tl = this._tl || this.physics.getTelemetry();
+    const ctl = this.physics.getControls();
+    this.engine.updateAircraft(tl, ctl, 0);
+    this.engine.updateCamera(tl, 0);
+    this.hudAccum += dt;
+    if (this.hudAccum >= 0.1) {
+      this.hudAccum = 0;
+      this._renderInstruments(tl);
+      this._updateHud(tl, ctl);
+    }
+  }
+
+  _tickLive(dtRaw) {
     const dt = Math.min(0.06, Math.max(0.001, dtRaw));
-    this.fpsAccum += dt; this.fpsFrames++;
     if (this.replay.active) { this._tickReplay(dt); return; }
     if (this.paused) return;
     const ph = this.physics, ap = this.autopilot, ac = this.ctx.aircraft;
@@ -680,12 +779,6 @@ export class FlightController {
       this.hudAccum = 0;
       this._renderInstruments(tl);
       this._updateHud(tl, ctl);
-    }
-    // fPS chip
-    if (this.fpsAccum >= 0.5) {
-      const fps = Math.round(this.fpsFrames / this.fpsAccum);
-      this.fpsAccum = 0; this.fpsFrames = 0;
-      if (this.el.fps) this.el.fps.textContent = `${fps} FPS`;
     }
     // Audio
     this.audio.update(tl, this._audioControls(ctl, ov), dt);
@@ -1165,6 +1258,9 @@ export class FlightController {
     this.el.alert.classList.remove("show");
     this.el.mcp.classList.add("hidden");
     this.el.replayBanner.classList.add("hidden");
+    this.frozen = false;
+    this.root.classList.remove("perf-on");
+    this.engine.disablePerfProbe?.();
     const ph = this.physics;
     if (ph && ph.state) { ph.controls.throttle = 0; ph.controls.reverse = false; }
     closeModal(true);

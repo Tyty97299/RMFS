@@ -130,6 +130,7 @@ async function init() {
   requestAnimationFrame(loop);
   // Read-only diagnostic handle for the browser console and automated checks.
   window.__RMFS_DEBUG__ = { get flight() { return flight; }, get engine() { return engine; }, get planner() { return planner; } };
+  installCaptureHook();
   window.__RMFS_READY__ = true;
   // Warm the menu weather widget.
   refreshMenuWeather();
@@ -217,6 +218,7 @@ async function exitFlight(target = "menu") {
   engine?.setTrafficEnabled(false);
   engine?.clearTrails();
   engine?.setWeatherClouds?.(null);
+  engine?.clearCaptureCamera?.();
   audio?.setActive(false);
   Bridge.setOrientation("portrait");
   Bridge.setKeepAwake(false);
@@ -346,7 +348,7 @@ async function refreshMenuWeather() {
 /* ------------------------------------------------------------------ */
 /* Flight launch                                                       */
 /* ------------------------------------------------------------------ */
-async function launchFlight({ mode = "runway", depCode, arrCode, depRunwaySpec = null, arrRunwaySpec = null, weatherDep = null, weatherArr = null, load = null, initialCamera = "chase" }) {
+async function launchFlight({ mode = "runway", depCode, arrCode, depRunwaySpec = null, arrRunwaySpec = null, weatherDep = null, weatherArr = null, load = null, initialCamera = "chase", timeDate = null }) {
   const dep = getAirport(depCode) || getAirport(state.settings.selection.origin) || getAirport("LFPG");
   const arr = getAirport(arrCode) || getAirport(state.settings.selection.dest) || getAirport("KJFK");
   if (!dep || !arr) { toast("Select valid departure and arrival airports", "warn"); return; }
@@ -365,7 +367,7 @@ async function launchFlight({ mode = "runway", depCode, arrCode, depRunwaySpec =
   const routeNm = dep.icao === arr.icao ? 0 : haversineNm(dep.lat, dep.lon, arr.lat, arr.lon);
   await flight.start({
     dep, arr, aircraft: ac, livery: liv, mode, depRunwaySpec, arrRunwaySpec, weatherDep, weatherArr,
-    routeNm, load: load || loadFromSelection(ac), initialCamera,
+    routeNm, load: load || loadFromSelection(ac), initialCamera, timeDate,
   });
 }
 
@@ -954,6 +956,7 @@ function renderSettings() {
           <p class="hint">Higher quality streams sharper satellite imagery, denser terrain and more clouds. Lower settings use less battery and memory.</p>
           <div class="seg" id="set-quality">${segButtons("quality", [["low", "Low"], ["medium", "Medium"], ["high", "High"], ["ultra", "Ultra"]], s.quality)}</div>
           <p class="hint" id="set-quality-note"></p>
+          ${toggleRow("perfOverlay", "Performance overlay", "Shows FPS, 1% low, GPU / CPU / JS frame times, memory, cached tiles and render scale during flight. Off by default.")}
           ${toggleRow("showClouds", "Volumetric-style clouds", "Use the METAR cloud base and coverage to place cloud layers near the airport.")}
           ${toggleRow("osmBuildings", "OpenStreetMap 3D buildings", "Extrude real OSM buildings and taxiways near the airport (Overpass API, best effort).")}
           <div class="seg-label"><span>Map style</span></div>
@@ -1086,6 +1089,7 @@ function applySettingChange() {
   engine?.setMapStyle(s.mapStyle);
   engine?.setOsmEnrichment(s.osmBuildings);
   engine?.setCloudDisplay(s.showClouds);
+  flight?.applyPerfSetting?.();
   audio?.setEnabled(s.sound);
   audio?.setVolume(s.volume);
 }
@@ -1169,6 +1173,140 @@ function showAbout() {
       <p class="disclaimer"><b>Disclaimer:</b> RMFS is for entertainment and education. It is not a certified training device and must not be used for real-world navigation or flight operations. Always follow real charts, NOTAMs and ATC instructions in the air.</p>
       <div class="btn-row"><button class="btn primary" data-close-modal>Close</button></div>
     </div>`, { className: "about-backdrop", dismissible: true }).el.querySelectorAll("[data-close-modal]").forEach((b) => b.addEventListener("click", () => closeModal()));
+}
+
+/* ------------------------------------------------------------------ */
+/* Scripted evidence capture hook (CI screenshots)                     */
+/* ------------------------------------------------------------------ */
+// Deterministic weather objects keep captures repeatable offline (no NOAA / Overpass calls).
+const CAPTURE_WEATHER = {
+  clear: {
+    source: "SIMULATED", icao: "LOWI", stationName: "Innsbruck", obsTime: "2026-06-21T12:00:00Z",
+    rawMetar: "RMFS CAPTURE LOWI 08004KT 9999 CAVOK 18/08 Q1013", rawTaf: "",
+    windDirDeg: 80, windSpeedKt: 4, windGustKt: 4, windVariable: false, visibilityKm: 12,
+    clouds: [{ cover: "CAVOK", baseFt: 12000 }], cloudCoverPct: 0, cloudBaseFt: 12000, ceilingFt: null,
+    tempC: 18, dewC: 8, qnhHpa: 1013, precip: 0, precipType: "none", weatherLabel: "Dry",
+    turbulence: 0.03, flightCategory: "VFR", altimeterInHg: 29.92,
+  },
+  overcast: {
+    source: "SIMULATED", icao: "LOWI", stationName: "Innsbruck", obsTime: "2026-06-21T12:00:00Z",
+    rawMetar: "RMFS CAPTURE LOWI 08008KT 6000 RA OVC032 11/09 Q1008", rawTaf: "",
+    windDirDeg: 80, windSpeedKt: 8, windGustKt: 12, windVariable: false, visibilityKm: 6,
+    clouds: [{ cover: "OVC", baseFt: 3200 }], cloudCoverPct: 100, cloudBaseFt: 3200, ceilingFt: 3200,
+    tempC: 11, dewC: 9, qnhHpa: 1008, precip: 0.55, precipType: "rain", weatherLabel: "Rain showers",
+    turbulence: 0.25, flightCategory: "MVFR", altimeterInHg: 29.77,
+  },
+};
+
+function installCaptureHook() {
+  const waitFrames = (n) => new Promise((res) => { let i = 0; const f = () => (++i >= n ? res() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+  window.__RMFS_CAPTURE__ = {
+    ready: true,
+    weatherPresets: Object.keys(CAPTURE_WEATHER),
+    async run(scene) {
+      const s = state.settings;
+      s.quality = scene.quality || "high";
+      s.controlMode = "joystick";
+      s.osmBuildings = false;
+      s.showTraffic = false;
+      s.sound = false; s.speech = false; s.haptics = false;
+      s.showClouds = true;
+      s.mapStyle = "satellite";
+      s.timePreset = scene.timePreset || "day";
+      s.perfOverlay = !!scene.perfOverlay;
+      s.assists = { stability: true, autoTrim: true, autoSpoilers: true };
+      s.selection.aircraftId = scene.aircraftId || "a330-300";
+      s.selection.liveryId = scene.liveryId || "";
+      s.selection.origin = scene.dep || "LOWI";
+      s.selection.dest = scene.arr || scene.dep || "LOWI";
+      saveSettings(s);
+      engine.setResolutionQuality(s.quality);
+      engine.setMapStyle(s.mapStyle);
+      engine.setOsmEnrichment(false);
+      engine.setCloudDisplay(true);
+      if (typeof engine.setPostFxQuality === "function") engine.setPostFxQuality(s.quality);
+      engine.clearCaptureCamera();
+      const wx = CAPTURE_WEATHER[scene.weather] || CAPTURE_WEATHER.clear;
+      const timeDate = scene.timeLocal ? new Date(scene.timeLocal) : null;
+      const camera = scene.camera === "free" ? "chase" : (scene.camera || "chase");
+      if (scene.timeDateOverride) s.timePreset = scene.timePreset || "day";
+      await launchFlight({
+        mode: scene.mode || "final3",
+        depCode: scene.dep || "LOWI", arrCode: scene.arr || scene.dep || "LOWI",
+        weatherDep: { ...wx }, weatherArr: { ...wx },
+        initialCamera: camera, timeDate,
+      });
+      if (!flight || !flight.active || !flight.phase) throw new Error("Flight did not start for capture");
+      const ph = flight.physics, st = ph.state, rwy = flight.runway;
+      if (scene.teleport) {
+        const t = scene.teleport;
+        ph.resetFinal({ distanceNm: t.distNm ?? 3, speedKt: t.iasKt });
+        if (t.altAglFt != null) st.pos.d = -(t.altAglFt * 0.3048);
+        flight.touchdown = null; flight.summaryShown = false; flight.crashShown = false;
+      }
+      // Clean frame: no toasts, hints, autopilot panel or modals.
+      const toastRoot = qs("#toast-root"); if (toastRoot) toastRoot.style.display = "none";
+      const loadOv = qs("#loading-overlay"); if (loadOv) loadOv.classList.add("hidden");
+      qs("#modal-root")?.replaceChildren();
+      flight.el.mcp.classList.add("hidden");
+      flight.setCamera(camera);
+      flight.el.lookHint.classList.add("hidden");
+      if (scene.orbit) Object.assign(engine.orbit, scene.orbit);
+      if (scene.camera === "free") {
+        const ca = scene.cameraAt || {};
+        const p = rwy.pointAt(ca.alongM ?? 4, ca.crossM ?? 0);
+        const ll = rwy.latLonFromLocal(p.n, p.e);
+        const elevM = flight.phase.airport.elevM ?? (flight.phase.airport.elevFt || 0) * 0.3048;
+        const groundM = await engine.groundHeightM(ll.lat, ll.lon, elevM);
+        engine.setCaptureCamera({
+          lat: ll.lat, lon: ll.lon, altM: groundM + (ca.altAglM ?? 2),
+          headingDeg: rwy.headingDeg + (ca.headingOffsetDeg || 0), pitchDeg: ca.pitchDeg ?? -2.5, rollDeg: 0, fovDeg: ca.fovDeg || 55,
+        });
+      }
+      flight.frozen = !!scene.frozen;
+      flight.applyPerfSetting();
+      const tl = ph.getTelemetry(); const ctl = ph.getControls();
+      flight._tl = tl;
+      engine.updateAircraft(tl, ctl, 0.016);
+      engine.updateCamera(tl, 0.016);
+      flight._renderInstruments(tl);
+      flight._updateHud(tl, ctl);
+      await waitFrames(4);
+      const stats = engine.getTileStats ? engine.getTileStats() : null;
+      return { ok: true, camera: flight.camera, frozen: flight.frozen, quality: s.quality, timePreset: s.timePreset, timeUTC: timeDate ? timeDate.toISOString() : null, tiles: stats, tl: { lat: tl.lat, lon: tl.lon, altFt: tl.altFt, aglFt: tl.aglFt, iasKt: tl.iasKt, hdg: tl.headingDeg } };
+    },
+    async waitTilesStable({ quietMs = 2000, timeoutMs = 120000 } = {}) {
+      const start = performance.now();
+      let last = -1;
+      let quietSince = performance.now();
+      let st = engine.getTileStats ? engine.getTileStats() : { active: 0, cached: 0, loaded: true };
+      while (performance.now() - start < timeoutMs) {
+        st = engine.getTileStats ? engine.getTileStats() : { active: 0, cached: 0, loaded: true };
+        const sig = `${st.active}|${st.cached}|${st.loaded ? 1 : 0}`;
+        if (sig !== last || st.active > 0 || !st.loaded) { last = sig; quietSince = performance.now(); }
+        else if (performance.now() - quietSince >= quietMs) return { ok: true, ...st, waitedMs: Math.round(performance.now() - start) };
+        await new Promise((r) => setTimeout(r, 250));
+      }
+      return { ok: false, ...st, waitedMs: Math.round(performance.now() - start) };
+    },
+    warmup(on) { engine.setTileWarmup?.(!!on); },
+    /** Re-seat the free camera on the terrain that is actually rendered now. */
+    refineCamera(scene) {
+      if (scene.camera !== "free" || !scene.cameraAt || !flight?.runway) return null;
+      const rwy = flight.runway, ca = scene.cameraAt;
+      const p = rwy.pointAt(ca.alongM ?? 4, ca.crossM ?? 0);
+      const ll = rwy.latLonFromLocal(p.n, p.e);
+      const h = engine.renderedGroundHeightM?.(ll.lat, ll.lon);
+      if (h == null) return null;
+      engine.setCaptureCamera({
+        lat: ll.lat, lon: ll.lon, altM: h + (ca.altAglM ?? 2),
+        headingDeg: rwy.headingDeg + (ca.headingOffsetDeg || 0), pitchDeg: ca.pitchDeg ?? -2.5, rollDeg: 0, fovDeg: ca.fovDeg || 55,
+      });
+      return { groundM: h, altM: h + (ca.altAglM ?? 2) };
+    },
+    perfStats() { return flight?.perf?.lastStats || null; },
+    overlayText() { return qs("#perf-overlay")?.innerText || ""; },
+  };
 }
 
 /* ------------------------------------------------------------------ */

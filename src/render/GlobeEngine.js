@@ -95,6 +95,10 @@ export class GlobeEngine {
     this._menuDriftLon = -10;
     this._destroyed = false;
     this.weatherFx = { cloudDs: null, night: false, forcedLights: false, preset: "live", weather: null };
+    this._perfProbe = null;
+    this._captureCamera = null;
+    this._savedFov = null;
+    this._tileLoadProgress = 0;
     this._preRender = () => this._onPreRender();
     this._onPointerDown = (e) => this._handlePointerDown(e);
     this._onPointerMove = (e) => this._handlePointerMove(e);
@@ -178,7 +182,7 @@ export class GlobeEngine {
     this.menuDs = new Cesium.CustomDataSource("rmfs-menu");
     viewer.dataSources.add(this.menuDs);
 
-    globe.tileLoadProgressEvent.addEventListener((n) => this.onEvent({ type: "tiles", count: n }));
+    globe.tileLoadProgressEvent.addEventListener((n) => { this._tileLoadProgress = n; this.onEvent({ type: "tiles", count: n }); });
     scene.preRender.addEventListener(this._preRender);
 
     const canvas = scene.canvas;
@@ -376,12 +380,12 @@ export class GlobeEngine {
   }
 
   /* --------------------------- weather, time & clouds --------------------------- */
-  setTimeOfDay({ preset = "live", weather = null, lon = 0, forceLights = false } = {}) {
+  setTimeOfDay({ preset = "live", weather = null, lon = 0, forceLights = false, date = null } = {}) {
     if (!this.viewer) return;
-    const date = timeForPreset(preset, lon);
-    this.viewer.clock.currentTime = Cesium.JulianDate.fromDate(date);
-    const phase = preset === "live" ? lightingPhase(date, lon) : preset;
-    const night = phase === "night" || phase === "dusk" || preset === "night";
+    const when = date ? new Date(date) : timeForPreset(preset, lon);
+    this.viewer.clock.currentTime = Cesium.JulianDate.fromDate(when);
+    const phase = preset === "live" || date ? lightingPhase(when, lon) : preset;
+    const night = phase === "night" || phase === "dusk" || preset === "night" || preset === "dusk";
     this.weatherFx.night = night;
     this.weatherFx.preset = preset;
     this.weatherFx.forcedLights = !!forceLights;
@@ -709,6 +713,15 @@ export class GlobeEngine {
       return v;
     };
     const pt = (f, r, u) => Cesium.Cartesian3.add(cg, vec(f, r, u), new Cesium.Cartesian3());
+    if (this._captureCamera) {
+      const c = this._captureCamera;
+      cam.setView({
+        destination: Cesium.Cartesian3.fromDegrees(c.lon, c.lat, c.altM),
+        orientation: { heading: Cesium.Math.toRadians(c.headingDeg || 0), pitch: Cesium.Math.toRadians(c.pitchDeg || 0), roll: Cesium.Math.toRadians(c.rollDeg || 0) },
+      });
+      if (c.fovDeg && cam.frustum && "fov" in cam.frustum) cam.frustum.fov = Cesium.Math.toRadians(c.fovDeg);
+      return;
+    }
     const mode = this.cameraMode;
     if (mode === "cockpit") {
       // Nose camera: just ahead of the radome so the fuselage shell never blocks the view.
@@ -768,6 +781,143 @@ export class GlobeEngine {
     const pos = pt(-L * 1.6, 0, R * 2.2);
     const target = pt(0, 0, R * 0.3);
     cam.setView({ destination: pos, orientation: { direction: Cesium.Cartesian3.normalize(Cesium.Cartesian3.subtract(target, pos, new Cesium.Cartesian3()), new Cesium.Cartesian3()), up: Uw } });
+  }
+
+  /* --------------------------- capture & performance probes --------------------------- */
+  /** Fixed camera for scripted evidence captures; cleared by clearCaptureCamera(). */
+  setCaptureCamera(cam) {
+    if (!this.viewer) return;
+    if (this._savedFov == null && this.viewer.camera.frustum && "fov" in this.viewer.camera.frustum) this._savedFov = this.viewer.camera.frustum.fov;
+    this._captureCamera = { lat: cam.lat, lon: cam.lon, altM: cam.altM, headingDeg: cam.headingDeg || 0, pitchDeg: cam.pitchDeg || 0, rollDeg: cam.rollDeg || 0, fovDeg: cam.fovDeg || 60 };
+  }
+  clearCaptureCamera() {
+    this._captureCamera = null;
+    if (this.viewer && this._savedFov != null && this.viewer.camera.frustum && "fov" in this.viewer.camera.frustum) {
+      this.viewer.camera.frustum.fov = this._savedFov;
+      this._savedFov = null;
+    }
+  }
+
+  /**
+   * Scripted-capture helper: load the same tile set at a lower render scale so slow
+   * software renderers (headless CI) can finish streaming, then restore the real scale.
+   */
+  setTileWarmup(on) {
+    if (!this.viewer) return;
+    if (!this._warmup) this._warmup = { on: false, res: 1, sse: 1.5 };
+    const w = this._warmup, scene = this.viewer.scene;
+    if (on && !w.on) {
+      w.on = true;
+      w.res = this.viewer.resolutionScale || 1;
+      w.sse = scene.globe.maximumScreenSpaceError || 1.5;
+      const scale = 0.3;
+      this.viewer.resolutionScale = Math.max(0.1, w.res * scale);
+      // Coarser set first (fast frames fill the ground), refined at full quality after warmup.
+      scene.globe.maximumScreenSpaceError = (w.sse / scale) * 1.8;
+    } else if (!on && w.on) {
+      w.on = false;
+      this.viewer.resolutionScale = w.res;
+      scene.globe.maximumScreenSpaceError = w.sse;
+    }
+  }
+
+  /** Current rendered terrain height (metres MSL) at a coordinate, or null. */
+  renderedGroundHeightM(lat, lon) {
+    try {
+      const h = this.viewer?.scene?.globe?.getHeight?.(Cesium.Cartographic.fromDegrees(lon, lat));
+      return Number.isFinite(h) ? h : null;
+    } catch { return null; }
+  }
+
+  /** Terrain height (metres MSL) at a coordinate, sampled from the active terrain provider. */
+  async groundHeightM(lat, lon, fallbackM = 0) {
+    let h = null;
+    try {
+      const carto = Cesium.Cartographic.fromDegrees(lon, lat);
+      const res = await Cesium.sampleTerrainMostDetailed(this.viewer.terrainProvider, [carto]);
+      h = res && res[0] ? res[0].height : null;
+      if (h == null && this.viewer.scene.globe.getHeight) h = this.viewer.scene.globe.getHeight(carto);
+    } catch { h = null; }
+    return Number.isFinite(h) && h > -1000 ? h : fallbackM;
+  }
+
+  /** Tile cache, load queue and tilesLoaded state for the HUD and the capture script. */
+  getTileStats() {
+    const v = this.viewer;
+    if (!v) return { loaded: false, active: 0, cached: 0 };
+    const g = v.scene.globe;
+    const surf = g._surface;
+    const cache = surf && surf._tileReplacementQueue ? surf._tileReplacementQueue.count : 0;
+    const queues = surf && surf._tileLoadQueueHigh ? surf._tileLoadQueueHigh.length + surf._tileLoadQueueMedium.length + surf._tileLoadQueueLow.length : (this._tileLoadProgress || 0);
+    return { loaded: !!g.tilesLoaded, active: queues, cached: cache };
+  }
+
+  /** Start sampling GPU frame time (EXT_disjoint_timer_query_webgl2) and render submit time. */
+  enablePerfProbe() {
+    if (this._perfProbe || !this.viewer) return;
+    const scene = this.viewer.scene;
+    let gl = null, ext = null;
+    try {
+      gl = scene.context?._gl || scene.canvas.getContext("webgl2");
+      ext = gl ? gl.getExtension("EXT_disjoint_timer_query_webgl2") : null;
+    } catch { gl = null; ext = null; }
+    const p = { gl, ext, active: null, queries: [], samples: [], submitMs: 0, tPre: 0 };
+    p.pre = () => {
+      p.tPre = performance.now();
+      if (p.ext && gl && !p.active && p.queries.length < 8) {
+        try { const q = gl.createQuery(); gl.beginQuery(p.ext.TIME_ELAPSED_EXT, q); p.active = q; } catch { p.active = null; }
+      }
+    };
+    p.post = () => {
+      p.submitMs = performance.now() - p.tPre;
+      if (p.active && gl) { try { gl.endQuery(p.ext.TIME_ELAPSED_EXT); p.queries.push(p.active); } catch { /* disconnected */ } p.active = null; }
+    };
+    scene.preRender.addEventListener(p.pre);
+    scene.postRender.addEventListener(p.post);
+    this._perfProbe = p;
+  }
+
+  disablePerfProbe() {
+    const p = this._perfProbe;
+    if (!p) return;
+    this._perfProbe = null;
+    try {
+      if (this.viewer) {
+        this.viewer.scene.preRender.removeEventListener(p.pre);
+        this.viewer.scene.postRender.removeEventListener(p.post);
+      }
+      if (p.gl) for (const q of p.queries) { try { p.gl.deleteQuery(q); } catch { /* ignore */ } }
+      if (p.gl && p.active) { try { p.gl.deleteQuery(p.active); } catch { /* ignore */ } }
+    } catch { /* ignore */ }
+  }
+
+  _pollGpuQueries() {
+    const p = this._perfProbe;
+    if (!p || !p.gl || !p.ext) return;
+    const gl = p.gl;
+    try {
+      if (gl.isContextLost && gl.isContextLost()) return;
+      const disjoint = gl.getParameter(p.ext.GPU_DISJOINT_EXT);
+      while (p.queries.length) {
+        const q = p.queries[0];
+        if (!gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE)) break;
+        p.queries.shift();
+        if (!disjoint) {
+          const ns = gl.getQueryParameter(q, gl.QUERY_RESULT);
+          if (ns > 0 && ns < 1e9) { p.samples.push(ns / 1e6); if (p.samples.length > 30) p.samples.shift(); }
+        }
+        gl.deleteQuery(q);
+      }
+    } catch { /* private context or lost */ }
+  }
+
+  getPerfStats() {
+    this._pollGpuQueries();
+    const p = this._perfProbe;
+    const t = this.getTileStats();
+    let gpuMs = null;
+    if (p && p.gl && p.ext && p.samples.length) gpuMs = p.samples.reduce((a, b) => a + b, 0) / p.samples.length;
+    return { gpuMs, gpuSupported: !!(p && p.ext), renderMs: p ? p.submitMs : 0, tiles: t.cached, tilesQueued: t.active, tilesLoaded: t.loaded };
   }
 
   /** World position (ECEF) of a local aircraft point; useful for labels/markers. */
