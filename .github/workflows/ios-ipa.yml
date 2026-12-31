@@ -56,13 +56,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ios/build
+          exec > >(tee ios/build/sim-smoke.log) 2>&1
+          echo "[smoke] selecting an iPhone simulator"
           DEVICE=$(xcrun simctl list devices available | grep -m1 -E "^[[:space:]]+iPhone " | sed -E 's/.*\(([0-9A-Fa-f-]{36})\).*/\1/')
-          if [ -z "${DEVICE:-}" ]; then echo "No iPhone simulator is available"; xcrun simctl list devices available; exit 1; fi
-          echo "Simulator device: $DEVICE"
+          if [ -z "${DEVICE:-}" ]; then echo "[smoke] no iPhone simulator is available"; xcrun simctl list devices available; exit 1; fi
+          echo "[smoke] device $DEVICE"
+          echo "[smoke] booting simulator"
           xcrun simctl boot "$DEVICE" 2>/dev/null || true
           xcrun simctl bootstatus "$DEVICE" -b
-          set -o pipefail
-          xcodebuild build \
+          echo "[smoke] building simulator app"
+          if ! xcodebuild build \
             -project ios/RMFS.xcodeproj \
             -scheme RMFS \
             -configuration Debug \
@@ -73,22 +76,32 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="-" \
             DEVELOPMENT_TEAM="" \
-            | tail -20
+            > ios/build/sim-build.log 2>&1; then
+            echo "[smoke] xcodebuild failed"
+            grep -E "error:|BUILD FAILED|The following build commands failed" ios/build/sim-build.log | head -30 || true
+            tail -30 ios/build/sim-build.log || true
+            exit 1
+          fi
+          tail -3 ios/build/sim-build.log
           APP="$PWD/ios/build/sim/Build/Products/Debug-iphonesimulator/RMFS.app"
-          if [ ! -d "$APP" ]; then echo "Simulator app was not built"; find ios/build/sim -maxdepth 5 -name '*.app'; exit 1; fi
+          if [ ! -d "$APP" ]; then echo "[smoke] simulator app was not built"; find ios/build/sim -maxdepth 5 -name '*.app' || true; exit 1; fi
+          echo "[smoke] installing the app"
           xcrun simctl install "$DEVICE" "$APP"
+          echo "[smoke] launching dev.rmfs.app"
           rm -f ios/build/sim-console.log
           xcrun simctl launch --console-pty "$DEVICE" dev.rmfs.app > ios/build/sim-console.log 2>&1 &
           LAUNCH_PID=$!
           OK=0
-          for i in $(seq 1 45); do
+          for i in $(seq 1 40); do
             if grep -q "RMFS_BOOT_OK" ios/build/sim-console.log 2>/dev/null; then OK=1; break; fi
             sleep 2
           done
           kill "$LAUNCH_PID" 2>/dev/null || true
           xcrun simctl terminate "$DEVICE" dev.rmfs.app 2>/dev/null || true
-          if [ "$OK" != "1" ]; then echo "The simulator boot marker was not found"; tail -40 ios/build/sim-console.log || true; exit 1; fi
-          echo "Simulator boot smoke passed: $(grep -m1 RMFS_BOOT_OK ios/build/sim-console.log)"
+          echo "[smoke] console log (first 60 lines):"
+          head -60 ios/build/sim-console.log || true
+          if [ "$OK" != "1" ]; then echo "[smoke] boot marker not found"; exit 1; fi
+          echo "[smoke] passed: $(grep -m1 RMFS_BOOT_OK ios/build/sim-console.log)"
 
       - name: Archive unsigned app
         working-directory: ios
@@ -148,11 +161,15 @@ jobs:
           fi
           gh release upload latest-build RMFS-unsigned.ipa --clobber
 
-      - name: Upload build log on failure
+      - name: Upload failure logs
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: xcodebuild-log
-          path: ios/build.log
+          name: ci-failure-logs
+          path: |
+            ios/build.log
+            ios/build/sim-smoke.log
+            ios/build/sim-console.log
+            ios/build/sim-build.log
           if-no-files-found: ignore
           retention-days: 14
