@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  parseMetarJson, syntheticWeather, timeForPreset, lightingPhase, windComponents, formatWind,
+  parseMetarJson, syntheticWeather, timeForPreset, lightingPhase, windComponents, formatWind, solarPosition,
 } from "../src/sim/Weather.js";
 
 test("parseMetarJson reads wind, visibility, clouds, temperature and QNH", () => {
@@ -85,6 +85,20 @@ test("wind helpers compute head and crosswind", () => {
   assert.equal(formatWind({ windDirDeg: 274, windSpeedKt: 12, windGustKt: 12 }), "270° 12kt");
   assert.equal(formatWind({ windDirDeg: 0, windSpeedKt: 8, windGustKt: 17 }), "000° 8kt G17");
   assert.equal(formatWind({ windVariable: true, windSpeedKt: 4, windGustKt: 4 }), "VRB° 4kt");
+});
+
+test("solar position at LOWI matches the NOAA solar calculator within 1 degree (rule L2)", () => {
+  // LOWI (47.260 N, 11.344 E), 2026-06-21 18:10 CEST = 16:10 UTC.
+  // NOAA Solar Calculator reference: azimuth 275.0 deg, apparent elevation 28.1 deg.
+  const sun = solarPosition(new Date("2026-06-21T16:10:00Z"), 47.260, 11.344);
+  assert.ok(Math.abs(sun.azimuthDeg - 275.0) <= 1.0, `azimuth ${sun.azimuthDeg.toFixed(2)} deg vs NOAA 275.0 deg`);
+  assert.ok(Math.abs(sun.apparentElevationDeg - 28.1) <= 1.0, `elevation ${sun.apparentElevationDeg.toFixed(2)} deg vs NOAA 28.1 deg`);
+  // Sanity checks: solar noon in June is high, midnight is below the horizon.
+  const noon = solarPosition(new Date("2026-06-21T11:15:00Z"), 47.260, 11.344);
+  assert.ok(noon.apparentElevationDeg > 64 && noon.apparentElevationDeg < 68, `noon elevation ${noon.apparentElevationDeg.toFixed(2)}`);
+  assert.ok(Math.abs(noon.azimuthDeg - 180) < 4, `noon azimuth ${noon.azimuthDeg.toFixed(2)}`);
+  const midnight = solarPosition(new Date("2026-06-21T23:15:00Z"), 47.260, 11.344);
+  assert.ok(midnight.apparentElevationDeg < -15, `midnight elevation ${midnight.apparentElevationDeg.toFixed(2)}`);
 });
 
 test("lighting presets map to the right local solar phase", () => {

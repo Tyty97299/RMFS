@@ -2,7 +2,7 @@ import * as Cesium from "cesium";
 import { buildAirportOverlay, buildRunwayLights } from "./airportOverlay.js";
 import { buildAircraftGLB, glbCacheKey } from "./ModelBuilder.js";
 import { destinationPoint, toRad, wrap360, clamp } from "../sim/geo.js";
-import { timeForPreset, lightingPhase } from "../sim/Weather.js";
+import { timeForPreset, lightingPhase, solarPosition } from "../sim/Weather.js";
 import { Bridge } from "../native/Bridge.js";
 
 const ESRI_IMAGERY = "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer";
@@ -11,11 +11,59 @@ const OSM_TILES = "https://tile.openstreetmap.org/";
 const OVERPASS = "https://overpass-api.de/api/interpreter";
 
 export const QUALITY_PRESETS = {
-  low: { label: "Low", sse: 3.2, resScale: 0.62, tileCache: 120, antialias: false, fx: false, trafficLimit: 8, cloudMax: 14 },
-  medium: { label: "Medium", sse: 2.2, resScale: 0.8, tileCache: 200, antialias: true, fx: true, trafficLimit: 14, cloudMax: 26 },
-  high: { label: "High", sse: 1.5, resScale: 1.0, tileCache: 320, antialias: true, fx: true, trafficLimit: 22, cloudMax: 36 },
-  ultra: { label: "Ultra", sse: 1.05, resScale: 1.0, tileCache: 460, antialias: true, fx: true, trafficLimit: 30, cloudMax: 48 },
+  low: { label: "Low", sse: 3.2, resScale: 0.62, tileCache: 120, antialias: false, fx: false, shadowSize: 1024, trafficLimit: 8, cloudMax: 14 },
+  medium: { label: "Medium", sse: 2.2, resScale: 0.8, tileCache: 200, antialias: true, fx: true, shadowSize: 1024, trafficLimit: 14, cloudMax: 26 },
+  high: { label: "High", sse: 1.5, resScale: 1.0, tileCache: 320, antialias: true, fx: true, shadowSize: 2048, trafficLimit: 22, cloudMax: 36 },
+  ultra: { label: "Ultra", sse: 1.05, resScale: 1.0, tileCache: 460, antialias: true, fx: true, shadowSize: 2048, trafficLimit: 30, cloudMax: 48 },
 };
+
+// Final-pass ACES filmic tone map (runs on the LDR scene texture; no channel clips white paint or cloud tops).
+const ACES_TONEMAP_FS = `
+uniform sampler2D colorTexture;
+uniform float exposure;
+uniform float saturation;
+in vec2 v_textureCoordinates;
+vec3 rmfsAces(vec3 x) {
+  const float a = 2.51; const float b = 0.03; const float c = 2.43; const float d = 0.59; const float e = 0.14;
+  return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+}
+void main() {
+  vec4 src = texture(colorTexture, v_textureCoordinates);
+  vec3 lin = pow(src.rgb, vec3(2.2)) * exposure;
+  vec3 mapped = rmfsAces(lin * 0.82);
+  float l = dot(mapped, vec3(0.2126, 0.7152, 0.0722));
+  mapped = mix(vec3(l), mapped, saturation);
+  out_FragColor = vec4(pow(clamp(mapped, 0.0, 1.0), vec3(1.0 / 2.2)), src.a);
+}
+`;
+
+// Small-radius glow for the sun disc and night lights (high threshold, 16 taps over two rings).
+const BLOOM_FS = `
+uniform sampler2D colorTexture;
+uniform float threshold;
+uniform float strength;
+uniform vec2 texelSize;
+in vec2 v_textureCoordinates;
+void main() {
+  vec4 src = texture(colorTexture, v_textureCoordinates);
+  vec3 glow = vec3(0.0);
+  float wsum = 0.0;
+  for (int ring = 1; ring <= 2; ring++) {
+    float r = float(ring) * 2.2;
+    for (int i = 0; i < 8; i++) {
+      float a = float(i) * 0.7853982 + float(ring) * 0.3926991;
+      vec2 off = vec2(cos(a), sin(a)) * texelSize * r;
+      vec3 c = texture(colorTexture, v_textureCoordinates + off).rgb;
+      float l = max(max(c.r, c.g), c.b);
+      float bright = smoothstep(threshold, threshold + 0.2, l);
+      float w = 1.0 / float(ring);
+      glow += c * bright * w; wsum += w;
+    }
+  }
+  glow /= max(wsum, 0.0001);
+  out_FragColor = vec4(min(src.rgb + glow * strength, vec3(1.0)), src.a);
+}
+`;
 
 const IMG = {};
 function makeSprites() {
@@ -164,6 +212,16 @@ export class GlobeEngine {
     scene.screenSpaceCameraController.enableTilt = false;
     scene.screenSpaceCameraController.enableLook = false;
     scene.postProcessStages.fxaa.enabled = true;
+    // Sun shadows on aircraft, airport and terrain (rule L4). Soft PCF; bias via normal offset.
+    try {
+      viewer.shadowMap.enabled = true;
+      viewer.shadowMap.softShadows = true;
+      viewer.shadowMap.size = q.shadowSize || 2048;
+      viewer.shadowMap.maximumDistance = 1400;
+      viewer.shadowMap.darkness = 0.42;
+      viewer.shadowMap.normalOffset = true;
+    } catch (err) { console.warn("Shadow map unavailable", err); }
+    this._initPostFx(scene, q);
     viewer.clock.currentTime = Cesium.JulianDate.fromDate(new Date());
     viewer.clock.shouldAnimate = false;
 
@@ -252,9 +310,54 @@ export class GlobeEngine {
     this.viewer.resolutionScale = this.quality.resScale;
     this.viewer.scene.globe.maximumScreenSpaceError = this.quality.sse;
     this.viewer.scene.globe.tileCacheSize = this.quality.tileCache;
+    try { if (this.viewer.shadowMap && !this._warmup?.on) this.viewer.shadowMap.size = this.quality.shadowSize || 2048; } catch { /* optional */ }
+    this.setPostFxQuality(name);
     this._applyLodBias();
   }
   _applyLodBias() { /* reserved for per-preset tuning */ }
+
+  /** Build the tone-mapping + bloom post-process chain (enabled on Medium and above). */
+  _initPostFx(scene, q) {
+    if (this._acesStage || !scene || !scene.postProcessStages) return;
+    try {
+      this._acesStage = scene.postProcessStages.add(new Cesium.PostProcessStage({
+        name: "rmfs_aces", fragmentShader: ACES_TONEMAP_FS,
+        uniforms: { exposure: 0.92, saturation: 1.04 }, enabled: !!q.fx,
+      }));
+      this._bloomStage = scene.postProcessStages.add(new Cesium.PostProcessStage({
+        name: "rmfs_bloom", fragmentShader: BLOOM_FS,
+        uniforms: {
+          threshold: 0.84, strength: 0.5,
+          texelSize: () => new Cesium.Cartesian2(1 / Math.max(1, scene.drawingBufferWidth), 1 / Math.max(1, scene.drawingBufferHeight)),
+        },
+        enabled: !!q.fx,
+      }));
+    } catch (err) { console.warn("Post-processing unavailable", err); this._acesStage = null; this._bloomStage = null; }
+  }
+
+  setPostFxQuality(name) {
+    const fx = !!QUALITY_PRESETS[name]?.fx;
+    if (this._acesStage) this._acesStage.enabled = fx;
+    if (this._bloomStage) this._bloomStage.enabled = fx;
+  }
+
+  /** Sun azimuth (deg clockwise from north) and elevation (deg) as Cesium lights the current scene. */
+  sunLocalAngles(date, latDeg, lonDeg) {
+    try {
+      const d = Cesium.Cartesian3.clone(this.viewer.scene.context.uniformState.sunDirectionWC, new Cesium.Cartesian3());
+      Cesium.Cartesian3.normalize(d, d);
+      const enu = Cesium.Transforms.eastNorthUpToFixedFrame(Cesium.Cartesian3.fromDegrees(lonDeg, latDeg));
+      const col = (i) => Cesium.Matrix4.getColumn(enu, i, new Cesium.Cartesian4());
+      const dot = (c) => d.x * c.x + d.y * c.y + d.z * c.z;
+      const east = dot(col(0)), north = dot(col(1)), up = dot(col(2));
+      const len = Math.hypot(east, north, up);
+      if (!(len > 0)) return null;
+      const elevationDeg = Math.asin(Math.max(-1, Math.min(1, up / len))) * 180 / Math.PI;
+      let azimuthDeg = Math.atan2(east, north) * 180 / Math.PI;
+      if (azimuthDeg < 0) azimuthDeg += 360;
+      return { azimuthDeg, elevationDeg };
+    } catch { return null; }
+  }
 
   /* --------------------------- airport rendering --------------------------- */
   async loadAirport(airport, { enrich = true } = {}) {
@@ -280,12 +383,22 @@ export class GlobeEngine {
       const lights = buildRunwayLights(airport);
       const coll = new Cesium.PointPrimitiveCollection();
       const elev = airport.elevFt ? airport.elevFt * 0.3048 : 0;
+      const litNow = !!(this.weatherFx.night || this.weatherFx.forcedLights);
       for (const l of lights) {
+        const pos = Cesium.Cartesian3.fromDegrees(l.lon, l.lat, elev + (l.kind === "papi" ? 4 : 2));
+        const size = l.size * (this.qualityName === "low" ? 0.8 : 1);
+        // Soft halo behind the core so runway and PAPI lights glow gently at night.
         coll.add({
-          position: Cesium.Cartesian3.fromDegrees(l.lon, l.lat, elev + (l.kind === "papi" ? 4 : 2)),
+          position: pos,
+          color: new Cesium.Color(l.color[0], l.color[1], l.color[2], Math.min(1, l.color[3] * 0.24)),
+          pixelSize: size * (l.kind === "papi" ? 2.2 : 2.4),
+          show: litNow,
+        });
+        coll.add({
+          position: pos,
           color: new Cesium.Color(l.color[0], l.color[1], l.color[2], l.color[3]),
-          pixelSize: l.size * (this.qualityName === "low" ? 0.8 : 1),
-          show: this.weatherFx.night || this.weatherFx.forcedLights,
+          pixelSize: size,
+          show: litNow,
         });
       }
       coll.show = this.weatherFx.night || this.weatherFx.forcedLights;
@@ -390,13 +503,34 @@ export class GlobeEngine {
     this.weatherFx.preset = preset;
     this.weatherFx.forcedLights = !!forceLights;
     this.weatherFx.weather = weather;
+    this._updateSunLight(when);
     this._applyWeatherLook(weather, night, forceLights);
     this._refreshLights();
+  }
+
+  /**
+   * Sun light follows the real sun elevation (NOAA): dim to a dark blue night below the
+   * horizon and warm toward amber near it. Cesium's SunLight otherwise keeps intensity 2
+   * below the horizon, which leaves the terrain far too bright at night.
+   */
+  _updateSunLight(when) {
+    const light = this.viewer?.scene?.light;
+    if (!light || typeof light.intensity !== "number") return;
+    try {
+      const lat = this.airport?.lat ?? 47.26, lon = this.airport?.lon ?? 11.34;
+      const sp = solarPosition(when, lat, lon);
+      const el = sp ? sp.elevationDeg : (this.weatherFx.night ? -10 : 30);
+      const dayK = Cesium.Math.clamp((el + 6) / 10, 0, 1);
+      light.intensity = 0.10 + 1.90 * dayK;
+      const warm = Cesium.Math.clamp(1 - Math.max(0, el) / 16, 0, 1);
+      light.color = new Cesium.Color(1.0, 1.0 - 0.30 * warm * warm, 1.0 - 0.52 * warm * warm, 1.0);
+    } catch { /* keep the Cesium default light */ }
   }
 
   updateClock(date, lon = 0, weather = null, forceLights = false, preset = "live") {
     if (!this.viewer) return;
     this.viewer.clock.currentTime = Cesium.JulianDate.fromDate(date);
+    this._updateSunLight(date);
     if (preset === "live") {
       const night = lightingPhase(date, lon) === "night";
       if (night !== this.weatherFx.night) {
@@ -423,11 +557,15 @@ export class GlobeEngine {
     const precip = weather?.precip ?? 0;
     const dens = clamp(0.00022 + (Math.max(0, 12 - vis) / 12) * 0.0022 + precip * 0.0009, 0.00016, 0.0032);
     scene.fog.density = dens;
-    scene.fog.minimumBrightness = night ? 0.02 : 0.05;
-    // Slight scene darkening in heavy overcast/rain (keeps UI readable).
+    // Aerial perspective: distant ridges fade into blue-grey haze; the horizon stays soft.
+    scene.fog.minimumBrightness = night ? 0.035 : 0.06;
+    try { scene.fog.screenSpaceErrorFactor = 2.5; } catch { /* older api */ }
     try {
-      scene.skyAtmosphere.saturationShift = night ? -0.1 : -0.05;
-      scene.skyAtmosphere.brightnessShift = night ? -0.08 : cover > 85 ? -0.06 : 0.0;
+      // Physically lit sky: deep blue zenith, slightly cooler/darker in rain; dark blue (not black) at night.
+      scene.skyAtmosphere.hueShift = night ? -0.04 : -0.03;
+      scene.skyAtmosphere.saturationShift = night ? 0.06 : cover > 85 ? -0.12 : -0.03;
+      scene.skyAtmosphere.brightnessShift = night ? 0.05 : cover > 85 ? -0.07 : 0.0;
+      scene.backgroundColor = Cesium.Color.fromCssColorString(night ? "#060c1a" : cover > 85 ? "#1a222c" : "#05080d");
     } catch { /* optional */ }
   }
 
@@ -532,7 +670,8 @@ export class GlobeEngine {
       model = await Cesium.Model.fromGltfAsync({
         gltf: entry.glb, upAxis: Cesium.Axis.Y, forwardAxis: Cesium.Axis.X,
         modelMatrix: Cesium.Matrix4.clone(Cesium.Matrix4.IDENTITY), scale: 1.0,
-        shadows: Cesium.ShadowMode.DISABLED, allowPicking: false,
+        // Cast only: the pass-1 low-poly GLB has inconsistent normals, so receiving its own shadow map darkens the whole airframe. Item 3's rebuilt model restores ENABLED.
+        shadows: Cesium.ShadowMode.CAST_ONLY, allowPicking: false,
         releaseGltfJson: true,
       });
     } catch (err) {

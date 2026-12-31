@@ -1263,6 +1263,8 @@ function installCaptureHook() {
           headingDeg: rwy.headingDeg + (ca.headingOffsetDeg || 0), pitchDeg: ca.pitchDeg ?? -2.5, rollDeg: 0, fovDeg: ca.fovDeg || 55,
         });
       }
+      if (scene.debugNoShadow && engine.viewer) engine.viewer.shadowMap.enabled = false;
+      if (scene.debugNoFx) engine.setPostFxQuality("low");
       flight.frozen = !!scene.frozen;
       flight.applyPerfSetting();
       const tl = ph.getTelemetry(); const ctl = ph.getControls();
@@ -1273,7 +1275,9 @@ function installCaptureHook() {
       flight._updateHud(tl, ctl);
       await waitFrames(4);
       const stats = engine.getTileStats ? engine.getTileStats() : null;
-      return { ok: true, camera: flight.camera, frozen: flight.frozen, quality: s.quality, timePreset: s.timePreset, timeUTC: timeDate ? timeDate.toISOString() : null, tiles: stats, tl: { lat: tl.lat, lon: tl.lon, altFt: tl.altFt, aglFt: tl.aglFt, iasKt: tl.iasKt, hdg: tl.headingDeg } };
+      const capDep = getAirport(scene.dep || "LOWI") || getAirport("LOWI");
+      const sunCesium = timeDate && capDep ? engine.sunLocalAngles(timeDate, capDep.lat, capDep.lon) : null;
+      return { ok: true, camera: flight.camera, frozen: flight.frozen, quality: s.quality, timePreset: s.timePreset, timeUTC: timeDate ? timeDate.toISOString() : null, sunCesium, tiles: stats, tl: { lat: tl.lat, lon: tl.lon, altFt: tl.altFt, aglFt: tl.aglFt, iasKt: tl.iasKt, hdg: tl.headingDeg } };
     },
     async waitTilesStable({ quietMs = 2000, timeoutMs = 120000 } = {}) {
       const start = performance.now();
@@ -1305,6 +1309,14 @@ function installCaptureHook() {
       return { groundM: h, altM: h + (ca.altAglM ?? 2) };
     },
     perfStats() { return flight?.perf?.lastStats || null; },
+    inspect() {
+      const s = engine.viewer?.scene, g = s?.globe, l = s?.light;
+      return {
+        lighting: g?.enableLighting, dyn: g?.dynamicAtmosphereLighting, light: l?.constructor?.name, intensity: l?.intensity,
+        clock: engine.viewer?.clock?.currentTime?.toString(), fadeOut: g?.lightingFadeOutDistance, fadeIn: g?.lightingFadeInDistance,
+        terrain: !!g?._surface?._tileProvider?.terrainProvider,
+      };
+    },
     overlayText() { return qs("#perf-overlay")?.innerText || ""; },
   };
 }

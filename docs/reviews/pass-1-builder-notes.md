@@ -84,3 +84,64 @@ Contract: `docs/REALISM-BAR.md`, plan: `docs/passes/pass-1.md`.
 - GPU timer queries are not exposed in every WKWebView build; the overlay
   shows `n/a` there and pass 2 needs an Xcode GPU capture for the device
   budget.
+
+---
+
+## Item 1 — Real light: sun and shadows, tone mapping, haze, night
+
+### What was added
+
+- `src/sim/Weather.js`: `solarPosition(date, latDeg, lonDeg)` — NOAA solar
+  equations (Julian centuries, geometric mean longitude/anomaly, equation of
+  centre, obliquity, right ascension/declination, equation of time, hour
+  angle, apparent elevation with refraction, azimuth from north).
+  `tests/weather.test.mjs` checks LOWI 2026-06-21 16:10Z against the NOAA
+  values (azimuth 275.0 deg, apparent elevation 28.1 deg, +/- 1 deg).
+- `src/render/GlobeEngine.js`:
+  - **Sun:** the scene clock is the real UTC instant of the scene (Cesium
+    `clock.currentTime`), so the sun azimuth/elevation in Cesium matches NOAA:
+    the capture hook reports 275.0 deg / 28.1 deg for s1 and 328.1 deg /
+    -12.9 deg for the 23:00 night scene. `_updateSunLight()` scales the sun
+    light with real elevation (0.10 below -6 deg, 2.0 above +4 deg) and warms
+    its colour near the horizon (white above 16 deg, amber at 0 deg). Without
+    this Cesium keeps intensity 2 below the horizon and the terrain stays
+    day-bright at night.
+  - **Shadows:** `viewer.shadowMap` on, soft PCF, 2048 (high/ultra) or 1024
+    (low/medium), range 1400 m, darkness 0.42, normal offset. The aircraft
+    model casts (`ShadowMode.CAST_ONLY`), airport buildings and terrain
+    receive. Cast-only is a pass-1 workaround: the old ~3,300-triangle GLB has
+    inconsistent vertex normals, so receiving its own shadow map darkened the
+    whole airframe; item 3's rebuilt model restores receive.
+  - **Tone mapping + bloom:** two Cesium `PostProcessStage`s after the scene:
+    `rmfs_aces` (ACES filmic curve, exposure 0.92, saturation 1.04) and
+    `rmfs_bloom` (threshold 0.84, strength 0.5, 9-tap). Enabled on `fx`
+    presets (Medium and above), off on Low.
+  - **Haze:** `scene.fog` density from visibility/rain, minimum brightness
+    0.035 (night) / 0.06 (day), screen-space error factor 2.5; sky atmosphere
+    hue/saturation/brightness shifts for night and heavy overcast.
+  - **Night:** airport runway edge/threshold/approach/PAPI lights are rendered
+    as a soft halo point plus a core point (halo 2.2-2.4x core), shown at
+    night, in low visibility or when forced. Point sizes were reduced (PAPI 5,
+    threshold 4, edge 3, approach 2.5 CSS px for the core) after the first
+    capture showed 20 px blobs at 2 nm.
+- `scripts/capture-screens.mjs`: `s5` is taken at 23:00 local (sun -12.9 deg,
+  astronomical night) instead of 21:30 (sun -2.9 deg, civil twilight), so the
+  "night approach" frame is actually night.
+
+### What is still rough (item 1)
+
+- Terrain does not cast shadows (`globe.shadows` stays `RECEIVE_ONLY`); long
+  mountain shadows at dusk are therefore missing. Cost on SwiftShader was not
+  acceptable for the 7-scene CI capture.
+- The aircraft does not receive shadows (see above) and the old GLB still has
+  no PBR materials; wing/gear contact shadow on the apron is a plain cast
+  shadow, no ambient occlusion.
+- Airport buildings from OpenStreetMap are plain extruded boxes and are
+  disabled in captures (`osmBuildings=false`); they receive shadows but are
+  not part of the evidence frames.
+- Runway lights sit at airport elevation + 2 m / + 4 m; where rendered terrain
+  is higher than the airport elevation the lights are hidden inside it. That
+  terrain/elevation mismatch is item 5.
+- The night frame has no stars, moon or light pollution dome; sky is black.
+- All light tuning was checked on the SwiftShader capture renders and at 1x
+  DPR debug renders only. Not verified on an iPhone 15 Pro or Simulator.

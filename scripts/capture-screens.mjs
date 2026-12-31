@@ -73,7 +73,7 @@ export const SCENES = [
     id: "s5", file: "s5-night-approach.png",
     desc: "Night approach RWY 08, 2 nm out, 600 ft AGL",
     mode: "final3", dep: "LOWI", arr: "LOWI", camera: "chase", weather: "clear",
-    timePreset: "night", timeLocal: "2026-06-21T21:30:00+02:00",
+    timePreset: "night", timeLocal: "2026-06-21T23:00:00+02:00",
     orbit: { yaw: 0.35, pitch: 0.1, dist: 88 }, frozen: true,
     teleport: { distNm: 2, altAglFt: 600, iasKt: 135 },
   },

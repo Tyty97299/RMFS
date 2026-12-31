@@ -165,7 +165,7 @@ export function buildRunwayLights(airport) {
       const d = (i / steps) * lengthM;
       for (const side of [-1, 1]) {
         const p = offsetFrom(le.lat, le.lon, brg, widthM / 2 + 2.5, d, side);
-        lights.push({ lat: p.lat, lon: p.lon, color: [1.0, 0.86, 0.55, 0.95], size: 5, kind: "edge" });
+        lights.push({ lat: p.lat, lon: p.lon, color: [1.0, 0.86, 0.55, 0.95], size: 3, kind: "edge" });
       }
     }
     // Threshold bars, approach lighting and PAPI for each landing direction.
@@ -174,25 +174,25 @@ export function buildRunwayLights(airport) {
       // Green threshold lights across the width.
       for (let i = -4; i <= 4; i++) {
         const p = offsetFrom(end.lat, end.lon, hdg, widthM / 2 * (i / 4), 1.2, 0);
-        lights.push({ lat: p.lat, lon: p.lon, color: [0.3, 1.0, 0.55, 1], size: 6, kind: "threshold" });
+        lights.push({ lat: p.lat, lon: p.lon, color: [0.3, 1.0, 0.55, 1], size: 4, kind: "threshold" });
       }
       // 900 m approach lighting centerline + crossbars.
       for (let d = 30; d <= 900; d += 60) {
         const p = offsetFrom(end.lat, end.lon, hdg, 0, -d, 0);
-        lights.push({ lat: p.lat, lon: p.lon, color: [1, 0.95, 0.85, 0.9], size: 4, kind: "approach" });
+        lights.push({ lat: p.lat, lon: p.lon, color: [1, 0.95, 0.85, 0.9], size: 2.5, kind: "approach" });
       }
       for (const barD of [300, 600]) {
         for (let k = -3; k <= 3; k++) {
           if (k === 0) continue;
           const p = offsetFrom(end.lat, end.lon, hdg, k * 6, -barD, 0);
-          lights.push({ lat: p.lat, lon: p.lon, color: [1, 0.95, 0.85, 0.9], size: 4, kind: "approach" });
+          lights.push({ lat: p.lat, lon: p.lon, color: [1, 0.95, 0.85, 0.9], size: 2.5, kind: "approach" });
         }
       }
       // PAPI four-box unit, 300 m past threshold, left of the runway.
       for (let i = 0; i < 4; i++) {
         const p = offsetFrom(end.lat, end.lon, hdg, -(widthM / 2 + 15), 300 + i * 9, 0);
         const isWhite = i < 2;
-        lights.push({ lat: p.lat, lon: p.lon, color: isWhite ? [1, 1, 1, 1] : [1, 0.2, 0.15, 1], size: 7, kind: "papi" });
+        lights.push({ lat: p.lat, lon: p.lon, color: isWhite ? [1, 1, 1, 1] : [1, 0.2, 0.15, 1], size: 5, kind: "papi" });
       }
     }
   }
