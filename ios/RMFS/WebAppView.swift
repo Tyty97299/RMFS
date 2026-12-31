@@ -16,7 +16,7 @@ struct WebAppView: UIViewRepresentable {
         config.applicationNameForUserAgent = "RMFS/1.0 iOS"
 
         let bridge = NativeBridge.shared
-        config.userContentController.add(coordinator, name: "rmfsNative")
+        config.userContentController.add(bridge, name: "rmfsNative")
         let script = WKUserScript(source: bridge.injectedScript(), injectionTime: .atDocumentStart, forMainFrameOnly: true)
         config.userContentController.addUserScript(script)
 
