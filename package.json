@@ -24,6 +24,7 @@
     "world-atlas": "2.0.2"
   },
   "devDependencies": {
+    "playwright": "^1.49.1",
     "vite": "8.4.6"
   }
 }
