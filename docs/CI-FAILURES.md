@@ -4,6 +4,15 @@ Newest first. One entry per failed run: run id, UTC time, workflow, branch, fail
 
 Note: this file was lost when the repository history was reset on 2026-12-31. The first three entries below were restored from Tylian's build records.
 
+## 2026-12-31 22:58 UTC - run 53052017812 - sync - main (b17c18d)
+
+- Workflow: `sync` (workflow_dispatch), job `sync` (job 164276472624), runner `ubuntu-26.04`.
+- Failed step: `Fetch, verify, extract, commit` (step 3, exit code 1). The job ran 11 s. Checkout passed, then every later step was skipped, so nothing was committed or pushed.
+- What failed: the step downloads a payload tarball from a temporary host:
+  `curl -sS -L --max-time 120 -o /tmp/payload.tar.gz "https://tmpfiles.org/dl/1798756799.49d586c73f30c23f/wweXA5N0o32a/item1.tar.gz"`
+  then checks it with `echo "b9e3325f..." | sha256sum -c -`. The download returned a file, but its sha256 did not match the expected hash, so `sha256sum` printed `WARNING: 1 computed checksum did NOT match` and `FAILED`, and `set -euo pipefail` stopped the step. The temp host either served an error or HTML page instead of the tarball, or the file changed after the hash was written. The commit message in the step was `feat(pass-1): item 1 - real sun, shadows, ACES tone mapping, haze, night look`.
+- How to fix: do not push code through a temporary file host. Commit and push the files directly (the GitHub app or `git`), or attach the tarball to a GitHub release and download it from `https://github.com/Tyty97299/RMFS/releases/download/...`, which is stable. If a temp host stays, first check the download is a gzip file (`file /tmp/payload.tar.gz`, or `curl -sS -o /dev/null -w '%{http_code}'`) and fail with a clear message before the hash check. Re-run the step after that.
+
 ## 2026-12-31 22:17 UTC - run 53047134545 - iOS unsigned IPA - main (40bf60a)
 
 - Workflow: `iOS unsigned IPA`, job `Build unsigned RMFS.ipa` (job 164260389765), runner `macos-15`.
