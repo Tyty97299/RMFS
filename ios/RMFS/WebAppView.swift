@@ -108,6 +108,11 @@ struct WebAppView: UIViewRepresentable {
             decisionHandler(.cancel)
         }
 
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            // The CI simulator smoke test (and the device Console) reads this marker to confirm the shell booted.
+            NSLog("RMFS_BOOT_OK %@", webView.url?.absoluteString ?? "")
+        }
+
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
             guard !didFailInitialLoad, (error as NSError).code != NSURLErrorCancelled else { return }
             didFailInitialLoad = true

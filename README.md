@@ -22,7 +22,7 @@ An open-source flight simulator for iPhone and iPad. RMFS wraps a real-world 3D 
 - **Cameras.** Cockpit/nose, chase, wing left, wing right, tower, flyby and drone cameras, with drag-to-orbit and pinch zoom on chase and drone views.
 - **Ground ops and failures.** Start at the gate with pushback, start on a runway, or fly a 3 NM / 10 NM final approach. Trigger engine flameout, stuck gear, jammed flaps, hydraulic leak, bird strike or display loss from the pause menu.
 - **Landing grading, replay and logbook.** Every touchdown is rated (Butter, Smooth, Firm, Hard, Very hard), scored and saved to the logbook. Instant replay lets you watch the last 60 seconds again.
-- **Native iOS shell.** SwiftUI, WKWebView, a loopback-only local HTTP server for the bundled web engine, CoreHaptics/UIKit haptics, AVSpeechSynthesizer callouts, UserDefaults storage mirror, orientation lock and idle timer control.
+- **Native iOS shell.** SwiftUI, WKWebView, a loopback-only local HTTP server for the bundled web engine, UIKit haptics, AVSpeechSynthesizer callouts, UserDefaults storage mirror, orientation lock and idle timer control.
 
 | Planner | Hangar |
 | --- | --- |
@@ -87,7 +87,7 @@ Fleet data lives in [scripts/build-fleet.mjs](scripts/build-fleet.mjs) and gener
 | Airports, runways, frequencies, navaids | [OurAirports](https://ourairports.com/data/) (public domain) | 764 major airports bundled |
 | Buildings | OpenStreetMap via Overpass API | Best-effort; real building heights near the active airport |
 | Weather | [NOAA Aviation Weather Center](https://aviationweather.gov/) METAR and TAF | Keyless; proxied in dev and fetched natively on iOS |
-| Live traffic | [OpenSky Network](https://opensky-network.org/) | Optional, keyless anonymous API; falls back to local AI traffic |
+| Live traffic | [OpenSky Network](https://opensky-network.org/) | Optional, keyless anonymous API; fetched natively on iOS and proxied in dev, falling back to local AI traffic |
 | Country outlines | Natural Earth via `world-atlas` | Rendered with `d3-geo` |
 
 Map data © OpenStreetMap contributors. Imagery and elevation © Esri and its partners. Weather data courtesy of NOAA. Traffic data from the OpenSky Network. RMFS is not affiliated with or endorsed by any of these providers, Airbus, Boeing or any airline. Airline names and colours are used only to describe fictional liveries.
@@ -96,14 +96,14 @@ Map data © OpenStreetMap contributors. Imagery and elevation © Esri and its pa
 
 - **Web engine:** Vite 8, CesiumJS 1.148, Three.js 0.188 (hangar preview and procedural aircraft/livery builder), d3-geo + topojson + world-atlas (planner map), `@fontsource` fonts (Inter, Barlow Condensed, JetBrains Mono).
 - **Simulation:** custom 6-DOF flight physics, autopilot/flight guidance, GPWS, weather and scenario modules in plain ES modules (no framework).
-- **iOS shell:** SwiftUI + WKWebView, XcodeGen project, loopback local HTTP server in Swift (POSIX sockets + Network-free), native bridge for haptics, speech, URLSession fetching, UserDefaults storage and orientation.
+- **iOS shell:** SwiftUI + WKWebView, XcodeGen project, loopback local HTTP server in Swift (POSIX sockets, no Network framework), native bridge for haptics, speech, URLSession fetching (weather and traffic), UserDefaults storage and orientation.
 - **CI:** GitHub Actions builds, tests, archives and packages the unsigned IPA on every push.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit together.
 
 ## Development
 
-Requirements: Node.js 22+ and npm. Xcode 15+ and XcodeGen are only needed for the iOS app.
+Requirements: Node.js 22+ and npm. Xcode 15+ and XcodeGen (`brew install xcodegen`) are only needed for the iOS app.
 
 ```bash
 npm ci                 # install web dependencies
@@ -112,7 +112,7 @@ npm test               # Node test runner: physics, autoland, weather parsing, d
 npm run build          # builds the web engine into ios/RMFS/Resources/Web
 ```
 
-Open `http://localhost:3000` in a desktop or mobile browser to run the full simulator without Xcode. On the web, live weather uses the Vite dev proxy (`/awc`) because the NOAA API sends no CORS headers; inside the iOS app the same requests go through the native URLSession bridge.
+Open `http://localhost:3000` in a desktop or mobile browser to run the full simulator without Xcode. On the web, live weather uses the Vite dev proxy (`/awc`) because the NOAA API sends no CORS headers, and live traffic uses the `/opensky` proxy because OpenSky only allows its own origin. Inside the iOS app the same requests go through the native URLSession bridge.
 
 ### Build the unsigned IPA locally
 
@@ -133,8 +133,8 @@ zip -qry ../RMFS-unsigned.ipa Payload
 [`.github/workflows/ios-ipa.yml`](.github/workflows/ios-ipa.yml) runs on every push and on demand:
 
 1. `npm ci`, `npm test`, `npm run build`.
-2. `xcodegen generate`, then `xcodebuild archive` with code signing disabled.
-3. Packages `Payload/RMFS.app` into `RMFS-unsigned.ipa`.
+2. Smoke-tests the Swift local HTTP server on macOS, then runs `xcodegen generate` and a Simulator boot test that launches the app and waits for the WebView to load `index.html` from the local server.
+3. Runs `xcodebuild archive` with code signing disabled and packages `Payload/RMFS.app` into `RMFS-unsigned.ipa`.
 4. Uploads the `RMFS-unsigned-ipa` artifact and refreshes the rolling `latest-build` prerelease.
 
 ## Limitations and disclaimer

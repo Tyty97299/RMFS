@@ -1,13 +1,19 @@
 import { defineConfig } from "vite";
 
-// NOAA's Aviation Weather Center API sends no CORS headers, so browsers cannot call it
-// directly. In dev/preview the web engine calls /awc/* and Vite proxies it; inside the
-// iOS app the native bridge fetches the same URLs with URLSession (see Weather.js).
-const awcProxy = {
+// NOAA's Aviation Weather Center API sends no CORS headers, and OpenSky only allows its own
+// origin, so browsers cannot call either API directly. In dev/preview the web engine calls
+// /awc/* and /opensky/* and Vite proxies them; inside the iOS app the native bridge fetches
+// the same URLs with URLSession (see Weather.js and GlobeEngine.js).
+const proxy = {
   "/awc": {
     target: "https://aviationweather.gov",
     changeOrigin: true,
     rewrite: (p) => p.replace(/^\/awc/, "/api/data"),
+  },
+  "/opensky": {
+    target: "https://opensky-network.org",
+    changeOrigin: true,
+    rewrite: (p) => p.replace(/^\/opensky/, "/api"),
   },
 };
 
@@ -20,12 +26,12 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 3000,
     strictPort: false,
-    proxy: awcProxy,
+    proxy,
   },
   preview: {
     host: "0.0.0.0",
     port: 4173,
-    proxy: awcProxy,
+    proxy,
   },
   build: {
     outDir: "ios/RMFS/Resources/Web",

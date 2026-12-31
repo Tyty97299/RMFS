@@ -71,6 +71,10 @@
 	</dict>
 	<key>NSMotionUsageDescription</key>
 	<string>RMFS can tilt the aircraft with your device's motion sensors when you turn on tilt controls.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>RMFS uses the camera only when you take a photo to import as a custom livery.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>RMFS uses your photo library only when you choose an image to import as a custom livery.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>RMFS serves its bundled flight simulator files to the local web view on this device only.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

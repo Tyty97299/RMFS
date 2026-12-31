@@ -3,7 +3,7 @@
  * Data is kept in localStorage and mirrored to iOS UserDefaults through the bridge.
  */
 import { readPersisted, writePersisted, Bridge } from "./native/Bridge.js";
-import { airports, aircraftList, getAircraft, liveriesFor, getLivery } from "./data/index.js";
+import { airports, aircraftList, getAircraft, liveriesFor } from "./data/index.js";
 
 const SETTINGS_KEY = "rmfs.settings.v1";
 const LOGBOOK_KEY = "rmfs.logbook.v1";
@@ -82,12 +82,22 @@ export function loadCustomLiveries() {
   return Array.isArray(arr) ? arr.filter((c) => c && c.id && c.dataUrl) : [];
 }
 export function saveCustomLiveries(list) { writePersisted(CUSTOM_KEY, list); }
+const MAX_CUSTOM_LIVERIES = 20;
+// Custom liveries are mirrored into the native shell and injected at launch, so keep the total payload small.
+const MAX_CUSTOM_LIVERY_CHARS = 2_000_000;
+
 export function addCustomLivery({ name, dataUrl }) {
-  const list = loadCustomLiveries();
-  const id = "custom_" + Date.now().toString(36);
-  list.unshift({ id, name: String(name || "Custom Livery").slice(0, 40), dataUrl, createdAt: Date.now() });
-  saveCustomLiveries(list.slice(0, 20));
-  return { id, name, dataUrl };
+  const item = { id: "custom_" + Date.now().toString(36), name: String(name || "Custom Livery").slice(0, 40), dataUrl, createdAt: Date.now() };
+  const candidate = [item, ...loadCustomLiveries()].slice(0, MAX_CUSTOM_LIVERIES);
+  const kept = [];
+  let total = 0;
+  for (const c of candidate) {
+    if (kept.length && total + c.dataUrl.length > MAX_CUSTOM_LIVERY_CHARS) continue;
+    kept.push(c);
+    total += c.dataUrl.length;
+  }
+  saveCustomLiveries(kept);
+  return { id: item.id, name: item.name, dataUrl };
 }
 export function removeCustomLivery(id) {
   saveCustomLiveries(loadCustomLiveries().filter((c) => c.id !== id));
@@ -134,11 +144,6 @@ export const state = {
   engine: null,
   screen: "menu",
 };
-
-export function defaultLiveryFor(aircraft, custom = state.customLiveries) {
-  const list = liveriesFor(aircraft, custom);
-  return getLivery(state.settings?.selection?.liveryId && list.some((l) => l.id === state.settings.selection.liveryId) ? state.settings.selection.liveryId : list[0]?.id);
-}
 
 export function ensureSettings() {
   state.customLiveries = loadCustomLiveries();

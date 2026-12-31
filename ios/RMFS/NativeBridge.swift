@@ -90,7 +90,7 @@ final class NativeBridge: NSObject, WKScriptMessageHandler {
             case "portrait": mask = .portrait
             default: mask = .allButUpsideDown
             }
-            DispatchQueue.main.async { SceneDelegate.applyOrientation(mask) }
+            DispatchQueue.main.async { AppDelegate.applyOrientation(mask) }
 
         case "keepAwake":
             let on = (body["on"] as? Bool) ?? false

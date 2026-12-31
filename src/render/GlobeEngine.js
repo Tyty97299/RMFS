@@ -3,6 +3,7 @@ import { buildAirportOverlay, buildRunwayLights } from "./airportOverlay.js";
 import { buildAircraftGLB, glbCacheKey } from "./ModelBuilder.js";
 import { destinationPoint, toRad, wrap360, clamp } from "../sim/geo.js";
 import { timeForPreset, lightingPhase } from "../sim/Weather.js";
+import { Bridge } from "../native/Bridge.js";
 
 const ESRI_IMAGERY = "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer";
 const ESRI_TERRAIN = "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer";
@@ -799,8 +800,7 @@ export class GlobeEngine {
     this._fetchOpenSky(T.airport);
     T.timer = setInterval(() => {
       if (!T.enabled) return;
-      if (T.source === "Local AI") this._fetchOpenSky(T.airport);
-      else this._fetchOpenSky(T.airport);
+      this._fetchOpenSky(T.airport);
     }, 32000);
   }
 
@@ -854,14 +854,24 @@ export class GlobeEngine {
     if (T.fetching || !T.enabled) return;
     T.fetching = true;
     try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 8000);
       const lamin = (airport.lat - 1.4).toFixed(2), lamax = (airport.lat + 1.4).toFixed(2);
       const lomin = (airport.lon - 2.0).toFixed(2), lomax = (airport.lon + 2.0).toFixed(2);
-      const res = await fetch(`https://opensky-network.org/api/states/all?lamin=${lamin}&lomin=${lomin}&lamax=${lamax}&lomax=${lomax}`, { signal: ctrl.signal });
-      clearTimeout(timer);
-      if (!res.ok) throw new Error(`OpenSky HTTP ${res.status}`);
-      const data = await res.json();
+      const query = `lamin=${lamin}&lomin=${lomin}&lamax=${lamax}&lomax=${lomax}`;
+      const apiUrl = `https://opensky-network.org/api/states/all?${query}`;
+      let data;
+      if (Bridge.isNative) {
+        // OpenSky only allows its own origin, so WKWebView pages must use the native URLSession bridge.
+        data = JSON.parse(await Bridge.fetchText(apiUrl, 8000));
+      } else {
+        // In dev/preview Vite proxies /opensky to OpenSky; static web builds try the public URL directly.
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
+        try {
+          const res = await fetch(import.meta.env.DEV ? `/opensky/states/all?${query}` : apiUrl, { signal: ctrl.signal });
+          if (!res.ok) throw new Error(`OpenSky HTTP ${res.status}`);
+          data = await res.json();
+        } finally { clearTimeout(timer); }
+      }
       if (!T.enabled) { T.fetching = false; return; }
       const states = (data.states || []).filter((s) => s[5] != null && s[6] != null && s[1]);
       if (states.length) {

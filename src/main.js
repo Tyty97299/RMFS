@@ -966,7 +966,7 @@ function renderSettings() {
           <p class="hint">Buttons work everywhere. Tilt steering needs motion access on iOS and a calibration in level position after takeoff setup.</p>
           <label class="slider-row"><span>Tilt sensitivity <b id="set-tilt-val">${Number(s.tiltSensitivity).toFixed(1)}×</b></span><input id="set-tilt" type="range" min="0.4" max="2" step="0.1" value="${s.tiltSensitivity}"></label>
           ${toggleRow("invertPitch", "Invert pitch axis", "Push forward to pitch up (joystick / tilt).")}
-          ${toggleRow("haptics", "Haptic feedback", "CoreHaptics on iOS for gear lock, runway bumps, touchdown and stall stick-shaker.")}
+          ${toggleRow("haptics", "Haptic feedback", "UIKit haptics on iOS for gear lock, runway bumps, touchdown and stall stick-shaker.")}
         </section>
 
         <section class="card">

@@ -16,6 +16,7 @@ struct RMFSApp: App {
 }
 
 /// Owns the app-wide orientation lock that the web bridge changes when a flight starts or ends.
+/// SwiftUI keeps its own scene delegate, so no custom `UISceneDelegate` is installed here.
 final class AppDelegate: NSObject, UIApplicationDelegate {
     static var orientationLock: UIInterfaceOrientationMask = .allButUpsideDown
 
@@ -26,28 +27,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         AppDelegate.orientationLock
     }
 
-    func application(
-        _ application: UIApplication,
-        configurationForConnecting connectingSceneSession: UISceneSession,
-        options: UIScene.ConnectionOptions
-    ) -> UISceneConfiguration {
-        let config = UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
-        config.delegateClass = SceneDelegate.self
-        return config
-    }
-}
-
-/// Keeps the supported orientation mask and the actual interface orientation in sync.
-final class SceneDelegate: NSObject, UIWindowSceneDelegate {
-    func windowScene(
-        _ windowScene: UIWindowScene,
-        supportedInterfaceOrientationsFor window: UIWindow?
-    ) -> UIInterfaceOrientationMask {
-        AppDelegate.orientationLock
-    }
-
+    /// Updates the supported orientation mask and asks the active window scene to rotate.
     static func applyOrientation(_ mask: UIInterfaceOrientationMask) {
-        AppDelegate.orientationLock = mask
+        orientationLock = mask
         guard let scene = UIApplication.shared.connectedScenes
             .compactMap({ $0 as? UIWindowScene })
             .first(where: { $0.activationState == .foregroundActive })

@@ -118,9 +118,6 @@ export function parseMetarJson(entry, tafText = null) {
     const q = raw.match(/\bQ(\d{4})\b/);
     qnhHpa = q ? Number(q[1]) : 1013;
   }
-  if (qnhHpa > 0 && qnhHpa < 200) qnhHpa = qnhHpa; // already hPa
-  if (qnhHpa > 800 && qnhHpa < 1100) { /* hPa */ }
-  else if (qnhHpa > 2500) qnhHpa = qnhHpa / 100; // inHg*100 → hPa? guard
   const clouds = (entry.clouds || []).filter((c) => c && c.cover).map((c) => ({ cover: c.cover, baseFt: Number(c.base) || 0 }));
   let coverPct = clouds.length ? Math.max(...clouds.map((c) => cloudToPct(c.cover))) : (entry.cover ? cloudToPct(entry.cover) : 0);
   if (/CAVOK/.test(raw)) coverPct = Math.min(coverPct, 10);
