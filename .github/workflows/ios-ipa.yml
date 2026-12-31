@@ -16,7 +16,7 @@ jobs:
   build-ipa:
     name: Build unsigned RMFS.ipa
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,6 +35,46 @@ jobs:
 
       - name: Build web engine (Vite → ios/RMFS/Resources/Web)
         run: npm run build
+
+      - name: Install Playwright Chromium (evidence capture)
+        run: npx playwright install chromium
+
+      - name: Capture evidence screenshots (iPhone 15 Pro viewport)
+        run: |
+          set -euo pipefail
+          mkdir -p ios/build docs/screenshots
+          node scripts/capture-screens.mjs --out docs/screenshots --stats ios/build/capture-stats.json --tile-timeout 120000 2>&1 | tee ios/build/capture.log
+
+      - name: Upload evidence screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: realism-screenshots
+          path: |
+            docs/screenshots/s1-lowi-golden-hour.png
+            docs/screenshots/s2-lowi-apron-chase.png
+            docs/screenshots/s3-cockpit-cruise.png
+            docs/screenshots/s4-runway-closeup.png
+            docs/screenshots/s5-night-approach.png
+            docs/screenshots/s6-overcast-4000ft.png
+            docs/screenshots/s7-perf-overlay.png
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit evidence screenshots (workflow_dispatch on main only)
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/s1-lowi-golden-hour.png docs/screenshots/s2-lowi-apron-chase.png docs/screenshots/s3-cockpit-cruise.png docs/screenshots/s4-runway-closeup.png docs/screenshots/s5-night-approach.png docs/screenshots/s6-overcast-4000ft.png docs/screenshots/s7-perf-overlay.png
+          if git diff --cached --quiet; then
+            echo "Evidence screenshots unchanged — nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore(evidence): refresh pass-1 screenshots from ${GITHUB_SHA::7}"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -171,5 +211,7 @@ jobs:
             ios/build/sim-smoke.log
             ios/build/sim-console.log
             ios/build/sim-build.log
+            ios/build/capture.log
+            ios/build/capture-stats.json
           if-no-files-found: ignore
           retention-days: 14
