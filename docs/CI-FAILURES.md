@@ -4,6 +4,13 @@ Newest first. One entry per failed run: run id, UTC time, workflow, branch, fail
 
 Note: this file was lost when the repository history was reset on 2026-12-31. The first three entries below were restored from Tylian's build records.
 
+## 2026-12-31 22:16 UTC - run 53047013604 - iOS unsigned IPA - main (4f9bb3b)
+
+- Workflow: `iOS unsigned IPA`, job `Build unsigned RMFS.ipa` (job 164259987247), runner `macos-15`.
+- Failed step: `Capture evidence screenshots (iPhone 15 Pro viewport)` (exit code 1, annotation on workflow line 24). The job ran 1 min 1 s. Install web dependencies, 17/17 tests, the Vite build and the Playwright Chromium install all passed. Upload and commit of the screenshots, XcodeGen, the simulator checks, Archive, IPA upload and the release were skipped.
+- What failed: that step runs `node scripts/capture-screens.mjs`, but the file was not in commit 4f9bb3b. The `scripts/` folder at that commit holds only `build-airports.mjs`, `build-fleet.mjs` and `copy-cesium.mjs`, so node exits 1 because the module is missing. The workflow and the capture script were pushed as two commits.
+- How to fix: commit a workflow and the script it calls in the same commit. This is already fixed: `scripts/capture-screens.mjs` arrived in 40bf60a. To stop the same failure again, add a guard step before the capture, `test -f scripts/capture-screens.mjs`, so a missing file fails with a clear message.
+
 ## 2026-12-31 21:08 UTC - run 53036667923 - iOS unsigned IPA - main (3c79025)
 
 - Workflow: `iOS unsigned IPA`, job `Build unsigned RMFS.ipa` (job 164225888220), runner label `macos-15-arm64` (hosted).
