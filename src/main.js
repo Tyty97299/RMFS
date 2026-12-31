@@ -1315,6 +1315,8 @@ function installCaptureHook() {
         lighting: g?.enableLighting, dyn: g?.dynamicAtmosphereLighting, light: l?.constructor?.name, intensity: l?.intensity,
         clock: engine.viewer?.clock?.currentTime?.toString(), fadeOut: g?.lightingFadeOutDistance, fadeIn: g?.lightingFadeInDistance,
         terrain: !!g?._surface?._tileProvider?.terrainProvider,
+        clouds: engine.clouds ? { enabled: engine.clouds.stage?.enabled, has: engine.clouds.hasClouds, scale: engine.clouds.textureScale, state: { ...engine.clouds.state } } : null,
+        camH: engine.viewer?.camera?.positionCartographic?.height ?? null, acH: engine.viewer?.scene?.globe ? null : null,
       };
     },
     overlayText() { return qs("#perf-overlay")?.innerText || ""; },

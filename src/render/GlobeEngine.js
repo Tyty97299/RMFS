@@ -1,5 +1,6 @@
 import * as Cesium from "cesium";
 import { buildAirportOverlay, buildRunwayLights } from "./airportOverlay.js";
+import { CloudPass } from "./CloudPass.js";
 import { buildAircraftGLB, glbCacheKey } from "./ModelBuilder.js";
 import { destinationPoint, toRad, wrap360, clamp } from "../sim/geo.js";
 import { timeForPreset, lightingPhase, solarPosition } from "../sim/Weather.js";
@@ -144,6 +145,8 @@ export class GlobeEngine {
     this._destroyed = false;
     this.weatherFx = { cloudDs: null, night: false, forcedLights: false, preset: "live", weather: null };
     this._perfProbe = null;
+    this.clouds = null;
+    this._cloudShow = true;
     this._captureCamera = null;
     this._savedFov = null;
     this._tileLoadProgress = 0;
@@ -221,6 +224,7 @@ export class GlobeEngine {
       viewer.shadowMap.darkness = 0.42;
       viewer.shadowMap.normalOffset = true;
     } catch (err) { console.warn("Shadow map unavailable", err); }
+    this._initClouds(scene, q);
     this._initPostFx(scene, q);
     viewer.clock.currentTime = Cesium.JulianDate.fromDate(new Date());
     viewer.clock.shouldAnimate = false;
@@ -316,6 +320,37 @@ export class GlobeEngine {
   }
   _applyLodBias() { /* reserved for per-preset tuning */ }
 
+  /** Raymarched cloud layers (cumulus / stratus from the weather object); added before tone mapping. */
+  _initClouds(scene) {
+    if (this.clouds || !scene || !scene.postProcessStages) return;
+    try {
+      const cp = new CloudPass();
+      cp.install(scene);
+      cp.attach({
+        sunDir: () => this.viewer?.scene?.context?.uniformState?.sunDirectionWC || new Cesium.Cartesian3(0, 0, 1),
+        sunColor: () => {
+          const l = this.viewer?.scene?.light;
+          const k = l && typeof l.intensity === "number" ? Math.min(1, Math.max(0, l.intensity / 2)) : 1;
+          return l ? new Cesium.Cartesian3(l.color.red * k, l.color.green * k, l.color.blue * k) : new Cesium.Cartesian3(k, k, k);
+        },
+        origin: () => {
+          const p = this.viewer?.camera?.positionWC;
+          if (!p) return Cesium.Cartesian3.ZERO;
+          return new Cesium.Cartesian3(Math.round(p.x / 4000) * 4000, Math.round(p.y / 4000) * 4000, Math.round(p.z / 4000) * 4000);
+        },
+        // Radius of the WGS84 ellipsoid right under the camera, in metres from the earth centre.
+        rRef: () => {
+          const cam = this.viewer?.camera, p = cam?.positionWC, h = cam?.positionCartographic?.height;
+          if (!p || h == null) return 6371000;
+          return Math.hypot(p.x, p.y, p.z) - h;
+        },
+      });
+      cp.setQuality(this.qualityName, !!this.quality.fx);
+      cp.setVisible(this._cloudShow);
+      this.clouds = cp;
+    } catch (err) { console.warn("Cloud pass unavailable", err); this.clouds = null; }
+  }
+
   /** Build the tone-mapping + bloom post-process chain (enabled on Medium and above). */
   _initPostFx(scene, q) {
     if (this._acesStage || !scene || !scene.postProcessStages) return;
@@ -339,6 +374,7 @@ export class GlobeEngine {
     const fx = !!QUALITY_PRESETS[name]?.fx;
     if (this._acesStage) this._acesStage.enabled = fx;
     if (this._bloomStage) this._bloomStage.enabled = fx;
+    if (this.clouds) this.clouds.setQuality(name, fx);
   }
 
   /** Sun azimuth (deg clockwise from north) and elevation (deg) as Cesium lights the current scene. */
@@ -570,34 +606,8 @@ export class GlobeEngine {
   }
 
   setWeatherClouds(weather, lat, lon, elevM) {
-    const ds = this.weatherFx.cloudDs;
-    if (!ds) return;
-    ds.entities.removeAll();
-    if (!weather || !this.quality.fx) return;
-    const cover = weather.cloudCoverPct ?? 0;
-    if (cover < 15) return;
-    const baseAlt = elevM + Math.max(350, (weather.cloudBaseFt || 4000) * 0.3048);
-    const n = Math.min(this.quality.cloudMax, Math.round(4 + (cover / 100) * this.quality.cloudMax));
-    const seed = Math.abs(Math.sin(lat * 12.9898 + lon * 78.233) * 43758.5453);
-    const rnd = (i) => { const x = Math.sin(seed + i * 12.345) * 10000; return x - Math.floor(x); };
-    const alpha = clamp(0.22 + cover * 0.0045 + (weather.precip || 0) * 0.15, 0.25, 0.72);
-    const col = Cesium.Color.fromCssColorString(weather.precip > 0.3 ? "#c9d1da" : "#eef3fa").withAlpha(alpha);
-    ds.entities.suspendEvents();
-    for (let i = 0; i < n; i++) {
-      const brg = rnd(i) * 360;
-      const dist = 1600 + rnd(i + 50) * 9500;
-      const p = destinationPoint(lat, lon, brg, dist);
-      const size = 1800 + rnd(i + 100) * 3200;
-      ds.entities.add({
-        position: Cesium.Cartesian3.fromDegrees(p.lon, p.lat, baseAlt + (rnd(i + 150) - 0.3) * 500),
-        billboard: {
-          image: IMG.cloud, width: size, height: size * 0.5, sizeInMeters: true, alignedAxis: Cesium.Cartesian3.UNIT_Z,
-          color: col, disableDepthTestDistance: 0,
-          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(180, 80000),
-        },
-      });
-    }
-    ds.entities.resumeEvents();
+    // Pass-1 item 2: sprite billboards are gone; the raymarched CloudPass draws the layers.
+    this._applyCloudWeather(weather, elevM || 0);
   }
 
   spawnTouchdownSmoke(tl) {
@@ -1219,7 +1229,45 @@ export class GlobeEngine {
   }
 
   setCloudDisplay(show) {
-    if (this.weatherFx.cloudDs) this.weatherFx.cloudDs.show = show !== false;
+    this._cloudShow = show !== false;
+    if (this.weatherFx.cloudDs) this.weatherFx.cloudDs.show = this._cloudShow;
+    if (this.clouds) this.clouds.setVisible(this._cloudShow);
+  }
+
+  /**
+   * Cloud layers from the weather object: cumulus with a rounded top for
+   * scattered / broken cover, a flat low deck for overcast, plus a flat high
+   * stratus layer. Altitudes: airport elevation + METAR cloud base (above
+   * ground) + 48 m geoid offset at LOWI, in metres above the ellipsoid.
+   */
+  _applyCloudWeather(weather, elevM) {
+    if (!this.clouds) return;
+    const coverPct = weather?.cloudCoverPct ?? 0;
+    const precip = weather?.precip ?? 0;
+    const baseFt = weather?.cloudBaseFt ?? 4000;
+    const GEOID = 48;
+    if (!weather || coverPct < 15) {
+      this.clouds.setLayers({ baseAlt: 0, topAlt: 0, cover: 0, density: 0, mode: 0, baseAlt2: 8600, topAlt2: 9000, cover2: 0, density2: 0 });
+      return;
+    }
+    const baseAlt = elevM + baseFt * 0.3048 + GEOID;
+    const highBase = 8600, highTop = 9000;
+    if (coverPct >= 85) {
+      // Thin overcast deck so a flight just above the base (s6: 4,000 ft AGL, base 3,200 ft) sits above the tops.
+      const thick = 150 + precip * 30;
+      const c = Math.min(1, (coverPct - 70) / 28);
+      this.clouds.setLayers({
+        baseAlt, topAlt: baseAlt + thick, cover: 0.80 + 0.15 * c, density: 1.5 + precip * 1.3, mode: 1,
+        baseAlt2: highBase, topAlt2: highTop, cover2: 0.55, density2: 0.32,
+      });
+    } else {
+      const cover = Cesium.Math.clamp((coverPct - 15) / 70, 0, 1);
+      const thick = 900 + 600 * cover;
+      this.clouds.setLayers({
+        baseAlt, topAlt: baseAlt + thick, cover: cover * 0.85, density: 1.0 + precip * 0.8, mode: 0,
+        baseAlt2: highBase, topAlt2: highTop, cover2: 0.22 + 0.25 * cover, density2: 0.3,
+      });
+    }
   }
 
   /** Resize helper for orientation changes. */

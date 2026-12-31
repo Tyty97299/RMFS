@@ -59,12 +59,20 @@ Contract: `docs/REALISM-BAR.md`, plan: `docs/passes/pass-1.md`.
 
 ### Evidence run and numbers
 
-- Actions run: _pending first dispatch_ (URL added after the run starts).
-- Commit SHA: _pending_.
-- Local dry run of the capture script (headless Chromium, SwiftShader, Linux
-  container, 2 vCPU, **not device**): seven scenes written at 2556 x 1179.
-  Numbers from `s7-perf-overlay.png` are listed in the item 8 section below
-  once measured on the final code.
+- Actions run: https://github.com/Tyty97299/RMFS/actions/runs/53047960146
+  (workflow_dispatch, `main`, completed; tests, web build, evidence capture,
+  simulator boot, unsigned IPA and rolling release all passed).
+- Commit SHAs: `40bf60a` (item 0 code + notes), `4f9bb3b` (capture steps in
+  `ios-ipa.yml`, `sync.yml`), `9bea082` (Playwright devDependency), `b17c18d`
+  (the seven evidence PNGs committed by the workflow's own commit step).
+- The first dispatch (`40bf60a`) failed at the capture step because
+  `playwright` was not yet in `package.json`; fixed in `9bea082`.
+- `s7-perf-overlay.png` from run 53047960146 (headless Chromium with
+  SwiftShader on the macOS runner, **not device**): FPS 12, 1% low 10.0,
+  GPU n/a, CPU 6.6 ms, JS 1.1 ms, memory 307 MB, tiles 320, cache 0,
+  quality 100% HIGH. The CI capture step took about 23 minutes for the seven
+  scenes because every scene consumed its full tile-wait budget on the
+  software renderer (later bounded in the item 2 commit).
 - Sun check: the capture hook reports Cesium's sun azimuth/elevation for the
   scene date; the unit test compares the NOAA solar equations against the NOAA
   Solar Calculator for LOWI 2026-06-21 18:10 CEST (azimuth 275.0 deg, apparent
@@ -145,3 +153,51 @@ Contract: `docs/REALISM-BAR.md`, plan: `docs/passes/pass-1.md`.
 - The night frame has no stars, moon or light pollution dome; sky is black.
 - All light tuning was checked on the SwiftShader capture renders and at 1x
   DPR debug renders only. Not verified on an iPhone 15 Pro or Simulator.
+
+---
+
+## Item 2 — Volumetric clouds (raymarched, no sprites)
+
+### What was added
+
+- `src/render/CloudPass.js` (new): a Cesium `PostProcessStage` (`rmfs_clouds`)
+  added before the ACES stage. It raymarches two spherical shells around the
+  earth centre: a low layer (cumulus with a rounded top for scattered /
+  broken cover, a flat deck for overcast) and a flat high stratus layer
+  (8,600-9,000 m). Density is a 3D value-noise field with a height profile
+  and a cover threshold (`1 - cloudCoverPct`); each sample does a 2-tap light
+  march toward the sun for self-shadowing and a forward-scatter term for the
+  silver lining. Lit tops are near white, shaded bases pick up the blue-grey
+  ambient term. The stage reads the scene depth (`czm_readDepth`, eye -> world
+  through `czm_inverseProjection` / `czm_inverseView`) to stop at terrain,
+  skips the work when the weather cover is below 15 %, renders at
+  `textureScale` 0.5 (High/Ultra), 0.42 (Medium), 0.34 (Low) with 18 / 14 /
+  10 steps, dissolves distant cloud into pale haze past 16 km and never
+  falls back to sprite cards.
+- `src/render/GlobeEngine.js`: `_initClouds()`, `_applyCloudWeather()` and a
+  rewritten `setWeatherClouds()` (the billboard entities are gone; the
+  `rmfs-clouds` data source stays only for touchdown smoke). Cloud base is
+  airport elevation + METAR `cloudBaseFt` + 48 m geoid offset; overcast uses
+  a thin deck (150-180 m) so s6 (4,000 ft AGL, base 3,200 ft) sits above the
+  tops; broken cover uses 900-1,500 m thick cumulus. The shells use the WGS84
+  radius under the camera (a mean earth radius shifted the deck by about
+  3 km at 47 deg latitude).
+- `scripts/capture-screens.mjs`: bounded tile waits after the first Actions
+  evidence run showed the software renderer can spend the whole timeout on
+  every scene (45 s warm-up, 60 s settle).
+
+### What is still rough (item 2)
+
+- Verified locally at 1x DPR on s6 (overcast): the frame shows a pale cloud
+  sea below the camera, mountain ridges breaking through and a high stratus
+  veil; no billboard is present. The deck reads flat (little top-side relief
+  and no shadow on the cloud tops) because the 150 m thick overcast has a
+  soft top profile and a 1-octave light march.
+- Cumulus (broken cover) was not captured: the only capture weather with
+  cloud is `overcast`; there is no "level with" or "below the deck" frame in
+  s1-s7. This does not meet the item 2 done-when (above / level / below).
+- 8 ms GPU budget is not measured: no GPU timer numbers on a device; on
+  SwiftShader (not device) the pass is far above 8 ms and only the s6 frame
+  uses it.
+- Rendering at half resolution shows softer cloud edges than terrain; there
+  is no depth-aware upsample.

@@ -193,12 +193,12 @@ async function main() {
       const info = await page.evaluate((sc) => window.__RMFS_CAPTURE__.run(sc), scene);
       // Stream the tile set at a lower render scale (software CI renderers are frame-bound), then restore full quality.
       await page.evaluate(() => window.__RMFS_CAPTURE__.warmup(true));
-      const tiles = await page.evaluate((o) => window.__RMFS_CAPTURE__.waitTilesStable(o), { quietMs: QUIET_MS, timeoutMs: Math.min(TILE_TIMEOUT_MS, 60000) });
+      const tiles = await page.evaluate((o) => window.__RMFS_CAPTURE__.waitTilesStable(o), { quietMs: QUIET_MS, timeoutMs: Math.min(TILE_TIMEOUT_MS, 45000) });
       if (!tiles.ok) console.warn(`[capture] ${scene.id}: tile wait timed out after ${tiles.waitedMs} ms (active ${tiles.active}, cached ${tiles.cached})`);
       await page.evaluate(() => window.__RMFS_CAPTURE__.warmup(false));
       await page.waitForTimeout(1200);
-      // Short settle at full resolution (normally already cached).
-      const tilesFinal = await page.evaluate((o) => window.__RMFS_CAPTURE__.waitTilesStable(o), { quietMs: 2500, timeoutMs: TILE_TIMEOUT_MS });
+      // Short settle at full resolution (normally already cached). Bounded so a software CI renderer cannot stall the job per scene.
+      const tilesFinal = await page.evaluate((o) => window.__RMFS_CAPTURE__.waitTilesStable(o), { quietMs: 2500, timeoutMs: Math.min(TILE_TIMEOUT_MS, 60000) });
       if (scene.camera === "free") await page.evaluate((sc) => window.__RMFS_CAPTURE__.refineCamera(sc), scene);
       // Let the last uploaded textures reach the screen, and give the perf overlay time to fill its 1% low window.
       await page.waitForTimeout(scene.perfSettleMs || 1500);
