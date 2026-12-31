@@ -1,0 +1,111 @@
+name: iOS unsigned IPA
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-ipa:
+    name: Build unsigned RMFS.ipa
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: Run simulation tests
+        run: npm test
+
+      - name: Build web engine (Vite → ios/RMFS/Resources/Web)
+        run: npm run build
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Archive unsigned app
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project RMFS.xcodeproj \
+            -scheme RMFS \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/build/RMFS.xcarchive" \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            | tee build.log | tail -80
+
+      - name: Package Payload/RMFS.app into RMFS-unsigned.ipa
+        working-directory: ios
+        run: |
+          set -euo pipefail
+          APP=$(find build/RMFS.xcarchive/Products/Applications -maxdepth 1 -name '*.app' | head -n 1)
+          if [ -z "$APP" ]; then echo "No .app found in archive"; find build -maxdepth 4; exit 1; fi
+          echo "App bundle: $APP"
+          if [ ! -f "$APP/Web/index.html" ]; then echo "Web assets are missing from the app bundle"; ls -la "$APP"; exit 1; fi
+          rm -rf Payload ../RMFS-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP" Payload/RMFS.app
+          rm -rf Payload/RMFS.app/_CodeSignature Payload/RMFS.app/embedded.mobileprovision
+          zip -qry ../RMFS-unsigned.ipa Payload
+          cd ..
+          ls -lh RMFS-unsigned.ipa
+          unzip -l RMFS-unsigned.ipa | grep -E "Payload/RMFS.app/(RMFS|Info.plist|Web/index.html)$"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RMFS-unsigned-ipa
+          path: RMFS-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish rolling release (latest-build)
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          NOTES="Unsigned RMFS.ipa built automatically from commit ${GITHUB_SHA} on ${GITHUB_REF_NAME}. Download RMFS-unsigned.ipa and open it with LiveContainer (or resign it for your own device). Built $(date -u +%Y-%m-%dT%H:%MZ)."
+          if gh release view latest-build >/dev/null 2>&1; then
+            gh release edit latest-build --title "RMFS latest unsigned IPA" --notes "$NOTES" --prerelease
+          else
+            gh release create latest-build --title "RMFS latest unsigned IPA" --notes "$NOTES" --prerelease
+          fi
+          gh release upload latest-build RMFS-unsigned.ipa --clobber
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: ios/build.log
+          if-no-files-found: ignore
+          retention-days: 14
