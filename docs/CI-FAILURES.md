@@ -4,6 +4,14 @@ Newest first. One entry per failed run: run id, UTC time, workflow, branch, fail
 
 Note: this file was lost when the repository history was reset on 2026-12-31. The first three entries below were restored from Tylian's build records.
 
+## 2026-12-31 21:08 UTC - run 53036667923 - iOS unsigned IPA - main (3c79025)
+
+- Workflow: `iOS unsigned IPA`, job `Build unsigned RMFS.ipa` (job 164225888220), runner label `macos-15-arm64` (hosted).
+- Conclusion: cancelled after 15 min 3 s, on commit 3c79025. No steps ran.
+- What failed: the job was never picked up by a hosted runner. Annotation: "The job was not acquired by Runner of type hosted even after multiple attempts". Second annotation (notice): macOS arm64 runners can queue longer because of capacity limits.
+- This is a GitHub runner capacity problem. The app and the workflow did not fail.
+- How to fix: re-run the workflow, or push again to start a fresh run. No code change needed.
+
 ## 2026-12-31 20:36 UTC - run 53033341821 - iOS unsigned IPA - main (648264d)
 
 - Workflow: `iOS unsigned IPA` (`.github/workflows/ios-ipa.yml`)
