@@ -4,6 +4,13 @@ Newest first. One entry per failed run: run id, UTC time, workflow, branch, fail
 
 Note: this file was lost when the repository history was reset on 2026-12-31. The first three entries below were restored from Tylian's build records.
 
+## 2026-12-31 22:17 UTC - run 53047134545 - iOS unsigned IPA - main (40bf60a)
+
+- Workflow: `iOS unsigned IPA`, job `Build unsigned RMFS.ipa` (job 164260389765), runner `macos-15`.
+- Failed step: `Capture evidence screenshots (iPhone 15 Pro viewport)` (exit code 1, annotation on workflow line 24). The whole job ran 38 s. Install web dependencies, 17/17 tests, the Vite build and the Playwright Chromium install passed. Every later step was skipped.
+- What failed: `scripts/capture-screens.mjs` imports the `playwright` module (`import { chromium } from "playwright"`), but `playwright` is not in `package.json`, in dependencies or devDependencies. `npx playwright install chromium` downloads the browser only; it does not install the module that the script imports. So node stops at the import with `ERR_MODULE_NOT_FOUND: Cannot find package 'playwright'` and exits 1, before any screenshot or log. That is why the failure came about a second into the step.
+- How to fix: add the module, `npm install --save-dev playwright` (free, open source), commit the updated `package.json` and `package-lock.json`, and keep `npx playwright install chromium` in the workflow after `npm ci`. Do the same for any other script that imports a package the project does not list.
+
 ## 2026-12-31 22:16 UTC - run 53047013604 - iOS unsigned IPA - main (4f9bb3b)
 
 - Workflow: `iOS unsigned IPA`, job `Build unsigned RMFS.ipa` (job 164259987247), runner `macos-15`.
