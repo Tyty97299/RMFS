@@ -1,0 +1,33 @@
+# CI failures
+
+Newest first. One entry per failed run: run id, UTC time, workflow, branch, failed step, what failed, how to fix.
+
+Note: this file was lost when the repository history was reset on 2026-12-31. The first three entries below were restored from Tylian's build records.
+
+## 2026-12-31 20:36 UTC - run 53033341821 - iOS unsigned IPA - main (648264d)
+
+- Workflow: `iOS unsigned IPA` (`.github/workflows/ios-ipa.yml`)
+- Job: `Build unsigned RMFS.ipa` (job 164214941535), runner `macos-15-arm64`
+- Failed step: `Boot smoke test in the iOS Simulator` (exit code 1, annotation on workflow line 152). It ran 20:28:38 to 20:35:38 UTC. Every step before it passed, including 17/17 tests, the web build, XcodeGen and the local HTTP server smoke test. Archive, packaging, IPA upload and release were skipped.
+- What failed: the step picks an iPhone simulator, boots it, builds the app for the simulator, installs it, launches it and waits up to 90 s for the app console to print `RMFS_BOOT_OK`. It exited 1 in one of its own checks. The checks are: no iPhone simulator available, the simulator app was not built, the `RMFS.app` bundle is missing, or the boot marker was not found.
+- How to fix: open the run's `xcodebuild-log` artifact (`ios/build.log`) and read the last lines. The step prints its own reason there, and the last 40 lines of `sim-console.log` when the marker is missing. If the simulator build failed, fix the Swift or project setting it names. If the marker was not found, make the app print `RMFS_BOOT_OK` early in launch (after the web view is ready), and make sure the launch does not crash on the simulator. Also useful: split the build and the launch into two steps, so a build error is not hidden behind the launch check.
+
+## 2026-12-31 20:23 UTC - run 53030711262 - iOS unsigned IPA - main (648264d)
+
+- Workflow: `iOS unsigned IPA`, job `Build unsigned RMFS.ipa` (job 164206296173), runner label `macos-15`
+- Conclusion: cancelled after 15 min 23 s. No steps ran.
+- What failed: the job was never picked up by a hosted runner. Annotation: "The job was not acquired by Runner of type hosted even after multiple attempts". Second annotation (notice): macOS arm64 runners can queue longer because of capacity limits.
+- This is a GitHub runner capacity problem. The app and the workflow did not fail.
+- How to fix: re-run the workflow, or push again to start a fresh run. No code change needed.
+
+## 2026-12-31 19:36 UTC - run 53025653206 - iOS unsigned IPA - main (0ec156b)
+
+- Failed step: `Archive unsigned app` (exit 65). Earlier steps passed, including 17/17 tests.
+- What failed: `xcodebuild archive` with `-destination 'generic/platform=iOS'`, code signing off. The error text is in the run artifact `xcodebuild-log` (`ios/build.log`).
+- How to fix: read the archive log, fix the build or scheme setting it names, then push again. Signing is already off, so the cause is in the project or the scheme.
+
+## 2026-12-31 19:28 UTC - run 53025365054 - seed source - main (d5fd056)
+
+- Failed step: push of the seed commit.
+- What failed: push rejected because the GitHub App cannot write `.github/workflows/ios-ipa.yml` without the workflows permission.
+- How to fix: give the App the workflows permission, or commit the workflow file from a branch where it already exists. Retry run 53025521658 passed after the fix.
