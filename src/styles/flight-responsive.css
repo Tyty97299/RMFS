@@ -1,0 +1,60 @@
+/* ============ Flight responsive rules ============ */
+@media (min-width: 1180px) {
+  #screen-flight[data-dock="flight"] { --dock-cols: 3; }
+  #screen-flight[data-dock="flight"] .inst-dock .inst-panel.ecam { display: block; }
+  #btn-ecam { display: none; }
+}
+@media (max-height: 430px) {
+  .flight-top { height: 38px; padding-top: 3px; }
+  .ft-btn { width: 31px; height: 31px; }
+  .ft-route strong { font-size: 15px; }
+  .ft-route span { font-size: 8px; }
+  .inst-dock { top: 38px; }
+  .camera-bar { top: 38px; }
+  .cam-btn { padding: 4px 8px; font-size: 8px; }
+  .mcp-panel { top: 68px; padding: 7px 8px; gap: 4px; }
+  .mcp-btn { padding: 5px 6px; font-size: 8.5px; }
+  .mcp-knob b { font-size: 10px; }
+  .throttle-zone { top: 66px; padding: 5px 4px; }
+  .stick-zone { width: 124px; padding: 5px 6px 4px; }
+  .pad-buttons, .pad-joystick, .pad-tilt { width: 94px; height: 94px; }
+  .ctrl-btn { width: 31px; height: 31px; }
+  .ctrl-btn.up { left: 31.5px; } .ctrl-btn.down { left: 31.5px; } .ctrl-btn.left { top: 31.5px; } .ctrl-btn.right { top: 31.5px; }
+  .pad-center { left: 32px; top: 32px; width: 30px; height: 30px; }
+  .zone-hint { display: none; }
+  .systems-bar { left: calc(138px + var(--safe-l)); height: 34px; }
+  .sys-btn, .sys-group { height: 32px; padding: 0 8px; font-size: 8px; }
+  .sys-mini { width: 22px; height: 25px; font-size: 13px; }
+  .callout { font-size: 22px; padding: 7px 16px; top: 36%; }
+  .alert-banner { top: 68px; font-size: 15px; padding: 6px 13px; }
+  .replay-banner { top: 70px; }
+  .look-hint { bottom: 48px; }
+  #toast-root { bottom: calc(86px + var(--safe-b)); }
+}
+@media (max-width: 760px) {
+  #screen-flight { --inst-w: clamp(118px, 18vw, 160px); }
+  .ft-status #ft-wx-chip { max-width: 30vw; }
+  .ft-route span { display: none; }
+  .camera-bar { gap: 3px; }
+  .cam-btn { padding: 4px 7px; font-size: 7.5px; }
+  .systems-bar { justify-content: flex-start; }
+}
+@media (max-width: 560px) and (orientation: portrait) {
+  #screen-flight { --inst-w: 138px; }
+  .ft-status #ft-wx-chip, #ft-traffic-chip { display: none; }
+  .camera-bar { justify-content: flex-start; }
+  .throttle-zone { width: 66px; top: 116px; }
+  .systems-bar { left: 10px; right: 78px; bottom: 158px; justify-content: flex-start; }
+  .stick-zone { bottom: 8px; }
+  .look-hint { bottom: 206px; }
+  #toast-root { bottom: 214px; }
+}
+@media (orientation: landscape) and (max-width: 700px) {
+  #screen-flight { --inst-w: 118px; }
+  .stick-zone { width: 116px; }
+  .pad-buttons, .pad-joystick, .pad-tilt { width: 88px; height: 88px; }
+  .ctrl-btn { width: 29px; height: 29px; font-size: 10px; }
+  .ctrl-btn.up { left: 29.5px; } .ctrl-btn.down { left: 29.5px; } .ctrl-btn.left { top: 29.5px; } .ctrl-btn.right { top: 29.5px; }
+  .pad-center { left: 30px; top: 30px; width: 28px; height: 28px; font-size: 5.5px; }
+  .systems-bar { left: calc(130px + var(--safe-l)); }
+}

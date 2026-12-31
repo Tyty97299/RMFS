@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#050a11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="RMFS — Real Mobile Flight Simulator. Open-source iOS flight simulator with real terrain, real airports, live weather and study-level Airbus A330 / Boeing 737 systems.">
+  <title>RMFS — Real Mobile Flight Simulator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d16'/%3E%3Cpath d='M12 36l40-20-14 34-8-12-12 4 6-11z' fill='%233fd4ff'/%3E%3C/svg%3E">
+  <script>window.CESIUM_BASE_URL = new URL("./cesium/", document.baseURI).href;</script>
+</head>
+<body data-screen="menu">
+  <div id="globe-wrap" aria-hidden="true">
+    <div id="cesium-container"></div>
+    <div class="globe-vignette"></div>
+  </div>
+
+  <div id="boot-loader">
+    <div class="boot-inner">
+      <div class="boot-mark">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 36 54 14 39 52 30 38 18 43l6-11z" fill="currentColor"/></svg>
+      </div>
+      <div class="boot-name">RMFS</div>
+      <div class="boot-sub">REAL MOBILE FLIGHT SIMULATOR</div>
+      <div class="boot-bar"><i></i></div>
+      <div class="boot-text" id="boot-text">Starting real-world globe engine…</div>
+    </div>
+  </div>
+
+  <section id="screen-menu" class="screen active" aria-label="Main menu"></section>
+  <section id="screen-planner" class="screen" aria-label="Flight planner"></section>
+  <section id="screen-hangar" class="screen" aria-label="Aircraft and livery hangar"></section>
+  <section id="screen-settings" class="screen" aria-label="Settings"></section>
+  <section id="screen-logbook" class="screen" aria-label="Flight logbook"></section>
+
+  <!-- ============================ FLIGHT ============================ -->
+  <section id="screen-flight" class="screen" aria-label="Flight">
+    <div id="rain-layer" class="rain-layer" aria-hidden="true"></div>
+    <div id="flight-top" class="flight-top">
+      <button id="btn-pause" class="ft-btn" aria-label="Pause">
+        <svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <div class="ft-route">
+        <strong id="ft-route-title">LFPG → KJFK</strong>
+        <span id="ft-aircraft-label"></span>
+      </div>
+      <div class="ft-status">
+        <span id="ft-wx-chip" class="chip"></span>
+        <span id="ft-traffic-chip" class="chip"></span>
+        <span id="ft-fps" class="chip">— FPS</span>
+      </div>
+      <button id="btn-mcp-toggle" class="ft-btn text" aria-label="Autopilot panel">AP</button>
+    </div>
+
+    <div id="inst-dock" class="inst-dock" data-focus="flight">
+      <div class="inst-panel pfd"><canvas id="pfd-canvas"></canvas><span class="inst-tag">PFD</span></div>
+      <div class="inst-panel nd"><canvas id="nd-canvas"></canvas><span class="inst-tag">ND</span></div>
+      <div class="inst-panel ecam"><canvas id="ecam-canvas"></canvas><span class="inst-tag">ECAM</span></div>
+    </div>
+
+    <div id="camera-bar" class="camera-bar" role="group" aria-label="Camera views">
+      <button class="cam-btn" data-cam="cockpit">COCKPIT</button>
+      <button class="cam-btn" data-cam="chase">CHASE</button>
+      <button class="cam-btn" data-cam="wing-left">WING L</button>
+      <button class="cam-btn" data-cam="wing-right">WING R</button>
+      <button class="cam-btn" data-cam="tower">TOWER</button>
+      <button class="cam-btn" data-cam="flyby">FLYBY</button>
+      <button class="cam-btn" data-cam="drone">DRONE</button>
+    </div>
+
+    <div id="mcp-panel" class="mcp-panel hidden" aria-label="Autopilot control panel">
+      <div class="mcp-head"><span>FLIGHT CONTROL UNIT</span><span id="mcp-status">AP OFF</span></div>
+      <div class="mcp-row">
+        <button class="mcp-btn" id="mcp-ap">AP1</button>
+        <button class="mcp-btn" id="mcp-athr">A/THR</button>
+        <button class="mcp-btn" id="mcp-lnav">LNAV</button>
+        <button class="mcp-btn" id="mcp-vnav">VNAV</button>
+        <button class="mcp-btn" id="mcp-app">APP</button>
+        <button class="mcp-btn" id="mcp-spdmode">SPD / MACH</button>
+      </div>
+      <div class="mcp-row knobs">
+        <div class="mcp-knob"><span>SPEED</span><div><button id="mcp-spd-dec" aria-label="Decrease speed">−</button><b id="mcp-spd-val">250</b><button id="mcp-spd-inc" aria-label="Increase speed">+</button></div></div>
+        <div class="mcp-knob"><span>HEADING</span><div><button id="mcp-hdg-dec" aria-label="Heading left">−</button><b id="mcp-hdg-val">000°</b><button id="mcp-hdg-inc" aria-label="Heading right">+</button></div></div>
+        <div class="mcp-knob"><span>ALTITUDE</span><div><button id="mcp-alt-dec" aria-label="Altitude down">−</button><b id="mcp-alt-val">10,000</b><button id="mcp-alt-inc" aria-label="Altitude up">+</button></div></div>
+        <div class="mcp-knob"><span>VERT SPEED</span><div><button id="mcp-vs-dec" aria-label="VS down">−</button><b id="mcp-vs-val">+1800</b><button id="mcp-vs-inc" aria-label="VS up">+</button></div></div>
+      </div>
+      <div class="mcp-row">
+        <button class="mcp-btn" id="mcp-hdg-mode">HDG SEL</button>
+        <button class="mcp-btn" id="mcp-hdg-sync">SYNC HDG</button>
+        <button class="mcp-btn" id="mcp-alt-hold">ALT HOLD</button>
+        <button class="mcp-btn" id="mcp-vs-mode">VS</button>
+      </div>
+    </div>
+
+    <div id="alert-banner" class="alert-banner" role="alert"></div>
+    <div id="callout" class="callout" aria-live="polite"></div>
+    <div id="replay-banner" class="replay-banner hidden">● REPLAY <span id="replay-time">0.0s</span><button id="btn-replay-stop" class="pill-btn">END REPLAY</button></div>
+
+    <div id="stick-zone" class="stick-zone" data-mode="buttons">
+      <div class="pad-buttons">
+        <button class="ctrl-btn up" data-dir="up" aria-label="Pitch up">▲</button>
+        <button class="ctrl-btn left" data-dir="left" aria-label="Roll left">◀</button>
+        <div class="pad-center">FLIGHT<br>CTRL</div>
+        <button class="ctrl-btn right" data-dir="right" aria-label="Roll right">▶</button>
+        <button class="ctrl-btn down" data-dir="down" aria-label="Pitch down">▼</button>
+      </div>
+      <div class="pad-joystick hidden" id="pad-joystick"><div class="joy-knob" id="joy-knob"></div></div>
+      <div class="pad-tilt hidden" id="pad-tilt"><span>Tilt steering active</span><button id="btn-tilt-cal" class="pill-btn">CALIBRATE</button></div>
+      <input id="rudder" class="rudder" type="range" min="-1" max="1" step="0.01" value="0" aria-label="Rudder and nosewheel steering">
+      <div class="zone-hint">RUDDER · NOSEWHEEL</div>
+    </div>
+
+    <div id="systems-bar" class="systems-bar">
+      <button class="sys-btn" id="btn-gear">GEAR <b>DOWN</b></button>
+      <div class="sys-group"><button id="btn-flaps-down" class="sys-mini" aria-label="Flaps up">−</button><span class="sys-label">FLAPS <b id="flaps-val">UP</b></span><button id="btn-flaps-up" class="sys-mini" aria-label="Flaps down">+</button></div>
+      <button class="sys-btn" id="btn-spoiler-arm">SPOILERS <b>STOWED</b></button>
+      <button class="sys-btn" id="btn-spoiler-deploy">SPD BRK</button>
+      <button class="sys-btn" id="btn-autobrake">AUTO BRK <b>OFF</b></button>
+      <button class="sys-btn" id="btn-parkbrake">PARK BRK</button>
+      <button class="sys-btn" id="btn-pushback">PUSHBACK</button>
+      <button class="sys-btn" id="btn-ecam">EICAS</button>
+    </div>
+
+    <div id="throttle-zone" class="throttle-zone">
+      <div class="thr-readout"><span class="thr-label">THRUST</span><b id="throttle-pct">0%</b><span id="throttle-limit">MAN</span></div>
+      <div id="throttle-track" class="throttle-track">
+        <div class="thr-fill" id="thr-fill"></div>
+        <div class="thr-detent" style="top: 3%">TO/GA</div>
+        <div class="thr-detent" style="top: 10%">FLX</div>
+        <div class="thr-detent" style="top: 17%">CLB</div>
+        <div class="thr-detent" style="top: 81%">IDLE</div>
+        <div class="thr-detent rev" style="top: 94%">REV</div>
+        <div id="throttle-handle" class="throttle-handle"></div>
+      </div>
+      <div class="thr-buttons">
+        <button class="pill-btn" data-thr="1">TO/GA</button>
+        <button class="pill-btn" data-thr="0.9">FLX</button>
+        <button class="pill-btn" data-thr="0.78">CLB</button>
+        <button class="pill-btn" data-thr="0">IDLE</button>
+        <button class="pill-btn rev" data-thr="-0.25">REV</button>
+      </div>
+    </div>
+
+    <div id="look-hint" class="look-hint hidden">Drag to orbit · Pinch or scroll to zoom</div>
+  </section>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="loading-overlay" class="loading-overlay hidden"><div class="loader-ring"></div><span id="loading-text">Loading…</span></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

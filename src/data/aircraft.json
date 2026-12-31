@@ -1,0 +1,2727 @@
+{
+  "meta": {
+    "name": "RMFS Fleet",
+    "version": 1,
+    "count": 20,
+    "updated": "2026-12-31"
+  },
+  "aircraft": [
+    {
+      "id": "a330-200",
+      "family": "A330",
+      "manufacturer": "Airbus",
+      "name": "A330-200",
+      "variant": "A330-200",
+      "generation": "CEO",
+      "role": "passenger",
+      "category": "Widebody long-haul",
+      "lengthM": 58.82,
+      "wingspanM": 60.3,
+      "heightM": 17.39,
+      "fuselageDiameterM": 5.64,
+      "wheelbaseM": 22,
+      "mtowKg": 242000,
+      "oewKg": 120600,
+      "maxFuel": 139090,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 111272,
+      "rangeNm": 7250,
+      "cruiseMach": 0.82,
+      "cruiseKt": 470,
+      "ceilingFt": 41450,
+      "engines": {
+        "model": "CF6-80E1 / PW4000 / Trent 700",
+        "option": "CF6-80E1A4",
+        "count": 2,
+        "thrustKN": 287,
+        "bypass": 5.1,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 361.6,
+        "aspectRatio": 10.06,
+        "cd0": 0.0215,
+        "oswald": 0.855,
+        "clAlpha": 5.6,
+        "clMaxClean": 1.42,
+        "maxAoA": 15.5,
+        "sweepDeg": 30
+      },
+      "vSpeeds": {
+        "v1": 145,
+        "vr": 152,
+        "v2": 156,
+        "vref": 136,
+        "vapp": 141,
+        "vsClean": 118,
+        "mmo": 0.86,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.2,
+          "cl": 0.28,
+          "cd": 0.018,
+          "vfe": 255
+        },
+        {
+          "label": "1+F",
+          "ratio": 0.36,
+          "cl": 0.55,
+          "cd": 0.036,
+          "vfe": 215
+        },
+        {
+          "label": "2",
+          "ratio": 0.52,
+          "cl": 0.85,
+          "cd": 0.06,
+          "vfe": 200
+        },
+        {
+          "label": "3",
+          "ratio": 0.74,
+          "cl": 1.2,
+          "cd": 0.095,
+          "vfe": 185
+        },
+        {
+          "label": "FULL",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.145,
+          "vfe": 175
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "canted",
+        "wingletM": 2.3,
+        "windowRows": 2,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 4
+      },
+      "handling": {
+        "pitchPower": 0.85,
+        "rollPower": 0.75,
+        "yawPower": 0.85,
+        "spoolTime": 5.2
+      },
+      "maxPayloadKg": 71328,
+      "defaultFuelKg": 38945,
+      "defaultPayloadKg": 48503,
+      "registration": "F-RMFS",
+      "engineCount": 2,
+      "cruiseSpeedKt": 470,
+      "serviceCeilingFt": 41450,
+      "fuelCapacityDisplay": "139,090 L",
+      "badge": "CEO"
+    },
+    {
+      "id": "a330-200f",
+      "family": "A330",
+      "manufacturer": "Airbus",
+      "name": "A330-200F",
+      "variant": "A330-200F",
+      "generation": "CEO",
+      "role": "freighter",
+      "category": "Dedicated freighter",
+      "lengthM": 58.82,
+      "wingspanM": 60.3,
+      "heightM": 17.39,
+      "fuselageDiameterM": 5.64,
+      "wheelbaseM": 22,
+      "mtowKg": 233000,
+      "oewKg": 109000,
+      "maxFuel": 139090,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 111272,
+      "rangeNm": 4000,
+      "cruiseMach": 0.82,
+      "cruiseKt": 470,
+      "ceilingFt": 41450,
+      "engines": {
+        "model": "PW4000 / Trent 700",
+        "option": "PW4170",
+        "count": 2,
+        "thrustKN": 287,
+        "bypass": 5,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 361.6,
+        "aspectRatio": 10.06,
+        "cd0": 0.0215,
+        "oswald": 0.855,
+        "clAlpha": 5.6,
+        "clMaxClean": 1.42,
+        "maxAoA": 15.5,
+        "sweepDeg": 30
+      },
+      "vSpeeds": {
+        "v1": 143,
+        "vr": 150,
+        "v2": 154,
+        "vref": 134,
+        "vapp": 139,
+        "vsClean": 116,
+        "mmo": 0.86,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.2,
+          "cl": 0.28,
+          "cd": 0.018,
+          "vfe": 255
+        },
+        {
+          "label": "1+F",
+          "ratio": 0.36,
+          "cl": 0.55,
+          "cd": 0.036,
+          "vfe": 215
+        },
+        {
+          "label": "2",
+          "ratio": 0.52,
+          "cl": 0.85,
+          "cd": 0.06,
+          "vfe": 200
+        },
+        {
+          "label": "3",
+          "ratio": 0.74,
+          "cl": 1.2,
+          "cd": 0.095,
+          "vfe": 185
+        },
+        {
+          "label": "FULL",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.145,
+          "vfe": 175
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "canted",
+        "wingletM": 2.3,
+        "windowRows": 0,
+        "cargoDoor": true,
+        "mainDeckDoor": true,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 4
+      },
+      "handling": {
+        "pitchPower": 0.82,
+        "rollPower": 0.72,
+        "yawPower": 0.82,
+        "spoolTime": 5.2
+      },
+      "maxPayloadKg": 73928,
+      "defaultFuelKg": 38945,
+      "defaultPayloadKg": 50271,
+      "registration": "F-RMFS",
+      "engineCount": 2,
+      "cruiseSpeedKt": 470,
+      "serviceCeilingFt": 41450,
+      "fuelCapacityDisplay": "139,090 L",
+      "badge": "FREIGHTER"
+    },
+    {
+      "id": "a330-300",
+      "family": "A330",
+      "manufacturer": "Airbus",
+      "name": "A330-300",
+      "variant": "A330-300",
+      "generation": "CEO",
+      "role": "passenger",
+      "category": "Widebody long-haul",
+      "lengthM": 63.66,
+      "wingspanM": 60.3,
+      "heightM": 16.83,
+      "fuselageDiameterM": 5.64,
+      "wheelbaseM": 25.6,
+      "mtowKg": 242000,
+      "oewKg": 124500,
+      "maxFuel": 97530,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 78024,
+      "rangeNm": 6350,
+      "cruiseMach": 0.82,
+      "cruiseKt": 470,
+      "ceilingFt": 41450,
+      "engines": {
+        "model": "CF6-80E1 / PW4000 / Trent 700",
+        "option": "Trent 772B",
+        "count": 2,
+        "thrustKN": 316,
+        "bypass": 5,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 361.6,
+        "aspectRatio": 10.06,
+        "cd0": 0.0215,
+        "oswald": 0.855,
+        "clAlpha": 5.6,
+        "clMaxClean": 1.42,
+        "maxAoA": 15.5,
+        "sweepDeg": 30
+      },
+      "vSpeeds": {
+        "v1": 146,
+        "vr": 153,
+        "v2": 157,
+        "vref": 137,
+        "vapp": 142,
+        "vsClean": 119,
+        "mmo": 0.86,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.2,
+          "cl": 0.28,
+          "cd": 0.018,
+          "vfe": 255
+        },
+        {
+          "label": "1+F",
+          "ratio": 0.36,
+          "cl": 0.55,
+          "cd": 0.036,
+          "vfe": 215
+        },
+        {
+          "label": "2",
+          "ratio": 0.52,
+          "cl": 0.85,
+          "cd": 0.06,
+          "vfe": 200
+        },
+        {
+          "label": "3",
+          "ratio": 0.74,
+          "cl": 1.2,
+          "cd": 0.095,
+          "vfe": 185
+        },
+        {
+          "label": "FULL",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.145,
+          "vfe": 175
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "canted",
+        "wingletM": 2.3,
+        "windowRows": 2,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 4
+      },
+      "handling": {
+        "pitchPower": 0.85,
+        "rollPower": 0.74,
+        "yawPower": 0.84,
+        "spoolTime": 5
+      },
+      "maxPayloadKg": 82389,
+      "defaultFuelKg": 27308,
+      "defaultPayloadKg": 56025,
+      "registration": "F-RMFS",
+      "engineCount": 2,
+      "cruiseSpeedKt": 470,
+      "serviceCeilingFt": 41450,
+      "fuelCapacityDisplay": "97,530 L",
+      "badge": "CEO"
+    },
+    {
+      "id": "a330-800neo",
+      "family": "A330",
+      "manufacturer": "Airbus",
+      "name": "A330-800neo",
+      "variant": "A330-800neo",
+      "generation": "NEO",
+      "role": "passenger",
+      "category": "Widebody ultra-long-haul",
+      "lengthM": 58.82,
+      "wingspanM": 64,
+      "heightM": 17.39,
+      "fuselageDiameterM": 5.64,
+      "wheelbaseM": 22,
+      "mtowKg": 251000,
+      "oewKg": 125000,
+      "maxFuel": 139090,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 111272,
+      "rangeNm": 8150,
+      "cruiseMach": 0.82,
+      "cruiseKt": 470,
+      "ceilingFt": 41450,
+      "engines": {
+        "model": "Rolls-Royce Trent 7000",
+        "option": "Trent 7000",
+        "count": 2,
+        "thrustKN": 320,
+        "bypass": 10,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 361.6,
+        "aspectRatio": 10.28,
+        "cd0": 0.0205,
+        "oswald": 0.855,
+        "clAlpha": 5.6,
+        "clMaxClean": 1.46,
+        "maxAoA": 15.5,
+        "sweepDeg": 30
+      },
+      "vSpeeds": {
+        "v1": 143,
+        "vr": 150,
+        "v2": 155,
+        "vref": 135,
+        "vapp": 140,
+        "vsClean": 117,
+        "mmo": 0.86,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.2,
+          "cl": 0.28,
+          "cd": 0.018,
+          "vfe": 255
+        },
+        {
+          "label": "1+F",
+          "ratio": 0.36,
+          "cl": 0.55,
+          "cd": 0.036,
+          "vfe": 215
+        },
+        {
+          "label": "2",
+          "ratio": 0.52,
+          "cl": 0.85,
+          "cd": 0.06,
+          "vfe": 200
+        },
+        {
+          "label": "3",
+          "ratio": 0.74,
+          "cl": 1.2,
+          "cd": 0.095,
+          "vfe": 185
+        },
+        {
+          "label": "FULL",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.145,
+          "vfe": 175
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "sharklet",
+        "wingletM": 2.7,
+        "windowRows": 2,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 4
+      },
+      "handling": {
+        "pitchPower": 0.86,
+        "rollPower": 0.74,
+        "yawPower": 0.84,
+        "spoolTime": 4.8
+      },
+      "maxPayloadKg": 75928,
+      "defaultFuelKg": 38945,
+      "defaultPayloadKg": 51631,
+      "registration": "F-RMFS",
+      "engineCount": 2,
+      "cruiseSpeedKt": 470,
+      "serviceCeilingFt": 41450,
+      "fuelCapacityDisplay": "139,090 L",
+      "badge": "NEO"
+    },
+    {
+      "id": "a330-900neo",
+      "family": "A330",
+      "manufacturer": "Airbus",
+      "name": "A330-900neo",
+      "variant": "A330-900neo",
+      "generation": "NEO",
+      "role": "passenger",
+      "category": "Widebody long-haul",
+      "lengthM": 63.66,
+      "wingspanM": 64,
+      "heightM": 16.79,
+      "fuselageDiameterM": 5.64,
+      "wheelbaseM": 25.6,
+      "mtowKg": 251000,
+      "oewKg": 130000,
+      "maxFuel": 139090,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 111272,
+      "rangeNm": 7200,
+      "cruiseMach": 0.82,
+      "cruiseKt": 470,
+      "ceilingFt": 41450,
+      "engines": {
+        "model": "Rolls-Royce Trent 7000",
+        "option": "Trent 7000",
+        "count": 2,
+        "thrustKN": 324,
+        "bypass": 10,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 361.6,
+        "aspectRatio": 10.28,
+        "cd0": 0.0205,
+        "oswald": 0.855,
+        "clAlpha": 5.6,
+        "clMaxClean": 1.46,
+        "maxAoA": 15.5,
+        "sweepDeg": 30
+      },
+      "vSpeeds": {
+        "v1": 146,
+        "vr": 153,
+        "v2": 157,
+        "vref": 137,
+        "vapp": 142,
+        "vsClean": 118,
+        "mmo": 0.86,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.2,
+          "cl": 0.28,
+          "cd": 0.018,
+          "vfe": 255
+        },
+        {
+          "label": "1+F",
+          "ratio": 0.36,
+          "cl": 0.55,
+          "cd": 0.036,
+          "vfe": 215
+        },
+        {
+          "label": "2",
+          "ratio": 0.52,
+          "cl": 0.85,
+          "cd": 0.06,
+          "vfe": 200
+        },
+        {
+          "label": "3",
+          "ratio": 0.74,
+          "cl": 1.2,
+          "cd": 0.095,
+          "vfe": 185
+        },
+        {
+          "label": "FULL",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.145,
+          "vfe": 175
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "sharklet",
+        "wingletM": 2.7,
+        "windowRows": 2,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 4
+      },
+      "handling": {
+        "pitchPower": 0.86,
+        "rollPower": 0.74,
+        "yawPower": 0.84,
+        "spoolTime": 4.8
+      },
+      "maxPayloadKg": 70928,
+      "defaultFuelKg": 38945,
+      "defaultPayloadKg": 48231,
+      "registration": "F-RMFS",
+      "engineCount": 2,
+      "cruiseSpeedKt": 470,
+      "serviceCeilingFt": 41450,
+      "fuelCapacityDisplay": "139,090 L",
+      "badge": "NEO"
+    },
+    {
+      "id": "a330-belugaxl",
+      "family": "A330",
+      "manufacturer": "Airbus",
+      "name": "A330 BelugaXL",
+      "variant": "A330 BelugaXL",
+      "generation": "CEO",
+      "role": "oversized",
+      "category": "Oversized cargo",
+      "lengthM": 63.1,
+      "wingspanM": 60.3,
+      "heightM": 18.7,
+      "fuselageDiameterM": 5.64,
+      "wheelbaseM": 25.6,
+      "mtowKg": 227000,
+      "oewKg": 127500,
+      "maxFuel": 97530,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 78024,
+      "rangeNm": 2200,
+      "cruiseMach": 0.77,
+      "cruiseKt": 442,
+      "ceilingFt": 35000,
+      "engines": {
+        "model": "Rolls-Royce Trent 700",
+        "option": "Trent 700",
+        "count": 2,
+        "thrustKN": 316,
+        "bypass": 5,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 361.6,
+        "aspectRatio": 10.06,
+        "cd0": 0.0215,
+        "oswald": 0.855,
+        "clAlpha": 5.6,
+        "clMaxClean": 1.42,
+        "maxAoA": 15.5,
+        "sweepDeg": 30
+      },
+      "vSpeeds": {
+        "v1": 144,
+        "vr": 150,
+        "v2": 154,
+        "vref": 134,
+        "vapp": 139,
+        "vsClean": 116,
+        "mmo": 0.82,
+        "vmo": 330
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.2,
+          "cl": 0.28,
+          "cd": 0.018,
+          "vfe": 255
+        },
+        {
+          "label": "1+F",
+          "ratio": 0.36,
+          "cl": 0.55,
+          "cd": 0.036,
+          "vfe": 215
+        },
+        {
+          "label": "2",
+          "ratio": 0.52,
+          "cl": 0.85,
+          "cd": 0.06,
+          "vfe": 200
+        },
+        {
+          "label": "3",
+          "ratio": 0.74,
+          "cl": 1.2,
+          "cd": 0.095,
+          "vfe": 185
+        },
+        {
+          "label": "FULL",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.145,
+          "vfe": 175
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "canted",
+        "wingletM": 2.3,
+        "windowRows": 0,
+        "cargoDoor": true,
+        "mainDeckDoor": true,
+        "bubble": true,
+        "bubbleRadiusM": 4.3,
+        "tailColorable": true,
+        "gearTrucks": 4
+      },
+      "handling": {
+        "pitchPower": 0.8,
+        "rollPower": 0.68,
+        "yawPower": 0.78,
+        "spoolTime": 5
+      },
+      "maxPayloadKg": 64389,
+      "defaultFuelKg": 27308,
+      "defaultPayloadKg": 43785,
+      "registration": "F-RMFS",
+      "engineCount": 2,
+      "cruiseSpeedKt": 442,
+      "serviceCeilingFt": 35000,
+      "fuelCapacityDisplay": "97,530 L",
+      "badge": "WHALE"
+    },
+    {
+      "id": "a330-mrtt",
+      "family": "A330",
+      "manufacturer": "Airbus",
+      "name": "A330 MRTT",
+      "variant": "A330 MRTT",
+      "generation": "CEO",
+      "role": "tanker",
+      "category": "Military tanker / transport",
+      "lengthM": 58.82,
+      "wingspanM": 60.3,
+      "heightM": 17.39,
+      "fuselageDiameterM": 5.64,
+      "wheelbaseM": 22,
+      "mtowKg": 233000,
+      "oewKg": 125000,
+      "maxFuel": 111000,
+      "fuelUnit": "kg",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 111000,
+      "rangeNm": 8000,
+      "cruiseMach": 0.82,
+      "cruiseKt": 470,
+      "ceilingFt": 41000,
+      "engines": {
+        "model": "CF6-80E1 / Trent 700",
+        "option": "Trent 700",
+        "count": 2,
+        "thrustKN": 316,
+        "bypass": 5,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 361.6,
+        "aspectRatio": 10.06,
+        "cd0": 0.0215,
+        "oswald": 0.855,
+        "clAlpha": 5.6,
+        "clMaxClean": 1.42,
+        "maxAoA": 15.5,
+        "sweepDeg": 30
+      },
+      "vSpeeds": {
+        "v1": 143,
+        "vr": 150,
+        "v2": 154,
+        "vref": 135,
+        "vapp": 140,
+        "vsClean": 117,
+        "mmo": 0.86,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.2,
+          "cl": 0.28,
+          "cd": 0.018,
+          "vfe": 255
+        },
+        {
+          "label": "1+F",
+          "ratio": 0.36,
+          "cl": 0.55,
+          "cd": 0.036,
+          "vfe": 215
+        },
+        {
+          "label": "2",
+          "ratio": 0.52,
+          "cl": 0.85,
+          "cd": 0.06,
+          "vfe": 200
+        },
+        {
+          "label": "3",
+          "ratio": 0.74,
+          "cl": 1.2,
+          "cd": 0.095,
+          "vfe": 185
+        },
+        {
+          "label": "FULL",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.145,
+          "vfe": 175
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "canted",
+        "wingletM": 2.3,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "tankerPods": true,
+        "gearTrucks": 4
+      },
+      "handling": {
+        "pitchPower": 0.84,
+        "rollPower": 0.74,
+        "yawPower": 0.84,
+        "spoolTime": 5
+      },
+      "maxPayloadKg": 58050,
+      "defaultFuelKg": 38850,
+      "defaultPayloadKg": 39474,
+      "registration": "F-RMFS",
+      "engineCount": 2,
+      "cruiseSpeedKt": 470,
+      "serviceCeilingFt": 41000,
+      "fuelCapacityDisplay": "111,000 kg",
+      "badge": "CEO"
+    },
+    {
+      "id": "b737-100",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737-100",
+      "variant": "737-100",
+      "generation": "Original",
+      "role": "passenger",
+      "category": "Narrowbody short-haul",
+      "lengthM": 28.65,
+      "wingspanM": 28.35,
+      "heightM": 11.23,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 11.3,
+      "mtowKg": 49900,
+      "oewKg": 28120,
+      "maxFuel": 17860,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 14288,
+      "rangeNm": 1540,
+      "cruiseMach": 0.74,
+      "cruiseKt": 430,
+      "ceilingFt": 35000,
+      "engines": {
+        "model": "Pratt & Whitney JT8D-7",
+        "option": "JT8D-7",
+        "count": 2,
+        "thrustKN": 62.3,
+        "bypass": 1,
+        "type": "turbojet"
+      },
+      "wing": {
+        "wingAreaM2": 102,
+        "aspectRatio": 9.45,
+        "cd0": 0.024,
+        "oswald": 0.8,
+        "clAlpha": 5.3,
+        "clMaxClean": 1.4,
+        "maxAoA": 15,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 118,
+        "vr": 123,
+        "v2": 128,
+        "vref": 112,
+        "vapp": 117,
+        "vsClean": 101,
+        "mmo": 0.82,
+        "vmo": 320
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "rear",
+        "winglet": "none",
+        "wingletM": 0,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.95,
+        "rollPower": 0.95,
+        "yawPower": 0.95,
+        "spoolTime": 4.2
+      },
+      "maxPayloadKg": 15350,
+      "defaultFuelKg": 5001,
+      "defaultPayloadKg": 10438,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 430,
+      "serviceCeilingFt": 35000,
+      "fuelCapacityDisplay": "17,860 L",
+      "badge": "Original"
+    },
+    {
+      "id": "b737-200",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737-200 Advanced",
+      "variant": "737-200 / -200 Adv",
+      "generation": "Original",
+      "role": "passenger",
+      "category": "Narrowbody short-haul",
+      "lengthM": 30.53,
+      "wingspanM": 28.35,
+      "heightM": 11.23,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 12.1,
+      "mtowKg": 58100,
+      "oewKg": 31300,
+      "maxFuel": 17860,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 14288,
+      "rangeNm": 2600,
+      "cruiseMach": 0.74,
+      "cruiseKt": 430,
+      "ceilingFt": 37000,
+      "engines": {
+        "model": "Pratt & Whitney JT8D-9 / -15 / -17",
+        "option": "JT8D-17",
+        "count": 2,
+        "thrustKN": 71.2,
+        "bypass": 1,
+        "type": "turbojet"
+      },
+      "wing": {
+        "wingAreaM2": 102,
+        "aspectRatio": 9.45,
+        "cd0": 0.024,
+        "oswald": 0.8,
+        "clAlpha": 5.3,
+        "clMaxClean": 1.4,
+        "maxAoA": 15,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 128,
+        "vr": 133,
+        "v2": 138,
+        "vref": 118,
+        "vapp": 123,
+        "vsClean": 105,
+        "mmo": 0.82,
+        "vmo": 320
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "rear",
+        "winglet": "none",
+        "wingletM": 0,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.95,
+        "rollPower": 0.92,
+        "yawPower": 0.95,
+        "spoolTime": 4.2
+      },
+      "maxPayloadKg": 20370,
+      "defaultFuelKg": 5001,
+      "defaultPayloadKg": 13852,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 430,
+      "serviceCeilingFt": 37000,
+      "fuelCapacityDisplay": "17,860 L",
+      "badge": "Original"
+    },
+    {
+      "id": "b737-300",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737-300",
+      "variant": "737-300",
+      "generation": "Classic",
+      "role": "passenger",
+      "category": "Narrowbody short-haul",
+      "lengthM": 33.4,
+      "wingspanM": 28.88,
+      "heightM": 11.13,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 13.4,
+      "mtowKg": 62820,
+      "oewKg": 32700,
+      "maxFuel": 20100,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 16080,
+      "rangeNm": 2255,
+      "cruiseMach": 0.745,
+      "cruiseKt": 440,
+      "ceilingFt": 37000,
+      "engines": {
+        "model": "CFM56-3B2",
+        "option": "CFM56-3B2",
+        "count": 2,
+        "thrustKN": 97.9,
+        "bypass": 6,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 105.4,
+        "aspectRatio": 9,
+        "cd0": 0.025,
+        "oswald": 0.79,
+        "clAlpha": 5.3,
+        "clMaxClean": 1.4,
+        "maxAoA": 15,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 132,
+        "vr": 137,
+        "v2": 142,
+        "vref": 122,
+        "vapp": 127,
+        "vsClean": 109,
+        "mmo": 0.82,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "blended",
+        "wingletM": 1.8,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.93,
+        "rollPower": 0.9,
+        "yawPower": 0.92,
+        "spoolTime": 4.5
+      },
+      "maxPayloadKg": 22884,
+      "defaultFuelKg": 5628,
+      "defaultPayloadKg": 15561,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 440,
+      "serviceCeilingFt": 37000,
+      "fuelCapacityDisplay": "20,100 L",
+      "badge": "Classic"
+    },
+    {
+      "id": "b737-400",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737-400",
+      "variant": "737-400",
+      "generation": "Classic",
+      "role": "passenger",
+      "category": "Narrowbody short-haul",
+      "lengthM": 36.4,
+      "wingspanM": 28.88,
+      "heightM": 11.13,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 14.7,
+      "mtowKg": 68040,
+      "oewKg": 34700,
+      "maxFuel": 16090,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 12872,
+      "rangeNm": 2060,
+      "cruiseMach": 0.745,
+      "cruiseKt": 440,
+      "ceilingFt": 37000,
+      "engines": {
+        "model": "CFM56-3C1",
+        "option": "CFM56-3C1",
+        "count": 2,
+        "thrustKN": 97.9,
+        "bypass": 6,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 105.4,
+        "aspectRatio": 9,
+        "cd0": 0.025,
+        "oswald": 0.79,
+        "clAlpha": 5.3,
+        "clMaxClean": 1.4,
+        "maxAoA": 15,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 137,
+        "vr": 142,
+        "v2": 147,
+        "vref": 127,
+        "vapp": 132,
+        "vsClean": 112,
+        "mmo": 0.82,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "blended",
+        "wingletM": 1.8,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.92,
+        "rollPower": 0.88,
+        "yawPower": 0.9,
+        "spoolTime": 4.5
+      },
+      "maxPayloadKg": 27548,
+      "defaultFuelKg": 4505,
+      "defaultPayloadKg": 18733,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 440,
+      "serviceCeilingFt": 37000,
+      "fuelCapacityDisplay": "16,090 L",
+      "badge": "Classic"
+    },
+    {
+      "id": "b737-500",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737-500",
+      "variant": "737-500",
+      "generation": "Classic",
+      "role": "passenger",
+      "category": "Narrowbody short-haul",
+      "lengthM": 31.01,
+      "wingspanM": 28.88,
+      "heightM": 11.13,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 12.5,
+      "mtowKg": 60550,
+      "oewKg": 31300,
+      "maxFuel": 20100,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 16080,
+      "rangeNm": 2375,
+      "cruiseMach": 0.745,
+      "cruiseKt": 440,
+      "ceilingFt": 37000,
+      "engines": {
+        "model": "CFM56-3B1",
+        "option": "CFM56-3B1",
+        "count": 2,
+        "thrustKN": 89,
+        "bypass": 6,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 105.4,
+        "aspectRatio": 9,
+        "cd0": 0.025,
+        "oswald": 0.79,
+        "clAlpha": 5.3,
+        "clMaxClean": 1.4,
+        "maxAoA": 15,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 127,
+        "vr": 132,
+        "v2": 137,
+        "vref": 119,
+        "vapp": 124,
+        "vsClean": 106,
+        "mmo": 0.82,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "blended",
+        "wingletM": 1.8,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.95,
+        "rollPower": 0.92,
+        "yawPower": 0.95,
+        "spoolTime": 4.4
+      },
+      "maxPayloadKg": 22014,
+      "defaultFuelKg": 5628,
+      "defaultPayloadKg": 14970,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 440,
+      "serviceCeilingFt": 37000,
+      "fuelCapacityDisplay": "20,100 L",
+      "badge": "Classic"
+    },
+    {
+      "id": "b737-600",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737-600",
+      "variant": "737-600",
+      "generation": "Next Generation",
+      "role": "passenger",
+      "category": "Narrowbody short-haul",
+      "lengthM": 31.24,
+      "wingspanM": 35.79,
+      "heightM": 12.57,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 12.5,
+      "mtowKg": 65540,
+      "oewKg": 36400,
+      "maxFuel": 26020,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 20816,
+      "rangeNm": 3235,
+      "cruiseMach": 0.785,
+      "cruiseKt": 453,
+      "ceilingFt": 41000,
+      "engines": {
+        "model": "CFM56-7B20",
+        "option": "CFM56-7B20",
+        "count": 2,
+        "thrustKN": 101,
+        "bypass": 5.1,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 124.6,
+        "aspectRatio": 10.28,
+        "cd0": 0.0225,
+        "oswald": 0.82,
+        "clAlpha": 5.5,
+        "clMaxClean": 1.44,
+        "maxAoA": 15.5,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 131,
+        "vr": 136,
+        "v2": 141,
+        "vref": 121,
+        "vapp": 126,
+        "vsClean": 108,
+        "mmo": 0.82,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "blended",
+        "wingletM": 2.4,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.94,
+        "rollPower": 0.9,
+        "yawPower": 0.92,
+        "spoolTime": 4.2
+      },
+      "maxPayloadKg": 19773,
+      "defaultFuelKg": 7286,
+      "defaultPayloadKg": 13446,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 453,
+      "serviceCeilingFt": 41000,
+      "fuelCapacityDisplay": "26,020 L",
+      "badge": "Next Generation"
+    },
+    {
+      "id": "b737-700",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737-700 / -700ER / BBJ",
+      "variant": "737-700 / -700ER / BBJ",
+      "generation": "Next Generation",
+      "role": "passenger",
+      "category": "Narrowbody short/medium-haul",
+      "lengthM": 33.63,
+      "wingspanM": 35.79,
+      "heightM": 12.57,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 13.4,
+      "mtowKg": 70080,
+      "oewKg": 38150,
+      "maxFuel": 26020,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 20816,
+      "rangeNm": 3010,
+      "cruiseMach": 0.785,
+      "cruiseKt": 453,
+      "ceilingFt": 41000,
+      "engines": {
+        "model": "CFM56-7B22 / -7B26",
+        "option": "CFM56-7B26",
+        "count": 2,
+        "thrustKN": 107,
+        "bypass": 5.1,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 124.6,
+        "aspectRatio": 10.28,
+        "cd0": 0.0225,
+        "oswald": 0.82,
+        "clAlpha": 5.5,
+        "clMaxClean": 1.44,
+        "maxAoA": 15.5,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 136,
+        "vr": 141,
+        "v2": 146,
+        "vref": 125,
+        "vapp": 130,
+        "vsClean": 111,
+        "mmo": 0.82,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "split-scimitar",
+        "wingletM": 2.4,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.94,
+        "rollPower": 0.9,
+        "yawPower": 0.92,
+        "spoolTime": 4.2
+      },
+      "maxPayloadKg": 22563,
+      "defaultFuelKg": 7286,
+      "defaultPayloadKg": 15343,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 453,
+      "serviceCeilingFt": 41000,
+      "fuelCapacityDisplay": "26,020 L",
+      "badge": "Next Generation"
+    },
+    {
+      "id": "b737-800",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737-800 / BCF",
+      "variant": "737-800 / BCF",
+      "generation": "Next Generation",
+      "role": "passenger",
+      "category": "Narrowbody medium-haul",
+      "lengthM": 39.47,
+      "wingspanM": 35.79,
+      "heightM": 12.57,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 15.6,
+      "mtowKg": 79015,
+      "oewKg": 41410,
+      "maxFuel": 26020,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 20816,
+      "rangeNm": 2935,
+      "cruiseMach": 0.785,
+      "cruiseKt": 453,
+      "ceilingFt": 41000,
+      "engines": {
+        "model": "CFM56-7B26",
+        "option": "CFM56-7B26",
+        "count": 2,
+        "thrustKN": 117,
+        "bypass": 5.1,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 124.6,
+        "aspectRatio": 10.28,
+        "cd0": 0.0225,
+        "oswald": 0.82,
+        "clAlpha": 5.5,
+        "clMaxClean": 1.44,
+        "maxAoA": 15.5,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 142,
+        "vr": 147,
+        "v2": 152,
+        "vref": 131,
+        "vapp": 136,
+        "vsClean": 114,
+        "mmo": 0.82,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "split-scimitar",
+        "wingletM": 2.4,
+        "windowRows": 1,
+        "cargoDoor": true,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.92,
+        "rollPower": 0.88,
+        "yawPower": 0.9,
+        "spoolTime": 4.2
+      },
+      "maxPayloadKg": 28238,
+      "defaultFuelKg": 7286,
+      "defaultPayloadKg": 19202,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 453,
+      "serviceCeilingFt": 41000,
+      "fuelCapacityDisplay": "26,020 L",
+      "badge": "Next Generation"
+    },
+    {
+      "id": "b737-900",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737-900ER",
+      "variant": "737-900 / -900ER",
+      "generation": "Next Generation",
+      "role": "passenger",
+      "category": "Narrowbody medium-haul",
+      "lengthM": 42.11,
+      "wingspanM": 35.79,
+      "heightM": 12.57,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 17.1,
+      "mtowKg": 85139,
+      "oewKg": 44700,
+      "maxFuel": 29660,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 23728,
+      "rangeNm": 2950,
+      "cruiseMach": 0.785,
+      "cruiseKt": 453,
+      "ceilingFt": 41000,
+      "engines": {
+        "model": "CFM56-7B27",
+        "option": "CFM56-7B27",
+        "count": 2,
+        "thrustKN": 121,
+        "bypass": 5.1,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 124.6,
+        "aspectRatio": 10.28,
+        "cd0": 0.0225,
+        "oswald": 0.82,
+        "clAlpha": 5.5,
+        "clMaxClean": 1.44,
+        "maxAoA": 15.5,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 147,
+        "vr": 152,
+        "v2": 156,
+        "vref": 134,
+        "vapp": 139,
+        "vsClean": 116,
+        "mmo": 0.82,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "split-scimitar",
+        "wingletM": 2.4,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.9,
+        "rollPower": 0.86,
+        "yawPower": 0.88,
+        "spoolTime": 4.2
+      },
+      "maxPayloadKg": 29761,
+      "defaultFuelKg": 8305,
+      "defaultPayloadKg": 20237,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 453,
+      "serviceCeilingFt": 41000,
+      "fuelCapacityDisplay": "29,660 L",
+      "badge": "Next Generation"
+    },
+    {
+      "id": "b737-max7",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737 MAX 7",
+      "variant": "737 MAX 7",
+      "generation": "MAX",
+      "role": "passenger",
+      "category": "Narrowbody medium-haul",
+      "lengthM": 35.56,
+      "wingspanM": 35.92,
+      "heightM": 12.3,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 13.9,
+      "mtowKg": 80286,
+      "oewKg": 38100,
+      "maxFuel": 25820,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 20656,
+      "rangeNm": 3800,
+      "cruiseMach": 0.79,
+      "cruiseKt": 453,
+      "ceilingFt": 41000,
+      "engines": {
+        "model": "CFM LEAP-1B",
+        "option": "LEAP-1B25",
+        "count": 2,
+        "thrustKN": 130,
+        "bypass": 9,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 127,
+        "aspectRatio": 10.16,
+        "cd0": 0.021,
+        "oswald": 0.84,
+        "clAlpha": 5.6,
+        "clMaxClean": 1.48,
+        "maxAoA": 16,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 136,
+        "vr": 141,
+        "v2": 146,
+        "vref": 124,
+        "vapp": 129,
+        "vsClean": 110,
+        "mmo": 0.82,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "split-tip",
+        "wingletM": 2.6,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.94,
+        "rollPower": 0.9,
+        "yawPower": 0.92,
+        "spoolTime": 3.8
+      },
+      "maxPayloadKg": 32891,
+      "defaultFuelKg": 7230,
+      "defaultPayloadKg": 22366,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 453,
+      "serviceCeilingFt": 41000,
+      "fuelCapacityDisplay": "25,820 L",
+      "badge": "MAX"
+    },
+    {
+      "id": "b737-max8",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737 MAX 8 / MAX 8-200",
+      "variant": "737 MAX 8 / MAX 8-200",
+      "generation": "MAX",
+      "role": "passenger",
+      "category": "Narrowbody medium-haul",
+      "lengthM": 39.52,
+      "wingspanM": 35.92,
+      "heightM": 12.3,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 15.6,
+      "mtowKg": 82191,
+      "oewKg": 40350,
+      "maxFuel": 25820,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 20656,
+      "rangeNm": 3550,
+      "cruiseMach": 0.79,
+      "cruiseKt": 453,
+      "ceilingFt": 41000,
+      "engines": {
+        "model": "CFM LEAP-1B",
+        "option": "LEAP-1B27",
+        "count": 2,
+        "thrustKN": 130,
+        "bypass": 9,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 127,
+        "aspectRatio": 10.16,
+        "cd0": 0.021,
+        "oswald": 0.84,
+        "clAlpha": 5.6,
+        "clMaxClean": 1.48,
+        "maxAoA": 16,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 142,
+        "vr": 147,
+        "v2": 152,
+        "vref": 130,
+        "vapp": 135,
+        "vsClean": 113,
+        "mmo": 0.82,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "split-tip",
+        "wingletM": 2.6,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.92,
+        "rollPower": 0.88,
+        "yawPower": 0.9,
+        "spoolTime": 3.8
+      },
+      "maxPayloadKg": 32546,
+      "defaultFuelKg": 7230,
+      "defaultPayloadKg": 22131,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 453,
+      "serviceCeilingFt": 41000,
+      "fuelCapacityDisplay": "25,820 L",
+      "badge": "MAX"
+    },
+    {
+      "id": "b737-max9",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737 MAX 9",
+      "variant": "737 MAX 9",
+      "generation": "MAX",
+      "role": "passenger",
+      "category": "Narrowbody medium-haul",
+      "lengthM": 42.16,
+      "wingspanM": 35.92,
+      "heightM": 12.3,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 17.1,
+      "mtowKg": 88314,
+      "oewKg": 43400,
+      "maxFuel": 25820,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 20656,
+      "rangeNm": 3300,
+      "cruiseMach": 0.79,
+      "cruiseKt": 453,
+      "ceilingFt": 41000,
+      "engines": {
+        "model": "CFM LEAP-1B",
+        "option": "LEAP-1B27",
+        "count": 2,
+        "thrustKN": 140,
+        "bypass": 9,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 127,
+        "aspectRatio": 10.16,
+        "cd0": 0.021,
+        "oswald": 0.84,
+        "clAlpha": 5.6,
+        "clMaxClean": 1.48,
+        "maxAoA": 16,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 147,
+        "vr": 152,
+        "v2": 156,
+        "vref": 134,
+        "vapp": 139,
+        "vsClean": 115,
+        "mmo": 0.82,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "split-tip",
+        "wingletM": 2.6,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.9,
+        "rollPower": 0.86,
+        "yawPower": 0.88,
+        "spoolTime": 3.8
+      },
+      "maxPayloadKg": 35619,
+      "defaultFuelKg": 7230,
+      "defaultPayloadKg": 24221,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 453,
+      "serviceCeilingFt": 41000,
+      "fuelCapacityDisplay": "25,820 L",
+      "badge": "MAX"
+    },
+    {
+      "id": "b737-max10",
+      "family": "B737",
+      "manufacturer": "Boeing",
+      "name": "737 MAX 10",
+      "variant": "737 MAX 10",
+      "generation": "MAX",
+      "role": "passenger",
+      "category": "Narrowbody medium-haul",
+      "lengthM": 43.8,
+      "wingspanM": 35.92,
+      "heightM": 12.3,
+      "fuselageDiameterM": 3.76,
+      "wheelbaseM": 17.9,
+      "mtowKg": 89765,
+      "oewKg": 45200,
+      "maxFuel": 25820,
+      "fuelUnit": "L",
+      "fuelDensity": 0.8,
+      "fuelCapacityKg": 20656,
+      "rangeNm": 3100,
+      "cruiseMach": 0.79,
+      "cruiseKt": 453,
+      "ceilingFt": 41000,
+      "engines": {
+        "model": "CFM LEAP-1B",
+        "option": "LEAP-1B27",
+        "count": 2,
+        "thrustKN": 140,
+        "bypass": 9,
+        "type": "turbofan"
+      },
+      "wing": {
+        "wingAreaM2": 127,
+        "aspectRatio": 10.16,
+        "cd0": 0.021,
+        "oswald": 0.84,
+        "clAlpha": 5.6,
+        "clMaxClean": 1.48,
+        "maxAoA": 16,
+        "sweepDeg": 25
+      },
+      "vSpeeds": {
+        "v1": 149,
+        "vr": 154,
+        "v2": 158,
+        "vref": 136,
+        "vapp": 141,
+        "vsClean": 117,
+        "mmo": 0.82,
+        "vmo": 340
+      },
+      "flapSettings": [
+        {
+          "label": "UP",
+          "ratio": 0,
+          "cl": 0,
+          "cd": 0,
+          "vfe": 340
+        },
+        {
+          "label": "1",
+          "ratio": 0.12,
+          "cl": 0.2,
+          "cd": 0.012,
+          "vfe": 250
+        },
+        {
+          "label": "2",
+          "ratio": 0.22,
+          "cl": 0.36,
+          "cd": 0.022,
+          "vfe": 250
+        },
+        {
+          "label": "5",
+          "ratio": 0.36,
+          "cl": 0.58,
+          "cd": 0.04,
+          "vfe": 250
+        },
+        {
+          "label": "10",
+          "ratio": 0.48,
+          "cl": 0.78,
+          "cd": 0.058,
+          "vfe": 210
+        },
+        {
+          "label": "15",
+          "ratio": 0.58,
+          "cl": 0.95,
+          "cd": 0.075,
+          "vfe": 200
+        },
+        {
+          "label": "25",
+          "ratio": 0.72,
+          "cl": 1.18,
+          "cd": 0.1,
+          "vfe": 190
+        },
+        {
+          "label": "30",
+          "ratio": 0.86,
+          "cl": 1.38,
+          "cd": 0.125,
+          "vfe": 175
+        },
+        {
+          "label": "40",
+          "ratio": 1,
+          "cl": 1.55,
+          "cd": 0.155,
+          "vfe": 162
+        }
+      ],
+      "visual": {
+        "enginePlacement": "wing",
+        "winglet": "split-tip",
+        "wingletM": 2.6,
+        "windowRows": 1,
+        "cargoDoor": false,
+        "bubble": false,
+        "tailColorable": true,
+        "gearTrucks": 2
+      },
+      "handling": {
+        "pitchPower": 0.88,
+        "rollPower": 0.84,
+        "yawPower": 0.86,
+        "spoolTime": 3.8
+      },
+      "maxPayloadKg": 35270,
+      "defaultFuelKg": 7230,
+      "defaultPayloadKg": 23984,
+      "registration": "N737RM",
+      "engineCount": 2,
+      "cruiseSpeedKt": 453,
+      "serviceCeilingFt": 41000,
+      "fuelCapacityDisplay": "25,820 L",
+      "badge": "MAX"
+    }
+  ]
+}

@@ -1,0 +1,2721 @@
+{
+  "meta": {
+    "name": "RMFS Livery Manifest",
+    "version": 1,
+    "count": 94,
+    "note": "Procedural livery definitions. Colors and tail marks drive the UV texture generator."
+  },
+  "liveries": [
+    {
+      "id": "airfrance",
+      "name": "Air France",
+      "short": "AIR FRANCE",
+      "style": "band",
+      "mark": "AF",
+      "colors": {
+        "base": "#f7f8fa",
+        "belly": "#1b2a55",
+        "stripe": "#1b2a55",
+        "tail": "#1b2a55",
+        "tail2": "#d7192d",
+        "accent": "#ffffff",
+        "title": "#1b2a55",
+        "engine": "#1b2a55",
+        "winglet": "#1b2a55"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "France"
+    },
+    {
+      "id": "delta",
+      "name": "Delta Air Lines",
+      "short": "DELTA",
+      "style": "emblem",
+      "mark": "DL",
+      "colors": {
+        "base": "#f6f7f9",
+        "belly": "#1d2c4f",
+        "stripe": "#1d2c4f",
+        "tail": "#c8102e",
+        "tail2": "#1d2c4f",
+        "accent": "#ffffff",
+        "title": "#1d2c4f",
+        "engine": "#1d2c4f",
+        "winglet": "#c8102e"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "USA"
+    },
+    {
+      "id": "lufthansa",
+      "name": "Lufthansa",
+      "short": "Lufthansa",
+      "style": "emblem",
+      "mark": "LH",
+      "colors": {
+        "base": "#f8f9fa",
+        "belly": "#c8cdd3",
+        "stripe": "#05164d",
+        "tail": "#05164d",
+        "tail2": "#f9ba00",
+        "accent": "#ffffff",
+        "title": "#05164d",
+        "engine": "#05164d",
+        "winglet": "#05164d"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Germany"
+    },
+    {
+      "id": "cathay",
+      "name": "Cathay Pacific",
+      "short": "CATHAY PACIFIC",
+      "style": "band",
+      "mark": "CX",
+      "colors": {
+        "base": "#f5f6f4",
+        "belly": "#dfe4df",
+        "stripe": "#006564",
+        "tail": "#006564",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#006564",
+        "engine": "#006564",
+        "winglet": "#006564"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Hong Kong"
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore Airlines",
+      "short": "SINGAPORE AIRLINES",
+      "style": "band",
+      "mark": "SQ",
+      "colors": {
+        "base": "#fbfaf4",
+        "belly": "#e4e0cf",
+        "stripe": "#1c355e",
+        "tail": "#1c355e",
+        "tail2": "#e7b64b",
+        "accent": "#f4d26a",
+        "title": "#1c355e",
+        "engine": "#1c355e",
+        "winglet": "#1c355e"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Singapore"
+    },
+    {
+      "id": "qatar",
+      "name": "Qatar Airways",
+      "short": "QATAR AIRWAYS",
+      "style": "emblem",
+      "mark": "QR",
+      "colors": {
+        "base": "#f7f4ef",
+        "belly": "#e5decf",
+        "stripe": "#5c0632",
+        "tail": "#5c0632",
+        "tail2": "#9b7a45",
+        "accent": "#e8d9bb",
+        "title": "#5c0632",
+        "engine": "#5c0632",
+        "winglet": "#5c0632"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Qatar"
+    },
+    {
+      "id": "emirates",
+      "name": "Emirates",
+      "short": "Emirates",
+      "style": "band",
+      "mark": "EK",
+      "colors": {
+        "base": "#fbf9f4",
+        "belly": "#e9e1d0",
+        "stripe": "#d71920",
+        "tail": "#f6f2e9",
+        "tail2": "#d71920",
+        "accent": "#d71920",
+        "title": "#c8102e",
+        "engine": "#f4f1ea",
+        "winglet": "#d71920"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "UAE"
+    },
+    {
+      "id": "turkish",
+      "name": "Turkish Airlines",
+      "short": "TURKISH AIRLINES",
+      "style": "emblem",
+      "mark": "TK",
+      "colors": {
+        "base": "#f8f9fa",
+        "belly": "#e0e4e8",
+        "stripe": "#c8102e",
+        "tail": "#c8102e",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#c8102e",
+        "winglet": "#c8102e"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Türkiye"
+    },
+    {
+      "id": "qantas",
+      "name": "Qantas",
+      "short": "QANTAS",
+      "style": "emblem",
+      "mark": "QF",
+      "colors": {
+        "base": "#f7f8fa",
+        "belly": "#e0e3e8",
+        "stripe": "#e40000",
+        "tail": "#e40000",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#111820",
+        "engine": "#e40000",
+        "winglet": "#e40000"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Australia"
+    },
+    {
+      "id": "klm",
+      "name": "KLM",
+      "short": "KLM",
+      "style": "band",
+      "mark": "KL",
+      "colors": {
+        "base": "#f5f8fc",
+        "belly": "#8fc7ea",
+        "stripe": "#8fc7ea",
+        "tail": "#0a4a9f",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#0a4a9f",
+        "engine": "#8fc7ea",
+        "winglet": "#0a4a9f"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Netherlands"
+    },
+    {
+      "id": "iberia",
+      "name": "Iberia",
+      "short": "IBERIA",
+      "style": "band",
+      "mark": "IB",
+      "colors": {
+        "base": "#f8f8f6",
+        "belly": "#e4e2da",
+        "stripe": "#d7192d",
+        "tail": "#d7192d",
+        "tail2": "#f6c400",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#d7192d",
+        "winglet": "#d7192d"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Spain"
+    },
+    {
+      "id": "aerlingus",
+      "name": "Aer Lingus",
+      "short": "AER LINGUS",
+      "style": "emblem",
+      "mark": "EI",
+      "colors": {
+        "base": "#f7faf8",
+        "belly": "#1a7a54",
+        "stripe": "#1a7a54",
+        "tail": "#1a7a54",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#116844",
+        "engine": "#1a7a54",
+        "winglet": "#1a7a54"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Ireland"
+    },
+    {
+      "id": "tap",
+      "name": "TAP Air Portugal",
+      "short": "TAP AIR PORTUGAL",
+      "style": "split",
+      "mark": "TP",
+      "colors": {
+        "base": "#f7f9f8",
+        "belly": "#e2e8e5",
+        "stripe": "#f2a900",
+        "tail": "#0f7a4a",
+        "tail2": "#d7192d",
+        "accent": "#ffffff",
+        "title": "#0f7a4a",
+        "engine": "#0f7a4a",
+        "winglet": "#0f7a4a"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Portugal"
+    },
+    {
+      "id": "virginatlantic",
+      "name": "Virgin Atlantic",
+      "short": "Virgin Atlantic",
+      "style": "band",
+      "mark": "VS",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#b9bfc9",
+        "stripe": "#d7192d",
+        "tail": "#c8102e",
+        "tail2": "#b28a4d",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#e8e9ec",
+        "winglet": "#c8102e"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "UK"
+    },
+    {
+      "id": "swiss",
+      "name": "Swiss International Air Lines",
+      "short": "SWISS",
+      "style": "emblem",
+      "mark": "LX",
+      "colors": {
+        "base": "#fafafa",
+        "belly": "#e4e5e7",
+        "stripe": "#d7192d",
+        "tail": "#d7192d",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#111111",
+        "engine": "#d7192d",
+        "winglet": "#d7192d"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Switzerland"
+    },
+    {
+      "id": "austrian",
+      "name": "Austrian Airlines",
+      "short": "AUSTRIAN",
+      "style": "split",
+      "mark": "OS",
+      "colors": {
+        "base": "#fafafa",
+        "belly": "#e4e5e7",
+        "stripe": "#d7192d",
+        "tail": "#d7192d",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#d7192d",
+        "winglet": "#d7192d"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Austria"
+    },
+    {
+      "id": "finnair",
+      "name": "Finnair",
+      "short": "FINNAIR",
+      "style": "emblem",
+      "mark": "AY",
+      "colors": {
+        "base": "#f9fafb",
+        "belly": "#e1e5ea",
+        "stripe": "#0b2f7a",
+        "tail": "#0b2f7a",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#0b2f7a",
+        "engine": "#0b2f7a",
+        "winglet": "#0b2f7a"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Finland"
+    },
+    {
+      "id": "ita",
+      "name": "ITA Airways",
+      "short": "ITA AIRWAYS",
+      "style": "split",
+      "mark": "AZ",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e3e6ea",
+        "stripe": "#0a4ea3",
+        "tail": "#0a4ea3",
+        "tail2": "#c8102e",
+        "accent": "#ffffff",
+        "title": "#0a4ea3",
+        "engine": "#0a4ea3",
+        "winglet": "#0a4ea3"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Italy"
+    },
+    {
+      "id": "etihad",
+      "name": "Etihad Airways",
+      "short": "ETIHAD",
+      "style": "band",
+      "mark": "EY",
+      "colors": {
+        "base": "#fbfaf6",
+        "belly": "#e7e0cf",
+        "stripe": "#b08d57",
+        "tail": "#b08d57",
+        "tail2": "#1b1b1b",
+        "accent": "#ffffff",
+        "title": "#8a6a36",
+        "engine": "#b08d57",
+        "winglet": "#b08d57"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "UAE"
+    },
+    {
+      "id": "saudia",
+      "name": "Saudia",
+      "short": "SAUDIA",
+      "style": "emblem",
+      "mark": "SV",
+      "colors": {
+        "base": "#f7faf7",
+        "belly": "#dfe9df",
+        "stripe": "#1a7a4a",
+        "tail": "#1a7a4a",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#14663d",
+        "engine": "#1a7a4a",
+        "winglet": "#1a7a4a"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Saudi Arabia"
+    },
+    {
+      "id": "hawaiian",
+      "name": "Hawaiian Airlines",
+      "short": "HAWAIIAN",
+      "style": "emblem",
+      "mark": "HA",
+      "colors": {
+        "base": "#f8f6f6",
+        "belly": "#e5dce2",
+        "stripe": "#5c2d6e",
+        "tail": "#5c2d6e",
+        "tail2": "#e36c9a",
+        "accent": "#ffffff",
+        "title": "#5c2d6e",
+        "engine": "#5c2d6e",
+        "winglet": "#5c2d6e"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "USA"
+    },
+    {
+      "id": "aircanada",
+      "name": "Air Canada",
+      "short": "AIR CANADA",
+      "style": "band",
+      "mark": "AC",
+      "colors": {
+        "base": "#f7f8fa",
+        "belly": "#d9dde3",
+        "stripe": "#d7192d",
+        "tail": "#111418",
+        "tail2": "#d7192d",
+        "accent": "#ffffff",
+        "title": "#111418",
+        "engine": "#111418",
+        "winglet": "#111418"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Canada"
+    },
+    {
+      "id": "airtransat",
+      "name": "Air Transat",
+      "short": "AIR TRANSAT",
+      "style": "emblem",
+      "mark": "TS",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dfe4ea",
+        "stripe": "#1e63b5",
+        "tail": "#1e63b5",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#1e63b5",
+        "engine": "#1e63b5",
+        "winglet": "#1e63b5"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Canada"
+    },
+    {
+      "id": "koreanair",
+      "name": "Korean Air",
+      "short": "KOREAN AIR",
+      "style": "split",
+      "mark": "KE",
+      "colors": {
+        "base": "#f4f8fb",
+        "belly": "#dce8f0",
+        "stripe": "#d7192d",
+        "tail": "#3b7fbd",
+        "tail2": "#d7192d",
+        "accent": "#ffffff",
+        "title": "#2c6aa0",
+        "engine": "#3b7fbd",
+        "winglet": "#3b7fbd"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "South Korea"
+    },
+    {
+      "id": "asiana",
+      "name": "Asiana Airlines",
+      "short": "ASIANA",
+      "style": "emblem",
+      "mark": "OZ",
+      "colors": {
+        "base": "#f9f9f7",
+        "belly": "#dcdfe1",
+        "stripe": "#d7192d",
+        "tail": "#d7192d",
+        "tail2": "#f0b323",
+        "accent": "#ffffff",
+        "title": "#1b1b1b",
+        "engine": "#b0b4b9",
+        "winglet": "#b0b4b9"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "South Korea"
+    },
+    {
+      "id": "evaair",
+      "name": "EVA Air",
+      "short": "EVA AIR",
+      "style": "emblem",
+      "mark": "BR",
+      "colors": {
+        "base": "#f7faf8",
+        "belly": "#dfe9e3",
+        "stripe": "#f58220",
+        "tail": "#0f7a4a",
+        "tail2": "#f58220",
+        "accent": "#ffffff",
+        "title": "#0f7a4a",
+        "engine": "#0f7a4a",
+        "winglet": "#0f7a4a"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Taiwan"
+    },
+    {
+      "id": "chinaairlines",
+      "name": "China Airlines",
+      "short": "CHINA AIRLINES",
+      "style": "emblem",
+      "mark": "CI",
+      "colors": {
+        "base": "#faf6f8",
+        "belly": "#eadce3",
+        "stripe": "#b04a7a",
+        "tail": "#7b2d5c",
+        "tail2": "#e5a7c2",
+        "accent": "#ffffff",
+        "title": "#7b2d5c",
+        "engine": "#7b2d5c",
+        "winglet": "#7b2d5c"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Taiwan"
+    },
+    {
+      "id": "chinaeastern",
+      "name": "China Eastern",
+      "short": "CHINA EASTERN",
+      "style": "emblem",
+      "mark": "MU",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e1e5ea",
+        "stripe": "#d7192d",
+        "tail": "#c8102e",
+        "tail2": "#1b4f9c",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#1b4f9c",
+        "winglet": "#1b4f9c"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "China"
+    },
+    {
+      "id": "chinasouthern",
+      "name": "China Southern",
+      "short": "CHINA SOUTHERN",
+      "style": "emblem",
+      "mark": "CZ",
+      "colors": {
+        "base": "#f6f9fd",
+        "belly": "#dbe9f6",
+        "stripe": "#1b5eb5",
+        "tail": "#1b5eb5",
+        "tail2": "#d7192d",
+        "accent": "#ffffff",
+        "title": "#1b5eb5",
+        "engine": "#1b5eb5",
+        "winglet": "#1b5eb5"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "China"
+    },
+    {
+      "id": "airchina",
+      "name": "Air China",
+      "short": "AIR CHINA",
+      "style": "band",
+      "mark": "CA",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e0e4e9",
+        "stripe": "#c8102e",
+        "tail": "#c8102e",
+        "tail2": "#f0c040",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#c8102e",
+        "winglet": "#c8102e"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "China"
+    },
+    {
+      "id": "thai",
+      "name": "Thai Airways",
+      "short": "THAI",
+      "style": "band",
+      "mark": "TG",
+      "colors": {
+        "base": "#f9f7fa",
+        "belly": "#e5dce8",
+        "stripe": "#5b2d82",
+        "tail": "#5b2d82",
+        "tail2": "#d6a640",
+        "accent": "#ffffff",
+        "title": "#5b2d82",
+        "engine": "#5b2d82",
+        "winglet": "#5b2d82"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Thailand"
+    },
+    {
+      "id": "garuda",
+      "name": "Garuda Indonesia",
+      "short": "GARUDA",
+      "style": "emblem",
+      "mark": "GA",
+      "colors": {
+        "base": "#f6fafb",
+        "belly": "#d6eaf0",
+        "stripe": "#1b8fa3",
+        "tail": "#1b8fa3",
+        "tail2": "#1b4f9c",
+        "accent": "#ffffff",
+        "title": "#1b8fa3",
+        "engine": "#1b8fa3",
+        "winglet": "#1b8fa3"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Indonesia"
+    },
+    {
+      "id": "malaysia",
+      "name": "Malaysia Airlines",
+      "short": "MALAYSIA",
+      "style": "emblem",
+      "mark": "MH",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dfe5ec",
+        "stripe": "#d7192d",
+        "tail": "#1b4f9c",
+        "tail2": "#d7192d",
+        "accent": "#ffffff",
+        "title": "#1b4f9c",
+        "engine": "#1b4f9c",
+        "winglet": "#1b4f9c"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Malaysia"
+    },
+    {
+      "id": "philippine",
+      "name": "Philippine Airlines",
+      "short": "PHILIPPINE AIRLINES",
+      "style": "band",
+      "mark": "PR",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#1e4e9c",
+        "stripe": "#1e4e9c",
+        "tail": "#1e4e9c",
+        "tail2": "#f6c400",
+        "accent": "#ffffff",
+        "title": "#1e4e9c",
+        "engine": "#1e4e9c",
+        "winglet": "#1e4e9c"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Philippines"
+    },
+    {
+      "id": "vietnam",
+      "name": "Vietnam Airlines",
+      "short": "VIETNAM AIRLINES",
+      "style": "band",
+      "mark": "VN",
+      "colors": {
+        "base": "#f7faf8",
+        "belly": "#e0e8e2",
+        "stripe": "#1b5e9c",
+        "tail": "#1b5e9c",
+        "tail2": "#e7b64b",
+        "accent": "#ffffff",
+        "title": "#1b5e9c",
+        "engine": "#1b5e9c",
+        "winglet": "#1b5e9c"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Vietnam"
+    },
+    {
+      "id": "srilankan",
+      "name": "SriLankan Airlines",
+      "short": "SRILANKAN",
+      "style": "emblem",
+      "mark": "UL",
+      "colors": {
+        "base": "#f7faf9",
+        "belly": "#dcebe6",
+        "stripe": "#0f7f8f",
+        "tail": "#0f7f8f",
+        "tail2": "#f0a030",
+        "accent": "#ffffff",
+        "title": "#0f7f8f",
+        "engine": "#0f7f8f",
+        "winglet": "#0f7f8f"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Sri Lanka"
+    },
+    {
+      "id": "southafrican",
+      "name": "South African Airways",
+      "short": "SOUTH AFRICAN",
+      "style": "emblem",
+      "mark": "SA",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dbe4ee",
+        "stripe": "#1b4f9c",
+        "tail": "#1b4f9c",
+        "tail2": "#f0b323",
+        "accent": "#ffffff",
+        "title": "#1b4f9c",
+        "engine": "#1b4f9c",
+        "winglet": "#1b4f9c"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "South Africa"
+    },
+    {
+      "id": "royalairmaroc",
+      "name": "Royal Air Maroc",
+      "short": "ROYAL AIR MAROC",
+      "style": "emblem",
+      "mark": "AT",
+      "colors": {
+        "base": "#f8f8f6",
+        "belly": "#e2e0d8",
+        "stripe": "#c8102e",
+        "tail": "#c8102e",
+        "tail2": "#1a7a4a",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#c8102e",
+        "winglet": "#c8102e"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Morocco"
+    },
+    {
+      "id": "egyptair",
+      "name": "EgyptAir",
+      "short": "EGYPTAIR",
+      "style": "emblem",
+      "mark": "MS",
+      "colors": {
+        "base": "#f7f9fc",
+        "belly": "#dde7f3",
+        "stripe": "#1b5e9c",
+        "tail": "#1b4f9c",
+        "tail2": "#e7b64b",
+        "accent": "#ffffff",
+        "title": "#1b4f9c",
+        "engine": "#1b4f9c",
+        "winglet": "#1b4f9c"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Egypt"
+    },
+    {
+      "id": "jetblue",
+      "name": "JetBlue",
+      "short": "jetBlue",
+      "style": "emblem",
+      "mark": "B6",
+      "colors": {
+        "base": "#f8fafc",
+        "belly": "#d6e3f0",
+        "stripe": "#003876",
+        "tail": "#003876",
+        "tail2": "#5bc2e7",
+        "accent": "#ffffff",
+        "title": "#003876",
+        "engine": "#003876",
+        "winglet": "#5bc2e7"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "USA"
+    },
+    {
+      "id": "airbus_house",
+      "name": "Airbus House Livery",
+      "short": "AIRBUS",
+      "style": "band",
+      "mark": "A",
+      "colors": {
+        "base": "#f7f9fb",
+        "belly": "#dbe7f2",
+        "stripe": "#0a2a66",
+        "tail": "#0a2a66",
+        "tail2": "#00a3e0",
+        "accent": "#ffffff",
+        "title": "#0a2a66",
+        "engine": "#00a3e0",
+        "winglet": "#00a3e0"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Europe"
+    },
+    {
+      "id": "blank",
+      "name": "Blank White / Custom",
+      "short": "CUSTOM",
+      "style": "minimal",
+      "mark": "",
+      "colors": {
+        "base": "#f4f5f6",
+        "belly": "#d9dcdf",
+        "stripe": "#c3c8ce",
+        "tail": "#eceef0",
+        "tail2": "#c3c8ce",
+        "accent": "#6b7683",
+        "title": "#8b95a1",
+        "engine": "#dfe2e5",
+        "winglet": "#dfe2e5"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "passenger",
+        "freighter",
+        "tanker",
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "factory",
+      "country": ""
+    },
+    {
+      "id": "southwest_heart",
+      "name": "Southwest — Heart",
+      "short": "SOUTHWEST",
+      "style": "band",
+      "mark": "WN",
+      "colors": {
+        "base": "#1b3d6d",
+        "belly": "#1b3d6d",
+        "stripe": "#e31b3d",
+        "tail": "#1b3d6d",
+        "tail2": "#e31b3d",
+        "accent": "#ffb81c",
+        "title": "#ffffff",
+        "engine": "#1b3d6d",
+        "winglet": "#e31b3d"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "USA"
+    },
+    {
+      "id": "southwest_canyon",
+      "name": "Southwest — Canyon Blue",
+      "short": "SOUTHWEST",
+      "style": "band",
+      "mark": "WN",
+      "colors": {
+        "base": "#1b4b8f",
+        "belly": "#153a72",
+        "stripe": "#e31b3d",
+        "tail": "#1b4b8f",
+        "tail2": "#e31b3d",
+        "accent": "#f6a01a",
+        "title": "#ffffff",
+        "engine": "#1b4b8f",
+        "winglet": "#e31b3d"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "USA"
+    },
+    {
+      "id": "southwest_retro",
+      "name": "Southwest — Desert Gold Retro",
+      "short": "SOUTHWEST",
+      "style": "band",
+      "mark": "WN",
+      "colors": {
+        "base": "#d9a520",
+        "belly": "#b88614",
+        "stripe": "#c8102e",
+        "tail": "#d9a520",
+        "tail2": "#c8102e",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#d9a520",
+        "winglet": "#c8102e"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "USA"
+    },
+    {
+      "id": "american",
+      "name": "American Airlines",
+      "short": "AMERICAN",
+      "style": "emblem",
+      "mark": "AA",
+      "colors": {
+        "base": "#f7f8fa",
+        "belly": "#dfe3e8",
+        "stripe": "#b8bec6",
+        "tail": "#0f2b5b",
+        "tail2": "#c8102e",
+        "accent": "#ffffff",
+        "title": "#111820",
+        "engine": "#c9ced4",
+        "winglet": "#0f2b5b"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "USA"
+    },
+    {
+      "id": "united_evoblue",
+      "name": "United — EvoBlue",
+      "short": "UNITED",
+      "style": "emblem",
+      "mark": "UA",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#c9d4e2",
+        "stripe": "#0033a0",
+        "tail": "#0033a0",
+        "tail2": "#0a7bc2",
+        "accent": "#ffffff",
+        "title": "#0033a0",
+        "engine": "#0033a0",
+        "winglet": "#0033a0"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "USA"
+    },
+    {
+      "id": "united_battleship",
+      "name": "United — Battleship Grey",
+      "short": "UNITED",
+      "style": "band",
+      "mark": "UA",
+      "colors": {
+        "base": "#7f8a96",
+        "belly": "#5c6672",
+        "stripe": "#1c2b45",
+        "tail": "#6c7783",
+        "tail2": "#1c2b45",
+        "accent": "#ffffff",
+        "title": "#ffffff",
+        "engine": "#6c7783",
+        "winglet": "#1c2b45"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "USA"
+    },
+    {
+      "id": "united_tulip",
+      "name": "United — Tulip",
+      "short": "UNITED",
+      "style": "split",
+      "mark": "UA",
+      "colors": {
+        "base": "#f7f8fa",
+        "belly": "#dfe5ec",
+        "stripe": "#1b4f9c",
+        "tail": "#1b4f9c",
+        "tail2": "#e31b3d",
+        "accent": "#ffffff",
+        "title": "#1b4f9c",
+        "engine": "#1b4f9c",
+        "winglet": "#1b4f9c"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "USA"
+    },
+    {
+      "id": "ryanair",
+      "name": "Ryanair",
+      "short": "RYANAIR",
+      "style": "emblem",
+      "mark": "FR",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dfe5ef",
+        "stripe": "#073590",
+        "tail": "#073590",
+        "tail2": "#f1c933",
+        "accent": "#ffffff",
+        "title": "#073590",
+        "engine": "#073590",
+        "winglet": "#073590"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Ireland"
+    },
+    {
+      "id": "easyjet",
+      "name": "easyJet",
+      "short": "easyJet",
+      "style": "emblem",
+      "mark": "U2",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e2e6eb",
+        "stripe": "#ff6600",
+        "tail": "#ff6600",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#ff6600",
+        "engine": "#ff6600",
+        "winglet": "#ff6600"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "UK"
+    },
+    {
+      "id": "alaska",
+      "name": "Alaska Airlines",
+      "short": "ALASKA",
+      "style": "emblem",
+      "mark": "AS",
+      "colors": {
+        "base": "#f8f9fa",
+        "belly": "#dfe5e8",
+        "stripe": "#01426a",
+        "tail": "#01426a",
+        "tail2": "#00a0b0",
+        "accent": "#ffffff",
+        "title": "#01426a",
+        "engine": "#01426a",
+        "winglet": "#01426a"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "USA"
+    },
+    {
+      "id": "westjet",
+      "name": "WestJet",
+      "short": "WESTJET",
+      "style": "emblem",
+      "mark": "WS",
+      "colors": {
+        "base": "#f8fafb",
+        "belly": "#d9ecef",
+        "stripe": "#00a5b5",
+        "tail": "#00a5b5",
+        "tail2": "#2b6cb0",
+        "accent": "#ffffff",
+        "title": "#007b8a",
+        "engine": "#00a5b5",
+        "winglet": "#00a5b5"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Canada"
+    },
+    {
+      "id": "jet2",
+      "name": "Jet2",
+      "short": "Jet2",
+      "style": "band",
+      "mark": "LS",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dce0e6",
+        "stripe": "#d7192d",
+        "tail": "#d7192d",
+        "tail2": "#e8e9ec",
+        "accent": "#ffffff",
+        "title": "#d7192d",
+        "engine": "#e8e9ec",
+        "winglet": "#d7192d"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "UK"
+    },
+    {
+      "id": "tui",
+      "name": "TUI",
+      "short": "TUI",
+      "style": "emblem",
+      "mark": "BY",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#d8e7f3",
+        "stripe": "#0a8fd1",
+        "tail": "#0a8fd1",
+        "tail2": "#f6c400",
+        "accent": "#ffffff",
+        "title": "#0a8fd1",
+        "engine": "#0a8fd1",
+        "winglet": "#f6c400"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Europe"
+    },
+    {
+      "id": "sunexpress",
+      "name": "SunExpress",
+      "short": "SUNEXPRESS",
+      "style": "band",
+      "mark": "XQ",
+      "colors": {
+        "base": "#f8fafb",
+        "belly": "#e0eef2",
+        "stripe": "#f58220",
+        "tail": "#00a0c6",
+        "tail2": "#f6c400",
+        "accent": "#ffffff",
+        "title": "#0087a8",
+        "engine": "#00a0c6",
+        "winglet": "#f58220"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Türkiye"
+    },
+    {
+      "id": "sas",
+      "name": "SAS",
+      "short": "SAS",
+      "style": "band",
+      "mark": "SK",
+      "colors": {
+        "base": "#f7f8fa",
+        "belly": "#dfe5ec",
+        "stripe": "#003d7c",
+        "tail": "#003d7c",
+        "tail2": "#e31b3d",
+        "accent": "#ffffff",
+        "title": "#003d7c",
+        "engine": "#003d7c",
+        "winglet": "#003d7c"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Scandinavia"
+    },
+    {
+      "id": "norwegian",
+      "name": "Norwegian",
+      "short": "NORWEGIAN",
+      "style": "emblem",
+      "mark": "DY",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dfe5ec",
+        "stripe": "#d7192d",
+        "tail": "#d7192d",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#d7192d",
+        "engine": "#d7192d",
+        "winglet": "#d7192d"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Norway"
+    },
+    {
+      "id": "transavia",
+      "name": "Transavia",
+      "short": "transavia",
+      "style": "emblem",
+      "mark": "HV",
+      "colors": {
+        "base": "#f8fafb",
+        "belly": "#e0f0f0",
+        "stripe": "#00a03c",
+        "tail": "#00a03c",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#00a03c",
+        "engine": "#00a03c",
+        "winglet": "#00a03c"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Netherlands"
+    },
+    {
+      "id": "vueling",
+      "name": "Vueling (concept)",
+      "short": "VUELING",
+      "style": "emblem",
+      "mark": "VY",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e4e2c8",
+        "stripe": "#ffd100",
+        "tail": "#ffd100",
+        "tail2": "#6f6f6f",
+        "accent": "#4b4b4b",
+        "title": "#4b4b4b",
+        "engine": "#ffd100",
+        "winglet": "#ffd100"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Spain"
+    },
+    {
+      "id": "aeromexico",
+      "name": "Aeroméxico",
+      "short": "AEROMEXICO",
+      "style": "emblem",
+      "mark": "AM",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dfe5ec",
+        "stripe": "#0b2f6b",
+        "tail": "#0b2f6b",
+        "tail2": "#d7192d",
+        "accent": "#ffffff",
+        "title": "#0b2f6b",
+        "engine": "#0b2f6b",
+        "winglet": "#0b2f6b"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Mexico"
+    },
+    {
+      "id": "copa",
+      "name": "Copa Airlines",
+      "short": "COPA",
+      "style": "band",
+      "mark": "CM",
+      "colors": {
+        "base": "#f8fafc",
+        "belly": "#dbe9f5",
+        "stripe": "#0b2f6b",
+        "tail": "#0b2f6b",
+        "tail2": "#00a0e3",
+        "accent": "#ffffff",
+        "title": "#0b2f6b",
+        "engine": "#0b2f6b",
+        "winglet": "#0b2f6b"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Panama"
+    },
+    {
+      "id": "gol",
+      "name": "Gol Linhas Aéreas",
+      "short": "GOL",
+      "style": "band",
+      "mark": "G3",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e0e3e7",
+        "stripe": "#ff6600",
+        "tail": "#ff6600",
+        "tail2": "#0033a0",
+        "accent": "#ffffff",
+        "title": "#ff6600",
+        "engine": "#ff6600",
+        "winglet": "#ff6600"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Brazil"
+    },
+    {
+      "id": "avianca",
+      "name": "Avianca",
+      "short": "AVIANCA",
+      "style": "emblem",
+      "mark": "AV",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dfe5ec",
+        "stripe": "#c8102e",
+        "tail": "#c8102e",
+        "tail2": "#f6c400",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#c8102e",
+        "winglet": "#c8102e"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Colombia"
+    },
+    {
+      "id": "latam",
+      "name": "LATAM",
+      "short": "LATAM",
+      "style": "emblem",
+      "mark": "LA",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dfe5ec",
+        "stripe": "#1b3f8f",
+        "tail": "#1b3f8f",
+        "tail2": "#e31b3d",
+        "accent": "#ffffff",
+        "title": "#1b3f8f",
+        "engine": "#1b3f8f",
+        "winglet": "#1b3f8f"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "South America"
+    },
+    {
+      "id": "virginaustralia",
+      "name": "Virgin Australia",
+      "short": "VIRGIN AUSTRALIA",
+      "style": "emblem",
+      "mark": "VA",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dfe5ec",
+        "stripe": "#d7192d",
+        "tail": "#d7192d",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#c8102e",
+        "winglet": "#c8102e"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Australia"
+    },
+    {
+      "id": "jetstar",
+      "name": "Jetstar",
+      "short": "JETSTAR",
+      "style": "band",
+      "mark": "JQ",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e1e4e8",
+        "stripe": "#ff6600",
+        "tail": "#ff6600",
+        "tail2": "#1a1a1a",
+        "accent": "#ffffff",
+        "title": "#1a1a1a",
+        "engine": "#f2f2f2",
+        "winglet": "#ff6600"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Australia"
+    },
+    {
+      "id": "airindiaexpress",
+      "name": "Air India Express",
+      "short": "AIR INDIA EXPRESS",
+      "style": "band",
+      "mark": "IX",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e4e1d8",
+        "stripe": "#d7192d",
+        "tail": "#d7192d",
+        "tail2": "#f58220",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#d7192d",
+        "winglet": "#d7192d"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "India"
+    },
+    {
+      "id": "spicejet",
+      "name": "SpiceJet",
+      "short": "SPICEJET",
+      "style": "band",
+      "mark": "SG",
+      "colors": {
+        "base": "#f8f9fa",
+        "belly": "#e1e6e8",
+        "stripe": "#d7192d",
+        "tail": "#d7192d",
+        "tail2": "#f6c400",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#d7192d",
+        "winglet": "#d7192d"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "India"
+    },
+    {
+      "id": "indigo",
+      "name": "IndiGo",
+      "short": "INDIGO",
+      "style": "band",
+      "mark": "6E",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dfe5ec",
+        "stripe": "#1b3f8f",
+        "tail": "#1b3f8f",
+        "tail2": "#00a0e3",
+        "accent": "#ffffff",
+        "title": "#1b3f8f",
+        "engine": "#1b3f8f",
+        "winglet": "#1b3f8f"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "India"
+    },
+    {
+      "id": "flydubai",
+      "name": "flydubai",
+      "short": "flydubai",
+      "style": "band",
+      "mark": "FZ",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dbe5ef",
+        "stripe": "#f58220",
+        "tail": "#0b2f6b",
+        "tail2": "#f58220",
+        "accent": "#ffffff",
+        "title": "#0b2f6b",
+        "engine": "#0b2f6b",
+        "winglet": "#f58220"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "UAE"
+    },
+    {
+      "id": "omanair",
+      "name": "Oman Air",
+      "short": "OMAN AIR",
+      "style": "band",
+      "mark": "WY",
+      "colors": {
+        "base": "#f8f9fa",
+        "belly": "#e6e1d5",
+        "stripe": "#8a6a36",
+        "tail": "#8a6a36",
+        "tail2": "#1b4f9c",
+        "accent": "#ffffff",
+        "title": "#8a6a36",
+        "engine": "#8a6a36",
+        "winglet": "#8a6a36"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Oman"
+    },
+    {
+      "id": "ethiopian",
+      "name": "Ethiopian Airlines",
+      "short": "ETHIOPIAN",
+      "style": "emblem",
+      "mark": "ET",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dfe5ec",
+        "stripe": "#1a7a4a",
+        "tail": "#1a7a4a",
+        "tail2": "#f6c400",
+        "accent": "#ffffff",
+        "title": "#1a7a4a",
+        "engine": "#1a7a4a",
+        "winglet": "#1a7a4a"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Ethiopia"
+    },
+    {
+      "id": "kenyaairways",
+      "name": "Kenya Airways",
+      "short": "KENYA AIRWAYS",
+      "style": "emblem",
+      "mark": "KQ",
+      "colors": {
+        "base": "#f8faf8",
+        "belly": "#e0ebe1",
+        "stripe": "#c8102e",
+        "tail": "#1a7a4a",
+        "tail2": "#c8102e",
+        "accent": "#ffffff",
+        "title": "#1a7a4a",
+        "engine": "#1a7a4a",
+        "winglet": "#1a7a4a"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Kenya"
+    },
+    {
+      "id": "hainan",
+      "name": "Hainan Airlines",
+      "short": "HAINAN",
+      "style": "emblem",
+      "mark": "HU",
+      "colors": {
+        "base": "#f8fafc",
+        "belly": "#e0e8f0",
+        "stripe": "#c8102e",
+        "tail": "#c8102e",
+        "tail2": "#f0b323",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#c8102e",
+        "winglet": "#c8102e"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "China"
+    },
+    {
+      "id": "xiamenair",
+      "name": "XiamenAir",
+      "short": "XIAMENAIR",
+      "style": "emblem",
+      "mark": "MF",
+      "colors": {
+        "base": "#f7fafc",
+        "belly": "#dceaf3",
+        "stripe": "#1b6fb5",
+        "tail": "#1b6fb5",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#1b6fb5",
+        "engine": "#1b6fb5",
+        "winglet": "#1b6fb5"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "China"
+    },
+    {
+      "id": "jejuair",
+      "name": "Jeju Air",
+      "short": "JEJU AIR",
+      "style": "emblem",
+      "mark": "7C",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e0e5ea",
+        "stripe": "#f58220",
+        "tail": "#f58220",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#f58220",
+        "engine": "#f58220",
+        "winglet": "#f58220"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "South Korea"
+    },
+    {
+      "id": "tway",
+      "name": "T'way Air",
+      "short": "T'WAY",
+      "style": "band",
+      "mark": "TW",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e3e1dd",
+        "stripe": "#d7192d",
+        "tail": "#c8102e",
+        "tail2": "#f6c400",
+        "accent": "#ffffff",
+        "title": "#c8102e",
+        "engine": "#c8102e",
+        "winglet": "#c8102e"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "South Korea"
+    },
+    {
+      "id": "ana",
+      "name": "All Nippon Airways",
+      "short": "ANA",
+      "style": "band",
+      "mark": "NH",
+      "colors": {
+        "base": "#f8fafc",
+        "belly": "#dce7f0",
+        "stripe": "#1b4f9c",
+        "tail": "#1b4f9c",
+        "tail2": "#00a0e3",
+        "accent": "#ffffff",
+        "title": "#1b4f9c",
+        "engine": "#1b4f9c",
+        "winglet": "#1b4f9c"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Japan"
+    },
+    {
+      "id": "jal",
+      "name": "Japan Airlines",
+      "short": "JAL",
+      "style": "emblem",
+      "mark": "JL",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e4e1dc",
+        "stripe": "#b81c2b",
+        "tail": "#b81c2b",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#1a1a1a",
+        "engine": "#b81c2b",
+        "winglet": "#b81c2b"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Japan"
+    },
+    {
+      "id": "skymark",
+      "name": "Skymark Airlines",
+      "short": "SKYMARK",
+      "style": "band",
+      "mark": "BC",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dfe5ec",
+        "stripe": "#f6c400",
+        "tail": "#f6c400",
+        "tail2": "#1b4f9c",
+        "accent": "#1b4f9c",
+        "title": "#1b4f9c",
+        "engine": "#f6c400",
+        "winglet": "#1b4f9c"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Japan"
+    },
+    {
+      "id": "lionair",
+      "name": "Lion Air",
+      "short": "LION AIR",
+      "style": "emblem",
+      "mark": "JT",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e0e5ea",
+        "stripe": "#d7192d",
+        "tail": "#d7192d",
+        "tail2": "#ffffff",
+        "accent": "#ffffff",
+        "title": "#d7192d",
+        "engine": "#d7192d",
+        "winglet": "#d7192d"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Indonesia"
+    },
+    {
+      "id": "batikair",
+      "name": "Batik Air",
+      "short": "BATIK AIR",
+      "style": "band",
+      "mark": "ID",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#e6e0d8",
+        "stripe": "#1b4f6b",
+        "tail": "#1b4f6b",
+        "tail2": "#c9a25b",
+        "accent": "#ffffff",
+        "title": "#1b4f6b",
+        "engine": "#1b4f6b",
+        "winglet": "#1b4f6b"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "airline",
+      "country": "Indonesia"
+    },
+    {
+      "id": "boeing_house",
+      "name": "Boeing House Livery",
+      "short": "BOEING",
+      "style": "band",
+      "mark": "B",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dce4ee",
+        "stripe": "#0033a0",
+        "tail": "#0033a0",
+        "tail2": "#00a0e3",
+        "accent": "#ffffff",
+        "title": "#0033a0",
+        "engine": "#0033a0",
+        "winglet": "#0033a0"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "passenger"
+      ],
+      "cargo": false,
+      "group": "factory",
+      "country": "USA"
+    },
+    {
+      "id": "cargo_fedex",
+      "name": "FedEx Express",
+      "short": "FedEx",
+      "style": "band",
+      "mark": "FX",
+      "colors": {
+        "base": "#f8f8f7",
+        "belly": "#f4f4f2",
+        "stripe": "#4d148c",
+        "tail": "#4d148c",
+        "tail2": "#ff6600",
+        "accent": "#ffffff",
+        "title": "#4d148c",
+        "engine": "#4d148c",
+        "winglet": "#4d148c"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "freighter"
+      ],
+      "cargo": true,
+      "group": "cargo",
+      "country": "USA"
+    },
+    {
+      "id": "cargo_ups",
+      "name": "UPS Airlines",
+      "short": "UPS",
+      "style": "emblem",
+      "mark": "5X",
+      "colors": {
+        "base": "#faf8f3",
+        "belly": "#5a3a1e",
+        "stripe": "#5a3a1e",
+        "tail": "#5a3a1e",
+        "tail2": "#c9a25b",
+        "accent": "#ffffff",
+        "title": "#5a3a1e",
+        "engine": "#5a3a1e",
+        "winglet": "#5a3a1e"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "freighter"
+      ],
+      "cargo": true,
+      "group": "cargo",
+      "country": "USA"
+    },
+    {
+      "id": "cargo_dhl",
+      "name": "DHL Aviation",
+      "short": "DHL",
+      "style": "band",
+      "mark": "D0",
+      "colors": {
+        "base": "#f8f7f2",
+        "belly": "#ffcc00",
+        "stripe": "#d40511",
+        "tail": "#ffcc00",
+        "tail2": "#d40511",
+        "accent": "#d40511",
+        "title": "#d40511",
+        "engine": "#ffcc00",
+        "winglet": "#d40511"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "freighter"
+      ],
+      "cargo": true,
+      "group": "cargo",
+      "country": "Germany"
+    },
+    {
+      "id": "cargo_qatar",
+      "name": "Qatar Airways Cargo",
+      "short": "QATAR CARGO",
+      "style": "emblem",
+      "mark": "QR",
+      "colors": {
+        "base": "#f7f4ef",
+        "belly": "#e5decf",
+        "stripe": "#5c0632",
+        "tail": "#5c0632",
+        "tail2": "#9b7a45",
+        "accent": "#e8d9bb",
+        "title": "#5c0632",
+        "engine": "#5c0632",
+        "winglet": "#5c0632"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "freighter"
+      ],
+      "cargo": true,
+      "group": "cargo",
+      "country": "Qatar"
+    },
+    {
+      "id": "cargo_airfrance",
+      "name": "Air France Cargo",
+      "short": "AIR FRANCE CARGO",
+      "style": "band",
+      "mark": "AF",
+      "colors": {
+        "base": "#f7f8fa",
+        "belly": "#1b2a55",
+        "stripe": "#1b2a55",
+        "tail": "#1b2a55",
+        "tail2": "#d7192d",
+        "accent": "#ffffff",
+        "title": "#1b2a55",
+        "engine": "#1b2a55",
+        "winglet": "#1b2a55"
+      },
+      "families": [
+        "A330",
+        "B737"
+      ],
+      "roles": [
+        "freighter"
+      ],
+      "cargo": true,
+      "group": "cargo",
+      "country": "France"
+    },
+    {
+      "id": "cargo_asl",
+      "name": "ASL Airlines",
+      "short": "ASL AIRLINES",
+      "style": "band",
+      "mark": "3V",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dfe5ec",
+        "stripe": "#1a7a4a",
+        "tail": "#1a7a4a",
+        "tail2": "#1b4f9c",
+        "accent": "#ffffff",
+        "title": "#1a7a4a",
+        "engine": "#1a7a4a",
+        "winglet": "#1a7a4a"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "freighter"
+      ],
+      "cargo": true,
+      "group": "cargo",
+      "country": "Europe"
+    },
+    {
+      "id": "cargo_prime",
+      "name": "Amazon Prime Air",
+      "short": "prime air",
+      "style": "band",
+      "mark": "AS",
+      "colors": {
+        "base": "#f8f9fb",
+        "belly": "#dce6f2",
+        "stripe": "#146eb4",
+        "tail": "#232f3e",
+        "tail2": "#ff9900",
+        "accent": "#ffffff",
+        "title": "#146eb4",
+        "engine": "#232f3e",
+        "winglet": "#232f3e"
+      },
+      "families": [
+        "B737"
+      ],
+      "roles": [
+        "freighter"
+      ],
+      "cargo": true,
+      "group": "cargo",
+      "country": "USA"
+    },
+    {
+      "id": "beluga_whale",
+      "name": "BelugaXL Whale Livery",
+      "short": "BELUGAXL",
+      "style": "emblem",
+      "mark": "XL",
+      "colors": {
+        "base": "#7cc6e8",
+        "belly": "#d9eef7",
+        "stripe": "#1b4f9c",
+        "tail": "#1b4f9c",
+        "tail2": "#7cc6e8",
+        "accent": "#ffffff",
+        "title": "#0b2f6b",
+        "engine": "#1b4f9c",
+        "winglet": "#1b4f9c"
+      },
+      "families": [
+        "A330"
+      ],
+      "roles": [
+        "oversized"
+      ],
+      "cargo": false,
+      "group": "special",
+      "country": "Europe"
+    },
+    {
+      "id": "mrtt_grey",
+      "name": "Military Grey — RAF Voyager",
+      "short": "ROYAL AIR FORCE",
+      "style": "minimal",
+      "mark": "ZZ",
+      "colors": {
+        "base": "#8b949c",
+        "belly": "#7a838b",
+        "stripe": "#5e666d",
+        "tail": "#7f8890",
+        "tail2": "#c8102e",
+        "accent": "#d7dde2",
+        "title": "#2f363c",
+        "engine": "#8b949c",
+        "winglet": "#8b949c"
+      },
+      "families": [
+        "A330"
+      ],
+      "roles": [
+        "tanker"
+      ],
+      "cargo": false,
+      "group": "special",
+      "country": "UK"
+    },
+    {
+      "id": "mrtt_french",
+      "name": "Military Grey — French Air Force",
+      "short": "ARMÉE DE L'AIR",
+      "style": "minimal",
+      "mark": "F-R",
+      "colors": {
+        "base": "#8b949c",
+        "belly": "#7a838b",
+        "stripe": "#5e666d",
+        "tail": "#7f8890",
+        "tail2": "#1b4f9c",
+        "accent": "#d7dde2",
+        "title": "#2f363c",
+        "engine": "#8b949c",
+        "winglet": "#8b949c"
+      },
+      "families": [
+        "A330"
+      ],
+      "roles": [
+        "tanker"
+      ],
+      "cargo": false,
+      "group": "special",
+      "country": "France"
+    }
+  ]
+}

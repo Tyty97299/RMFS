@@ -1,0 +1,29 @@
+{
+  "name": "rmfs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RMFS — Real Mobile Flight Simulator. Open-source iOS flight simulator with real-world open geospatial data.",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-cesium.mjs",
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "prebuild": "node scripts/copy-cesium.mjs",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "data:airports": "node scripts/build-airports.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@fontsource/barlow-condensed": "^5.2.8",
+    "cesium": "1.148.1",
+    "d3-geo": "3.1.2",
+    "three": "0.188.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  }
+}
