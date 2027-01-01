@@ -4,6 +4,13 @@ Newest first. One entry per failed run: run id, UTC time, workflow, branch, fail
 
 Note: this file was lost when the repository history was reset on 2026-12-31. The first three entries below were restored from Tylian's build records.
 
+## 2027-01-01 00:13 UTC - run 53058767250 - iOS unsigned IPA - main (02df629)
+
+- Workflow: `iOS unsigned IPA`, job `Build unsigned RMFS.ipa` (job 164298326300), runner label `macos-15`.
+- Conclusion: cancelled after 15 min 2 s, on commit 02df629 ("chore(ci): remove pass-1 transport workflow (sync.yml)"). Job `runner_id` 0, `runner_name` empty, and the job has no steps, so no step ran.
+- What failed: the job was never picked up by a hosted runner, the same capacity problem as runs 53030711262 and 53036667923. Two annotations on the job. The app and the workflow did not fail. This commit only deleted `.github/workflows/sync.yml`, and the last verified green run, 53056393757 on 5ba6bd5, had already passed tests 18/18, capture, Simulator boot, the unsigned IPA and the release.
+- How to fix: no code change. Re-run the workflow or push the next commit, which starts a fresh run. If macOS runners keep queueing, wait and re-run later rather than changing the workflow.
+
 ## 2026-12-31 22:58 UTC - run 53052017812 - sync - main (b17c18d)
 
 - Workflow: `sync` (workflow_dispatch), job `sync` (job 164276472624), runner `ubuntu-26.04`.
